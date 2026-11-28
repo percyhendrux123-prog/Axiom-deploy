@@ -1,3 +1,12 @@
 .kit-cards span{display:block;margin-top:6px}
 .kit-cards span.button{display:flex;align-items:center;justify-content:center;opacity:1;margin-top:16px}
 .kit-steps p{margin:0 0 14px}
+/* Article column starts flush with the header and h1 (no extra indent or top gap). */
+.notes-index .article{max-width:none;margin:0;padding:0 0 104px}
+.notes-index .article>*:not(.kit-cards){max-width:720px}
+.notes-index .article>h2:first-child{margin-top:0}
+.kit-cards{max-width:none}
+/* Tablet: 2 + 2, the odd last card spans the full row instead of sitting alone. */
+@media (min-width:641px) and (max-width:1099px){.kit-cards a:last-child:nth-child(odd){grid-column:1/-1}}
+/* Desktop: 3 + 2, every row filled. */
+@media (min-width:1100px){.kit-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.kit-cards a{grid-column:span 2}.kit-cards a:nth-child(n+4){grid-column:span 3}}

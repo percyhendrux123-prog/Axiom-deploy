@@ -42,5 +42,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A423 (Percy, 11-14: "no exclusions") deliberately widens the who-it's-for line and JSON-LD description to several fields and adds the #fields row before Limits.
   // 2026-11-22 (Percy: "put the link up") deliberately adds the Paper or running? footer link.
   // A603 (Percy yes 11-23) deliberately rewrites the JSON-LD descriptions, adds slogans and the founder's @officialpercyk sameAs; visible copy unchanged.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '989440d2a3cdb7792f4440dc1c154039981ac51d6cda1cfe5697bb34c899d013');
+  // A719 (Percy conditional go 11-28, AXIOM review passed) deliberately adds the Create footer link; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a8efa994003fa4ef1af8f5a4f42a9191ce42f55f6f0084a878d470f1a138c504');
 });

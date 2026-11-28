@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // A719: /create/ entertainment kits. Copy LOCKED by Percy 2026-11-28 (CREATE-WORDING-SHEET-2026-11-28.md).
-// Noindex and unlinked until Percy reads them.
+// Linked and indexed 2026-11-28 after AXIOM review (Percy's conditional go, 5:02 PM).
 const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const locked = {
@@ -23,10 +23,11 @@ const banned = [/\bprompt/i, /AI-generated/i, /workflow/i, /automation/i, /funne
   /\bdrop(s|ped|ping)?\b(?! (day|week))/i, /\bSMB\b/, /\bSora\b/i, /endorse/i, /\$\s?\d/, /guarantee/i, /Same look, every post/i,
   /(?![©®™])\p{Extended_Pictographic}/u];
 
-test('every /create/ page: noindex, mark, og image, locked small print, no kept-out words', () => {
+test('every /create/ page: indexable, mark, og image, locked small print, no kept-out words', () => {
   for (const p of pages) {
     const h = read(p);
-    assert.ok(h.includes('<meta name="robots" content="noindex,follow">'), `${p}: noindex`);
+    assert.ok(!h.includes('noindex'), `${p}: indexable`);
+    assert.ok(h.includes('<li><a href="/create/">Create</a></li>'), `${p}: footer link`);
     assert.ok(h.includes('class="kit-mark"'), `${p}: triangle mark`);
     assert.ok(h.includes('og:image" content="https://deployaxiom.com/assets/og.png'), `${p}: og image`);
     const t = strip(h);
@@ -62,9 +63,11 @@ test('each kit page: locked name/tag/outcome, Step 1-3, Copy this, That\'s it. P
   }
 });
 
-test('/create/ ships but stays unlinked: not in sitemap, nav, home or free AI help', () => {
+test('/create/ is linked and indexed: sitemap, llms.txt, home footer', () => {
   assert.ok(read('netlify.toml').includes('cp -R create dist/create'));
-  for (const p of ['sitemap.xml', 'index.html', 'baton-rouge/free-ai-help/index.html', 'baton-rouge/index.html', 'llms.txt']) {
-    assert.ok(!read(p).includes('/create/'), `${p} does not link /create/`);
-  }
+  const sm = read('sitemap.xml');
+  assert.ok(sm.includes('<loc>https://deployaxiom.com/create/</loc>'), 'sitemap hub');
+  for (const k of kits) assert.ok(sm.includes(`<loc>https://deployaxiom.com/create/${k}/</loc>`), `sitemap ${k}`);
+  assert.ok(read('llms.txt').includes('(https://deployaxiom.com/create/)'), 'llms.txt');
+  assert.ok(read('index.html').includes('<li><a href="/create/">Create</a></li>'), 'home footer');
 });
