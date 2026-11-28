@@ -10,3 +10,5 @@
 @media (min-width:641px) and (max-width:1099px){.kit-cards a:last-child:nth-child(odd){grid-column:1/-1}}
 /* Desktop: 3 + 2, every row filled. */
 @media (min-width:1100px){.kit-cards{grid-template-columns:repeat(6,minmax(0,1fr))}.kit-cards a{grid-column:span 2}.kit-cards a:nth-child(n+4){grid-column:span 3}}
+/* Guide card under the kits: one full-width card at every size. */
+.kit-cards.kit-guide{grid-template-columns:1fr}.kit-cards.kit-guide a{grid-column:1/-1}

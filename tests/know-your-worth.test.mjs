@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// /create/know-your-worth/: copy approved by Percy 2026-11-28; indexed, in sitemap + llms.txt. Hub/home link waits on his yes for new hub copy.
+// /create/know-your-worth/: copy approved by Percy 2026-11-28; indexed, in sitemap + llms.txt. Hub guide card added on his yes.
 const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
@@ -34,10 +34,13 @@ test('know-your-worth: banned words and no invented dollar rates', () => {
   assert.deepEqual(text.match(/\$\s?\d+/g), ['$100', '$135']);
 });
 
-test('know-your-worth: in sitemap and llms.txt; hub and home unchanged until Percy approves a hub line', () => {
+test('know-your-worth: in sitemap, llms.txt, and one guide card on the /create/ hub (Percy yes 2026-11-28)', () => {
   assert.ok(read('sitemap.xml').includes('<loc>https://deployaxiom.com/create/know-your-worth/</loc>'));
   assert.ok(read('llms.txt').includes('(https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes.'));
-  for (const f of ['create/index.html', 'index.html', 'create/lock-your-look/index.html']) {
-    assert.ok(!read(f).includes('know-your-worth'), `${f} must not link it yet`);
-  }
+  const hub = read('create/index.html');
+  assert.equal((hub.match(/href="\/create\/know-your-worth\/"/g) || []).length, 1);
+  assert.ok(hub.includes('<h2>Before you take a brand deal</h2>') && hub.includes('<div class="kit-cards kit-guide">'));
+  assert.ok(hub.indexOf('kit-guide') > hub.indexOf('5. Drop week words') && hub.indexOf('kit-guide') < hub.indexOf('How every kit works'));
+  assert.ok(read('create/create.css').includes('.kit-cards.kit-guide a{grid-column:1/-1}'));
+  assert.ok(!read('index.html').includes('know-your-worth'));
 });
