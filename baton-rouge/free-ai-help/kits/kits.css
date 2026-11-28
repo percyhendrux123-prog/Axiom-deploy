@@ -1,0 +1,12 @@
+/* Free kits: one-page prompt kits under /baton-rouge/free-ai-help/kits/ */
+.kit-mark{display:block;fill:currentColor;margin:0 0 24px}
+.kit-prompt{position:relative;margin:16px 0 8px;border:1px solid rgba(241,237,228,.25)}
+.kit-prompt pre{margin:0;padding:20px 20px 72px;white-space:pre-wrap;word-break:break-word;font:400 15px/1.55 var(--mono, ui-monospace, monospace);max-width:none}
+.kit-prompt .kit-copy{position:absolute;left:20px;bottom:16px}
+.kit-cards{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:24px;max-width:880px}
+.kit-cards a{display:block;padding:20px;border:1px solid rgba(241,237,228,.25);text-decoration:none;color:inherit}
+.kit-cards a:hover,.kit-cards a:focus-visible{border-color:#F1EDE4}
+.kit-cards strong{display:block;margin-bottom:6px}
+.kit-cards span{font-size:14px;opacity:.8}
+@media (max-width:640px){.kit-cards{grid-template-columns:minmax(0,1fr)}}
+@media print{.masthead,.footer,.skip,.kit-copy,.exits{display:none}body{background:#fff;color:#121316}.kit-prompt{border-color:#121316}.kit-prompt pre{padding-bottom:20px}}
