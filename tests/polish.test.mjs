@@ -10,7 +10,7 @@ test('polish preserves original copy, metadata, images, links and scripts on eve
   for (const [path, expected] of Object.entries(fixture)) {
     const content = read(path).replace(/<script defer src=\"https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js\"[^>]*><\/script>\n?/g, '').replace('home.js?v=10', 'home.js?v=5').replace('chain-terminal.js?v=2', 'chain-terminal.js?v=1').replace(/<link rel="stylesheet"[^>]*>/g, '').replace(/ role="group"/g, '').replace(/\s+/g, ' ').trim();
     assert.equal(createHash('sha256').update(content).digest('hex'), expected, path);
-    if (path !== 'index.html') assert.ok(read(path).includes('/assets/firm.css?v=7'), `${path}: shared letterhead stylesheet`);
+    if (path !== 'index.html') assert.ok(read(path).includes('/assets/firm.css?v=8'), `${path}: shared letterhead stylesheet`);
   }
 });
 

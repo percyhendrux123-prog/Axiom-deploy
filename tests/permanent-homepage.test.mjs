@@ -251,7 +251,7 @@ test('inner pages wear the night shell after the letterhead stylesheet, without 
     ...readdirSync(join(root, 'notes')).filter((d) => statSync(join(root, 'notes', d)).isDirectory()).map((d) => `notes/${d}/index.html`)];
   for (const path of pages) {
     const page = read(path);
-    const firm = page.indexOf('/assets/firm.css?v=7');
+    const firm = page.indexOf('/assets/firm.css?v=8');
     const shell = page.indexOf('/assets/axioma/pages.css?v=');
     assert.ok(firm > 0 && shell > firm, `${path}: pages.css must follow firm.css`);
   }

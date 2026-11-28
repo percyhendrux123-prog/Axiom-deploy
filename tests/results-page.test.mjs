@@ -10,7 +10,7 @@ test('results page is built, linked from the homepage footer and in the sitemap'
   assert.ok(read('netlify.toml').includes('cp -R results dist/results && cp assets/results.css dist/assets/'));
   assert.ok(read('index.html').includes('<li><a href="/results/">Results</a></li>'));
   assert.ok(read('sitemap.xml').includes('https://deployaxiom.com/results/'));
-  assert.ok(page.includes('/assets/firm.css?v=7') && page.includes('/assets/results.css?v=1'));
+  assert.ok(page.includes('/assets/firm.css?v=8') && page.includes('/assets/results.css?v=1'));
 });
 
 test('results page names no client and keeps retired phrases out', () => {
