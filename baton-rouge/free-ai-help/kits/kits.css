@@ -10,3 +10,4 @@
 .kit-cards span{font-size:14px;opacity:.8}
 @media (max-width:640px){.kit-cards{grid-template-columns:minmax(0,1fr)}}
 @media print{.masthead,.footer,.skip,.kit-copy,.exits{display:none}body{background:#fff;color:#121316}.kit-prompt{border-color:#121316}.kit-prompt pre{padding-bottom:20px}}
+@media (max-width:640px){.kit-prompt .kit-copy{right:20px;width:auto}}
