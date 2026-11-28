@@ -1,0 +1,7 @@
+/* Know your worth: small additions to the kit layout. Source lines and lists only. */
+.kyw-src{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--dim,#96928A);overflow-wrap:anywhere}
+.kyw-src a{color:inherit}
+.kyw-facts,.kyw-traps,.kyw-tools{max-width:720px}
+.kyw-traps li,.kyw-tools li{margin-bottom:14px}
+.notes-index .article h3{font-size:18px;font-weight:600;margin:28px 0 4px;max-width:720px}
+@media print{.kyw-src{color:#121316}}

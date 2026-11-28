@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Draft page /create/know-your-worth/: unlinked and noindex until Percy approves the copy.
+const root = new URL('..', import.meta.url).pathname;
+const read = (p) => readFileSync(join(root, p), 'utf8');
+const strip = (h) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ');
+const page = read('create/know-your-worth/index.html');
+const text = strip(page);
+
+test('know-your-worth: noindex, mark, og image, footer, h1, two Copy buttons', () => {
+  assert.ok(page.includes('<meta name="robots" content="noindex">'));
+  assert.ok(page.includes('class="kit-mark"'));
+  assert.ok(page.includes('og:image" content="https://deployaxiom.com/assets/og.png'));
+  assert.ok(page.includes('<h1 id="k-title">Know your worth</h1>'));
+  for (const id of ['p-credit-ask', 'p-fee-ask']) {
+    assert.ok(page.includes(`<pre id="${id}">`) && page.includes(`data-copy="${id}">Copy this</button>`), id);
+  }
+});
+
+test('know-your-worth: sourced facts, five traps, under 18, honest line, tools disclaimer', () => {
+  for (const s of ['MSL and The Influencer League, 2021', 'MSL survey of 550 U.S. influencers, 2023', 'Circular 52', 'Under 18', 'Not made by us. Not endorsed by us.',
+    'Usage rights', 'Whitelisting', 'Exclusivity', 'Forever terms', 'exposure', 'FYPM', 'Black X', 'DealKit', 'Spleet', 'SplitChord']) {
+    assert.ok(text.toLowerCase().includes(s.toLowerCase()), s);
+  }
+});
+
+test('know-your-worth: banned words and no invented dollar rates', () => {
+  const banned = [/protected/i, /copyrighted/i, /guarantee/i, /certified/i, /compliant/i, /operational agent/i, /deployment/i, /missed call/i, /\bleads?\b/i, /(?![©®™])\p{Extended_Pictographic}/u, /#\w/];
+  for (const r of banned) assert.ok(!r.test(text), `${r}`);
+  // The only dollar figures allowed are the sourced 2021 $100 / $135 pair.
+  assert.deepEqual(text.match(/\$\s?\d+/g), ['$100', '$135']);
+});
+
+test('know-your-worth stays unlinked until approved', () => {
+  for (const f of ['create/index.html', 'index.html', 'sitemap.xml', 'llms.txt', 'create/lock-your-look/index.html']) {
+    assert.ok(!read(f).includes('know-your-worth'), `${f} must not link the draft`);
+  }
+});
