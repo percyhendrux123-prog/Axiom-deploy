@@ -82,7 +82,8 @@ test('all new surface links resolve, including fragments, metadata image and sit
     for (const path of ['/', reportPath]) {
       await page.goto(base + path);
       const links = await page.locator('a[href]').evaluateAll((links) => [...new Set(links.map((link) => link.getAttribute('href')))]);
-      for (const href of links.filter((href) => href.startsWith('/') || href.startsWith('#'))) {
+      // A771: /stacks/ is served by a Netlify function (robots-disallowed security trap), not by dist/; checked in tests/stacks-trap.test.mjs.
+      for (const href of links.filter((href) => (href.startsWith('/') || href.startsWith('#')) && !href.startsWith('/stacks/'))) {
         const target = new URL(href, base + path);
         const response = await context.request.get(target.origin + target.pathname);
         assert.equal(response.status(), 200, href);

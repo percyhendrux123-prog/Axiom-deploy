@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /stacks/
 Allow: /
 
 Sitemap: https://deployaxiom.com/sitemap.xml
