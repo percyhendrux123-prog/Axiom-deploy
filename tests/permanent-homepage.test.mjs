@@ -166,7 +166,8 @@ test('homepage keeps the hero direct: headline, plain-English line, two actions,
   // A409: who it's for, founder and place, booking first, brief second, insurance field report linked from the hero.
   // A413 keeps the words and stops "opt-out" and "quiet-hour" breaking at the hyphen.
   // A423 (Percy, 11-14: "no exclusions") deliberately replaces the insurance-and-sales line with examples across fields; the regulated-work clause stays.
-  assert.ok(hero.includes('<p class="hero__for">Built for owner-led firms where everything waits on you: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and founders\u2019 offices. In regulated work, every text clears consent, <span class="nowrap">opt-out</span> and <span class="nowrap">quiet-hour</span> rules before it goes.</p>'));
+  assert.ok(hero.includes('<p class="hero__for">Built for owner-led firms where everything waits on you: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders\u2019 offices. In regulated work, every text clears consent, <span class="nowrap">opt-out</span> and <span class="nowrap">quiet-hour</span> rules before it goes.</p>'));
+  // A855 deliberately aligns the hero list with the fields row and /facts/ (one audience list: fitness studios added).
   // A423: one "Who it's for" card per field, before Limits; only the insurance card links to proof.
   const fields = homepage.match(/<section[^>]*id="fields"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.ok(homepage.indexOf('id="replay"') < homepage.indexOf('id="fields"') && homepage.indexOf('id="fields"') < homepage.indexOf('id="limits"'));

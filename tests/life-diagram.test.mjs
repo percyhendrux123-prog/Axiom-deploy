@@ -44,5 +44,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A603 (Percy yes 11-23) deliberately rewrites the JSON-LD descriptions, adds slogans and the founder's @officialpercyk sameAs; visible copy unchanged.
   // A719 (Percy conditional go 11-28, AXIOM review passed) deliberately adds the Create footer link; nothing else changes.
   // A771 (Percy's Dec 2 go, ship rule passed) deliberately adds one hidden, nofollow link to /stacks/0 (robots-disallowed security trap); nothing visible changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a1eb6088eec8115b3e960ce2d771c39b8499f79a4eed98a3840ac76b506f44a3');
+  // A855 (Percy, 12-04: "Deployaxiom hold lifted") deliberately makes one audience list (adds fitness studios to the hero, meta and JSON-LD to match the fields row and /facts/), adds the founder's LinkedIn sameAs and a hasOfferCatalog (client-care agents; agent security testing as scoping calls); caduceus untouched.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), '4c3272372e67dde9330d6de7db0f33215d237e4cf1646203a16f2dc4d4eecea9');
 });

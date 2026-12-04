@@ -18,6 +18,14 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
 
+## Agent security testing
+
+- Offered as a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit).
+- Deploy Axiom tests whether text planted in that material can get the agent to do something the owner never approved, then puts the owner's rules in code outside the model.
+- Only systems the client owns or runs, with their written OK, using fake receivers and never real third parties. Nothing is called secure, certified or compliant.
+- Status: no escapes in 132 live-model runs; testing ongoing. Those runs tested Deploy Axiom's own setup with fake services only.
+- Details: https://deployaxiom.com/facts/#security
+
 ## How to start
 
 - Book a 15-minute call: https://calendar.app.google/rD42RF3YVLaRV52J6
@@ -29,10 +37,11 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 
 - [Facts](https://deployaxiom.com/facts/): the plain facts about Deploy Axiom, in question-and-answer form.
 - [Home](https://deployaxiom.com/): what the agents handle, what waits for the owner, and who it is for.
-- [Baton Rouge](https://deployaxiom.com/baton-rouge/): an AI receptionist for Baton Rouge businesses that starts with leads and missed calls.
+- [Baton Rouge](https://deployaxiom.com/baton-rouge/): AI agents for Baton Rouge businesses. They handle client care, follow-up and records, so nothing waits on the owner to remember it.
 - [Free AI help, Baton Rouge](https://deployaxiom.com/baton-rouge/free-ai-help/): free, in-person AI help for three independently owned Baton Rouge small businesses, through December 31. One task, one 90-minute session, one 30-minute check-in.
 - [Make your promo on your phone](https://deployaxiom.com/create/): five free kits for artists, DJs, rappers, comedians, hosts, promoters, venues, podcasters and athletes. Free ChatGPT. No computer. One thing at a time.
 - [Know your worth](https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes. Public facts with sources, five deal traps, and two messages to copy.
+- [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for an independent insurance agency, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
 - [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for an independent insurance agency, including what is not proven yet.
 - [Plugins](https://deployaxiom.com/plugins/): six plugins Deploy Axiom runs on its own agents, accepted into the Hermes Agent plugin catalog. Public code for technical reviewers.
 - [Operator layer](https://deployaxiom.com/operator-layer/): how the whole system works for a founder.

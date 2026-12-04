@@ -73,7 +73,10 @@ test('operator-layer page carries no currency amount, price, retired phrase or b
 
 test('operator-layer page is CSP-safe, cites its sources and is wired into the build', () => {
   const html = read(PAGE);
-  assert.ok(!/<style|\sstyle="|<script(?![^>]*\ssrc=)/i.test(html), 'no inline style or script');
+  // A855: one JSON-LD data block is allowed (not executed, so CSP-safe); any other inline script still fails.
+  assert.equal((html.match(/<script type="application\/ld\+json">/g) ?? []).length, 1, 'one JSON-LD block');
+  const withoutLd = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+  assert.ok(!/<style|\sstyle="|<script(?![^>]*\ssrc=)/i.test(withoutLd), 'no inline style or script');
   const scripts = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map(m => m[1]).filter(s => s !== 'https://static.cloudflareinsights.com/beacon.min.js');
   assert.deepEqual(scripts, ['/assets/operator-layer.js?v=1'], 'one local script; the only third party is the cookieless visit counter');
   assert.ok(html.indexOf('/assets/firm.css') < html.indexOf('/assets/axioma/pages.css'), 'night shell after firm.css');
