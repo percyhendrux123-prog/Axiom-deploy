@@ -6,9 +6,10 @@ const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 const BEACON = '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=';
 
+// A913: /safe/ tools promise no tracking, so they carry no beacon (own CSP in netlify.toml).
 test('Cloudflare Web Analytics beacon is on every public page except 404, and the CSP allows only it', () => {
   const pages = execSync('git ls-files "*.html"', { cwd: new URL('.', root).pathname }).toString().split('\n')
-    .filter(f => f && !/^(docs|release-packets|qa|tests|src)\//.test(f) && !f.startsWith('google') && f !== '404.html');
+    .filter(f => f && !/^(docs|release-packets|qa|tests|src|safe)\//.test(f) && !f.startsWith('google') && f !== '404.html');
   assert.ok(pages.length >= 20, 'found public pages');
   for (const p of pages) assert.equal(read(p).split(BEACON).length - 1, 1, `${p}: exactly one beacon`);
   assert.ok(!read('404.html').includes('cloudflareinsights'), '404 stays script-free');

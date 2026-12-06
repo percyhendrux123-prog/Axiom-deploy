@@ -19,11 +19,12 @@
 
 # A912: safe tools (/safe/). Each page also carries its own stricter meta CSP;
 # this rule only has to allow what the pages need: blob: previews (Photo Safe) and
-# the three public registries (Package check). No beacon or tracker script here.
+# the three public registries (Package check), and Google Public DNS + the GitHub
+# API (Exposure snapshot, A913). No beacon or tracker script here.
 [[headers]]
   for = "/safe/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src https://registry.npmjs.org https://api.npmjs.org https://pypi.org; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src https://registry.npmjs.org https://api.npmjs.org https://pypi.org https://dns.google https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     Referrer-Policy = "no-referrer"
 
 [[headers]]
