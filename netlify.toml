@@ -27,6 +27,15 @@
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src https://registry.npmjs.org https://api.npmjs.org https://pypi.org https://dns.google https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
     Referrer-Policy = "no-referrer"
 
+# A915: Key leash runs its file scan in a background worker, and a page's meta CSP
+# does not reach a worker, so /safe/keys/ gets its own header with no outbound
+# connections at all.
+[[headers]]
+  for = "/safe/keys/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Referrer-Policy = "no-referrer"
+
 [[headers]]
   for = "/assets/*"
   [headers.values]
