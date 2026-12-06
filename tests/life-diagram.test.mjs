@@ -47,5 +47,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A855 (Percy, 12-04: "Deployaxiom hold lifted") deliberately makes one audience list (adds fitness studios to the hero, meta and JSON-LD to match the fields row and /facts/), adds the founder's LinkedIn sameAs and a hasOfferCatalog (client-care agents; agent security testing as scoping calls); caduceus untouched.
   // A912 (Percy, 12-06: "of course they go live at deployaxiom.com/safe/") deliberately adds the Safe tools footer link; nothing else changes.
   // A914 (Percy, 12-06: "yes. you have the go") deliberately adds the How we test footer link; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '62bd60925e7d194368f65699dde96a8f2454dec352829922118c46ae1f0e2374');
+  // A927 (Percy, 12-06: the kit's name is "Axiom Safe Tools") deliberately renames the Safe tools footer link to Axiom Safe Tools; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), '9fd26f6a29b312f59c2f040a9d876c856e059399201a9c4595b2dfdbf4607def');
 });
