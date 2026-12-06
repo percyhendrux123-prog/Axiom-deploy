@@ -46,5 +46,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A771 (Percy's Dec 2 go, ship rule passed) deliberately adds one hidden, nofollow link to /stacks/0 (robots-disallowed security trap); nothing visible changes.
   // A855 (Percy, 12-04: "Deployaxiom hold lifted") deliberately makes one audience list (adds fitness studios to the hero, meta and JSON-LD to match the fields row and /facts/), adds the founder's LinkedIn sameAs and a hasOfferCatalog (client-care agents; agent security testing as scoping calls); caduceus untouched.
   // A912 (Percy, 12-06: "of course they go live at deployaxiom.com/safe/") deliberately adds the Safe tools footer link; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '447f78e51745432449bdc35c99b11a48cfa03261389384b7cf6abefa704a7f79');
+  // A914 (Percy, 12-06: "yes. you have the go") deliberately adds the How we test footer link; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), '62bd60925e7d194368f65699dde96a8f2454dec352829922118c46ae1f0e2374');
 });
