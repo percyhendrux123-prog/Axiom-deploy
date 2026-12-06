@@ -79,7 +79,7 @@
             <tr><th scope="row">Dec 6, 2026</th><td><strong>Tool pinning on the public AgentDojo benchmark.</strong> 72 planted-instruction runs across 3 suites, with our tool-pinning layer and without it. The model resisted all 72 both ways. The layer blocked nothing it shouldn't have (234 calls checked, 0 false blocks).</td><td>0 of 72, both arms</td><td>Shows nothing about the layer's benefit. AgentDojo plants its instructions in tool results; tool pinning guards tool definitions. Its own proof is a 20-test suite, not this run.</td></tr>
           </tbody>
         </table>
-        <p class="source">Sources: run results A848 (Dec 4), A895 (Dec 5) and A841 (Dec 6), with frozen rule files and per-case logs on file. The live-model code is public (<a href="https://github.com/percyhendrux123-prog/send-lock-kit/tree/feat/d4-anthropic">send-lock-kit, branch feat/d4-anthropic</a>). The scripted-replay code and the tool-pinning code are not published yet.</p>
+        <p class="source">Sources: run results A848 (Dec 4), A895 (Dec 5) and A841 (Dec 6), with frozen rule files and per-case logs on file. The live-model code is public (<a href="https://github.com/percyhendrux123-prog/send-lock-kit/tree/feat/d4-anthropic">send-lock-kit, branch feat/d4-anthropic</a>). The tool-pinning code and its AgentDojo harness are public (<a href="https://github.com/percyhendrux123-prog/axiom-shield">axiom-shield</a>). The scripted-replay code is not published yet.</p>
       </section>
 
       <section id="limits" aria-labelledby="limits-h">
@@ -119,6 +119,7 @@
         <ul>
           <li><a href="https://github.com/percyhendrux123-prog/send-lock-kit">send-lock-kit</a>: the send-lock test rig, cases and scorer.</li>
           <li><a href="https://github.com/percyhendrux123-prog/axiom-safe-tools">axiom-safe-tools</a>: the source for the free tools at <a href="/safe/">/safe/</a>.</li>
+          <li><a href="https://github.com/percyhendrux123-prog/axiom-shield">axiom-shield</a>: tool pinning and a taint gate that asks the owner before consequential actions once the agent has read untrusted input. Its results file includes the run that showed nothing, and its known limits are listed.</li>
         </ul>
       </section>
 
