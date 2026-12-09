@@ -48,5 +48,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A912 (Percy, 12-06: "of course they go live at deployaxiom.com/safe/") deliberately adds the Safe tools footer link; nothing else changes.
   // A914 (Percy, 12-06: "yes. you have the go") deliberately adds the How we test footer link; nothing else changes.
   // A927 (Percy, 12-06: the kit's name is "Axiom Safe Tools") deliberately renames the Safe tools footer link to Axiom Safe Tools; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '9fd26f6a29b312f59c2f040a9d876c856e059399201a9c4595b2dfdbf4607def');
+  // 2026-12-08 (Percy: "team of insurance agents is more accurate") deliberately renames the insurance note and listing labels and neutralizes the pronoun; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), '7de389941edef656635c6dd7f45d851cf35b542a1a1fe66756189408a222fe46');
 });
