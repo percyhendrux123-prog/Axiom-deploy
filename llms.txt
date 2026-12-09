@@ -41,8 +41,8 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - [Free AI help, Baton Rouge](https://deployaxiom.com/baton-rouge/free-ai-help/): free, in-person AI help for three independently owned Baton Rouge small businesses, through December 31. One task, one 90-minute session, one 30-minute check-in.
 - [Make your promo on your phone](https://deployaxiom.com/create/): five free kits for artists, DJs, rappers, comedians, hosts, promoters, venues, podcasters and athletes. Free ChatGPT. No computer. One thing at a time.
 - [Know your worth](https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes. Public facts with sources, five deal traps, and two messages to copy.
-- [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for an independent insurance agency, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
-- [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for an independent insurance agency, including what is not proven yet.
+- [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for a team of insurance agents, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
+- [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for a team of insurance agents, including what is not proven yet.
 - [Plugins](https://deployaxiom.com/plugins/): six plugins Deploy Axiom runs on its own agents, accepted into the Hermes Agent plugin catalog. Public code for technical reviewers.
 - [Operator layer](https://deployaxiom.com/operator-layer/): how the whole system works for a founder.
 - [Terms](https://deployaxiom.com/terms/) and [Privacy](https://deployaxiom.com/privacy/)

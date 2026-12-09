@@ -28,8 +28,8 @@ test('homepage keeps the business order: hero, example, limits, work, axiom, sto
   assert.ok(home.includes('<summary class="button ghost">Write a short brief</summary>'));
   assert.ok(home.includes('<a class="button contact-call" href="https://calendar.app.google/rD42RF3YVLaRV52J6">Book a 15-minute call</a>'));
   // A413: Work entries carry plain titles, not paths; the insurance entry leads.
-  assert.ok(home.includes('<li class="listing__item"><h3 class="listing__path">Insurance agency client care</h3>'));
-  assert.ok(home.indexOf('Insurance agency client care') < home.indexOf('Escalation desk'));
+  assert.ok(home.includes('<li class="listing__item"><h3 class="listing__path">Insurance team client care</h3>'));
+  assert.ok(home.indexOf('Insurance team client care') < home.indexOf('Escalation desk'));
   // A409: the field report's header books the call too; its closing button still opens the brief in one tap.
   assert.ok(read('field-reports/insurance-client-care/index.html').includes('<a class="nav-cta" href="https://calendar.app.google/rD42RF3YVLaRV52J6">Book a 15-minute call</a></nav>'));
   assert.ok(home.includes('id="brief-composer"'));
@@ -60,8 +60,8 @@ test('insurance field report has the approved limits, artifact, metadata, sitema
   const report = read(path);
   for (const marker of [
     // A413: one kicker scheme across notes and reports (the kind, no number).
-    '<p class="kicker">Field report</p>', "An independent insurance agency's client care is now set up to run without her remembering it. Referral asks still wait for her yes.",
-    'The gap', 'What runs', 'What waits for her', "What isn't proven yet",
+    '<p class="kicker">Field report</p>', "A team of insurance agents now has client care that runs without anyone remembering it. Referral asks still wait for the owner's yes.",
+    'The gap', 'What runs', 'What waits for the owner', "What isn't proven yet",
     'Only one enrolled client has received a check-in.', 'A few delivery paths still pass only in testing.',
     'href="/#contact"', 'href="/notes/"', 'Example record. Client details removed.',
     'width="2400" height="1800"', 'rel="canonical" href="https://deployaxiom.com/field-reports/insurance-client-care/"',
