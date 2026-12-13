@@ -50,5 +50,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A927 (Percy, 12-06: the kit's name is "Axiom Safe Tools") deliberately renames the Safe tools footer link to Axiom Safe Tools; nothing else changes.
   // 2026-12-08 (Percy: "team of insurance agents is more accurate") deliberately renames the insurance note and listing labels and neutralizes the pronoun; nothing else changes.
   // A1048 (Percy 12-10: "add to both sites") deliberately adds the text-only line in #contact and the Text footer link (12-11: hold note in the HTML comment updated at publish); nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a909fc4b786a06a632a571707df2aa5e93418dde0f2ef5d86067c44f9606294b');
+  // One Front Door v2 (Percy 12-13: "update deployaxiom.com/notes/one-front-door to /one-front-door-v2") deliberately points the Findings note row at /notes/one-front-door-v2/ and retitles it "One Front Door, v2"; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'ff5b37851e178cacb4a4855cff898691cfafa09d193b3839bd953f6622689f53');
 });

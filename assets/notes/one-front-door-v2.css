@@ -1,0 +1,44 @@
+/* One Front Door, v2: figure 1. The figure sits on the light plate (axioma/pages.css), so it re-scopes its own palette. Opacity only; no transforms. */
+.article figure.fd{--ink:#121316;--stone:#f1ede4;--muted:#4f535a;--rule:#bdb6a8;--brass:#121316;--strong:#121316;color:var(--ink)}
+.article .fd-prior{font-size:16px;color:var(--muted)}
+.fd .fd-lede{font-size:15px;color:var(--muted);margin:0 0 16px}
+.fd-map{display:grid;gap:8px 18px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);grid-template-areas:
+ "info owner world"
+ "info l1 gate"
+ ". axiom gate"
+ ". l2 check"
+ "hand board check"
+ "hand l3 log"
+ "hand spec log"}
+.fd-side{align-self:center}
+.fd-owner{grid-area:owner}.fd-l1{grid-area:l1}.fd-axiom{grid-area:axiom}.fd-l2{grid-area:l2}.fd-board{grid-area:board}.fd-l3{grid-area:l3}.fd-spec{grid-area:spec}
+.fd-info{grid-area:info}.fd-gate{grid-area:gate}.fd-world{grid-area:world}.fd-check{grid-area:check}.fd-log{grid-area:log}.fd-hand{grid-area:hand}
+.fd-node{border:1px solid var(--ink);background:#fbf9f5;padding:10px 12px;display:flex;flex-direction:column;gap:3px;min-width:0;transition:opacity .28s ease}
+.fd-node b{font:600 13px/1.3 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.fd-node span{font-size:14px;line-height:1.4;color:var(--ink);overflow-wrap:anywhere}
+.fd-node em{font-style:normal;font-size:13px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.fd-door{background:var(--ink)}
+.fd-door b,.fd-door span{color:var(--stone)}
+.fd-side{border-style:dashed;border-color:var(--muted)}
+.fd-check,.fd-gate{border-style:solid;border-width:1px 1px 1px 3px;border-color:var(--ink)}
+.fd-link{display:flex;justify-content:space-between;gap:10px;padding:2px 6px;font:13px/1.4 var(--serif);color:var(--muted);transition:opacity .28s ease}
+.fd-map.is-live .fd-node,.fd-map.is-live .fd-link{opacity:.28}
+.fd-map.is-live .is-on{opacity:1}
+.fd-map.is-live .fd-node.is-on{outline:2px solid var(--ink);outline-offset:2px}
+.fd-paths{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.fd-ctl{background:#f1ede4;border-top:1px solid var(--rule);margin:16px -8px 0;padding:4px 8px 12px}
+.fd-steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.fd button{font:600 14px/1.2 var(--display);letter-spacing:.02em;min-height:44px;padding:0 14px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:0;-webkit-tap-highlight-color:transparent}
+.fd button[aria-pressed="true"],.fd button.primary{background:var(--ink);color:var(--stone)}
+.fd button:disabled{opacity:.45;cursor:default}
+.fd button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fd .fd-say{border-left:3px solid var(--ink);padding:6px 12px;margin:10px 0 4px;font-size:16px;line-height:1.5;color:var(--ink);min-height:3em}
+.fd .fd-count{font:13px var(--serif);color:var(--muted)}
+@media (max-width:640px){
+ .fd-map{grid-template-columns:minmax(0,1fr);grid-template-areas:"owner" "l1" "axiom" "l2" "board" "l3" "spec" "check" "info" "gate" "world" "log" "hand"}
+ .fd-side{align-self:stretch}
+ .fd-paths button{flex:1 1 45%}
+ .fd .fd-say{font-size:15px;min-height:0}
+ .fd.is-stepping .fd-ctl{position:sticky;bottom:0;z-index:1}
+}
+@media (prefers-reduced-motion:reduce){.fd-node,.fd-link{transition:none}}

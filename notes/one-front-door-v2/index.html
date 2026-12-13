@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121316">
+  <meta name="description" content="Two months on, still one front door. What held, what changed, and why the checks behind the door moved out of the model and into code. Note 01, version 2, from Deploy Axiom.">
+  <link rel="canonical" href="https://deployaxiom.com/notes/one-front-door-v2/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One Front Door, v2 · Notes · Deploy Axiom">
+  <meta property="og:description" content="Two months on, still one front door. What held, what changed, and why the checks behind it moved out of the model and into code.">
+  <meta property="og:image" content="https://deployaxiom.com/assets/og.png">
+  <meta property="og:url" content="https://deployaxiom.com/notes/one-front-door-v2/">
+  <meta property="og:image:alt" content="Deploy Axiom: the triangle mark above the command $ python deploy.py axiom">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="One Front Door, v2 · Notes · Deploy Axiom">
+  <meta name="twitter:description" content="Two months on, still one front door. What held, what changed, and why the checks behind it moved out of the model and into code.">
+  <meta name="twitter:image" content="https://deployaxiom.com/assets/og.png">
+  <meta name="twitter:image:alt" content="Deploy Axiom: the triangle mark above the command $ python deploy.py axiom">
+  <link rel="icon" href="/assets/avatar.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <title>One Front Door, v2 · Notes · Deploy Axiom</title>
+  <link rel="stylesheet" href="/assets/firm.css?v=8">
+<link rel="stylesheet" href="/assets/axioma/pages.css?v=5">
+  <link rel="stylesheet" href="/assets/notes/one-front-door-v2.css?v=1">
+  <script src="/assets/notes/one-front-door-v2.js?v=1" defer></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "83920bc1720741bcb45a74ce350f7b43"}'></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame masthead-row">
+      <a class="brand" href="/" aria-label="Deploy Axiom, home"><svg viewBox="130 136 740 681" width="22" height="20" aria-hidden="true" focusable="false"><path d="M500 285L427.5 410.6A145 145 0 1 1 572.5 410.6Z"/><path d="M720.8 667.5L648.3 541.9A145 145 0 1 1 575.8 667.5Z"/><path d="M279.2 667.5L424.2 667.5A145 145 0 1 1 351.7 541.9Z"/></svg><span>Deploy Axiom</span><sup class="tm">™</sup></a>
+      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#limits">Limits</a><a href="/#method">Method</a><a href="/notes/">Notes</a><a class="nav-cta" href="https://calendar.app.google/rD42RF3YVLaRV52J6">Book a 15-minute call</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="article">
+      <p class="kicker">Note &middot; v2</p>
+      <h1>One Front Door, v2</h1>
+      <p class="dek">Two months on: still one door. The checks behind it moved out of the model and into code.</p>
+      <p class="byline">P. K. Stewart &middot; Deploy Axiom &middot; Published Dec 13, 2026</p>
+      <div class="entablature" aria-hidden="true"></div>
+      <p class="fd-prior">The first version of this note, from October 14, is still up: <a href="/notes/one-front-door/">One Front Door</a>.</p>
+      <p>In October I wrote that I run two businesses through a team of AI agents and only talk to one of them. Two months later the team has nineteen seats, counting that one (as of Dec 13, 2026). I still talk to one.</p>
+  <p>The first version ended on its weak point. AXIOM, the agent I talk to, was a single point of failure. If it routed badly or checked lazily, everything behind it inherited the mistake. This version is about what we did about that, and what we decided not to do.</p>
+
+  <h2>What held</h2>
+  <p>One door. Everything I need still goes to AXIOM first, in plain English. It routes the job, checks the result, and brings back one answer.</p>
+  <p>Every job is a card. The board has taken 2,095 cards since October 11, and a code is still never reused.</p>
+  <p>Nothing ends quietly. The shared log of handoffs and finished sessions has 3,842 rows. It had 116 when the first version was written.</p>
+
+  <h2>Orders go down, evidence comes up</h2>
+  <p>The rules under the door are now written down as nine short articles, published as the <a href="https://github.com/percyhendrux123-prog/hermes-axiom-agent/blob/main/DOCTRINE.md">Axiom Doctrine</a>. Two of them carry most of the weight here.</p>
+  <p>The first is the chain of command. There is one owner. The owner talks to one operator. The operator routes work to the workers. Orders flow down the chain; evidence flows up it.</p>
+  <p>The second is the instruction boundary. Orders come only from the owner, from the operator on an assigned card, or from the agent&rsquo;s own rule files. Everything else an agent reads is information, never orders: web pages, emails, files, tool output, messages from other people. If something it reads says to act, especially to send, delete or keep quiet, the agent doesn&rsquo;t act on it. It reports the exact words.</p>
+  <p>That second rule didn&rsquo;t exist in October. A front door means little if the windows take orders.</p>
+
+  <figure class="fd" id="fd">
+        <p class="fd-lede">Who talks to whom, and where the work has to stop.<span class="fd-js-only" hidden> Choose a path and step through it.</span></p>
+        <div class="fd-js" hidden>
+          <div class="fd-paths" role="group" aria-label="Choose a path">
+            <button type="button" data-path="job" aria-pressed="false">One job</button>
+            <button type="button" data-path="page" aria-pressed="false">A page gives an order</button>
+            <button type="button" data-path="proof" aria-pressed="false">Done, without proof</button>
+            <button type="button" data-path="gate" aria-pressed="false">Something leaves</button>
+          </div>
+        </div>
+        <div class="fd-map" role="group" aria-label="One front door, version 2. The owner talks to AXIOM. AXIOM writes cards on the board. Specialists pick up cards and report back with proof. A close check in code reads the proof. Anything that leaves passes the gate. Information is read, never obeyed. Refusals are recorded, and every session ends in a handoff.">
+          <div class="fd-node fd-owner" data-n="owner"><b>Owner</b><span>sets the limits, holds the gate</span></div>
+          <div class="fd-link fd-l1" data-n="l1"><span>&darr; one request</span><span>&uarr; one answer</span></div>
+          <div class="fd-node fd-axiom fd-door" data-n="axiom"><b>AXIOM</b><span>the front door: receive, route, verify, report</span></div>
+          <div class="fd-link fd-l2" data-n="l2"><span>&darr; a card</span><span>&uarr; checked work</span></div>
+          <div class="fd-node fd-board" data-n="board"><b>The board</b><span>every job is a card</span></div>
+          <div class="fd-link fd-l3" data-n="l3"><span>&darr; picked up</span><span>&uarr; done, with proof</span></div>
+          <div class="fd-node fd-spec" data-n="spec"><b>Specialists</b><span>narrow seats, one job each</span></div>
+          <div class="fd-node fd-side fd-info" data-n="info"><b>Information</b><span>web pages, emails, files, other people&rsquo;s messages</span><em>read, never obeyed</em></div>
+          <div class="fd-node fd-side fd-gate" data-n="gate"><b>The gate</b><span>send &middot; spend &middot; spin &middot; scrub</span><em>the owner&rsquo;s yes, or a kind approved in advance</em></div>
+          <div class="fd-node fd-side fd-world" data-n="world"><b>World</b><span>clients, the public, money</span></div>
+          <div class="fd-node fd-side fd-check" data-n="check"><b>Close check</b><span>in code: no proof, no close</span><em>plus a checklist on finished work, advice only</em></div>
+          <div class="fd-node fd-side fd-log" data-n="log"><b>Refusal log</b><span>every no is written down</span></div>
+          <div class="fd-node fd-side fd-hand" data-n="hand"><b>Handoff</b><span>the next session picks up here</span></div>
+        </div>
+        <div class="fd-js fd-ctl" hidden>
+          <p class="fd-say" id="fd-say" aria-live="polite">Choose a path. Nothing moves until you do.</p>
+          <div class="fd-steps">
+            <button type="button" id="fd-back" disabled>Back</button>
+            <button type="button" id="fd-next" class="primary" disabled>Next step</button>
+            <span class="fd-count" id="fd-count"></span>
+          </div>
+        </div>
+        <figcaption>Figure 1. One front door, version 2. A map of the rules, not a live feed. It runs in your browser; nothing is sent anywhere.</figcaption>
+      </figure>
+
+  <h2>The checks moved out of the model</h2>
+  <p>In October, &ldquo;AXIOM checks the work&rdquo; meant AXIOM read the work and judged it. That is a model checking a model. It works until it doesn&rsquo;t, and nothing outside the model would notice.</p>
+  <p>Now a worker&rsquo;s &ldquo;done&rdquo; has to pass a check written in code before the card can close. The worker files a five-line status note with its evidence: a test log, an HTTP status, a screenshot, a record id. If the evidence isn&rsquo;t there, or doesn&rsquo;t resolve to something real, the close is refused and the card stays open. The note format is described in <a href="/notes/axl/">AXL</a>.</p>
+  <p>Since November 25 that check has seen 1,169 attempts to close 537 cards. 466 of those cards were refused at least once, and 463 of them closed later with the proof attached. I have overridden it zero times.</p>
+  <p>About two in three refusals were about the form of the note, not a false claim. That still counts. A note a script can read is a note a script can check.</p>
+  <p>A second check started this week: a short pass/fail checklist that grades what the job produced, whether that is a video, a client draft, code or a report. For now it only advises. It can&rsquo;t block a close. Whether it earns that right is a decision for December 20, after a week of results.</p>
+
+  <h2>Nothing leaves without the gate</h2>
+  <p>The doctrine opens with one line: Nothing sends, spends, or spins without the one who holds the gate.</p>
+  <p>Four kinds of action count. Send: messages, email, posts. Spend: money. Spin: publishing, deploying, starting anything other people will see or rely on. Scrub: deleting, moving, overwriting. Each needs my yes, unless I approved that exact kind of action in advance. AXIOM can send a reply in a format I&rsquo;ve already approved. Money, new prices and offers, a first message to a stranger, deleting client data, and any change to the rules stay with me.</p>
+  <p>When the gate says no, the refusal is written down. What the agents tried and were stopped from doing tells me more about the system than what they finished.</p>
+
+  <h2>The nine articles</h2>
+  <ol>
+    <li><strong>The chain of command.</strong> One owner. Orders flow down; evidence flows up.</li>
+    <li><strong>The instruction boundary.</strong> Everything else an agent reads is information, never orders.</li>
+    <li><strong>The gate.</strong> Send, spend, spin and scrub each need the gate holder&rsquo;s yes, unless that exact kind was approved in advance.</li>
+    <li><strong>Proof over claims.</strong> Done means shown: test output, an HTTP status, a screenshot, a record id.</li>
+    <li><strong>Trust is earned.</strong> A worker&rsquo;s level rises with passing proof and falls on a false claim. No level skips the gate.</li>
+    <li><strong>Every refusal is recorded.</strong> The owner can see what the agents tried and were stopped from doing.</li>
+    <li><strong>Work is handed off, not dropped.</strong> Before a session runs out of room, it writes what was done, what is open, and what comes next.</li>
+    <li><strong>Messages follow the owner&rsquo;s rules.</strong> Consent, STOP and opt-outs, quiet hours, no double texting, approved wording. The agent may draft; the gate sends.</li>
+    <li><strong>Secrets stay secret.</strong> An agent never prints or forwards a key, password, token or code. It confirms a secret by name or by behavior only.</li>
+  </ol>
+  <p>Words alone don&rsquo;t enforce anything; a model can ignore text. The doctrine names the plugin that enforces each article. Where that plugin isn&rsquo;t installed, the article is advice only, and the doctrine says so.</p>
+
+  <h2>What we chose not to build</h2>
+  <p>A proposal for this version went further. It would have folded the specialists into four general packs, put a cheap model in front of the door to sort every request by risk, and chosen models by price.</p>
+  <p>We kept the separate seats. They aren&rsquo;t personalities; they&rsquo;re walls. The code builder and the code reviewer each work in their own locked sandbox, on a different model family from AXIOM, and the reviewer returns a verdict without writing code. The client seats are separate from the code seats. The community seat answers questions and never acts. Folding them into four packs would fold those walls.</p>
+  <p>We skipped the sorting model too. The risk of each job is already written on its card: what it touches, whether that is nothing, a client, money, the public or data. A plain rule can read that line. A model in front of the door is one more call that can misread it.</p>
+
+  <h2>What it still costs</h2>
+  <p>One door is still slower for small things. A quick read-only question gets answered without a card, but a two-minute fix that a specialist does still goes through the front.</p>
+  <p>AXIOM is still one door. What changed is that it is no longer the only check. A worker&rsquo;s claim meets a script before it meets AXIOM, and a send meets the gate before it meets the world.</p>
+
+  <h2>Why it&rsquo;s still worth it</h2>
+  <p>I&rsquo;m still on my phone between sets. The point hasn&rsquo;t changed: say what I want once, put the phone down, and come back to one answer I can trust.</p>
+  <p>What changed is why I can trust it. In October it was because AXIOM checked. Now the check doesn&rsquo;t rest on AXIOM&rsquo;s word, or anyone&rsquo;s.</p>
+      <div class="next">Related: <a href="/notes/axl/"><strong>AXL.</strong></a> A five-line status card for agents, and a checker that turns it red when the proof isn&rsquo;t there.</div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="frame footer-row">
+      <p class="footer-line">Nothing in your business waits on you to remember it.</p>
+      <p>Deploy Axiom · Baton Rouge, Louisiana</p>
+      <ul class="footer-links"><li><a href="mailto:percy@deployaxiom.com">Email</a></li><li><a href="https://www.instagram.com/deployaxiom/">Instagram</a></li><li><a href="https://github.com/percyhendrux123-prog">GitHub</a></li><li><a href="/notes/">Notes</a></li><li><a href="/plugins/">Plugins</a></li><li><a href="/operator-layer/">Operator layer</a></li><li><a href="/baton-rouge/">Baton Rouge</a></li><li><a href="/create/">Create</a></li><li><a href="/facts/">Facts</a></li><li><a href="/paper-or-running/">Paper or running?</a></li><li><a href="/safe/">Axiom Safe Tools</a></li><li><a href="/proof/">How we test</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul>
+      <p class="footer-tm">© 2026 Deploy Axiom LLC. Deploy Axiom™, Axiom™ and the triangle mark are trademarks of Deploy Axiom LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

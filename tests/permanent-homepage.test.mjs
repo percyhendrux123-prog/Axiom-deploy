@@ -57,7 +57,7 @@ test('homepage states the headline, engagements, method, limits, notes and conta
     'Work', 'Clients are described rather than named',
     'Intake', 'Context', 'Preparation', 'Decision', 'Record',
     'waits for the owner', 'Limits of authority', 'A draft is never an approval.',
-    '/notes/one-front-door/',
+    '/notes/one-front-door-v2/',
   ]) assert.ok(homepage.includes(marker), `missing homepage marker: ${marker}`);
   for (const retiredLead of [/missed calls/i, /web leads/i, /answer your phones?/i]) {
     assert.ok(!retiredLead.test(homepage.replace(/<[^>]+>/g, ' ')), `retired lead language: ${retiredLead}`);
