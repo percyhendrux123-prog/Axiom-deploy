@@ -1,0 +1,39 @@
+/* Agent readiness scorecard. Night palette from pages.css. Same patterns as paper-or-running.css. */
+.rdy-sec{margin-top:40px}
+.rdy-sec h2,.rdy-result h2{font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.2;margin:0 0 12px}
+.rdy-prompts{padding-left:1.4em}
+.rdy-prompts li{margin-bottom:8px}
+.rdy-form{margin-top:20px}
+.rdy-area{margin-top:28px}
+.rdy-area h3{margin:0;font:500 12px/1.6 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.rdy-q{border:0;border-top:1px solid var(--rule);margin:0;padding:20px 0 12px;min-width:0}
+.rdy-q legend{padding:0;margin-bottom:14px;display:block;width:100%}
+.rdy-q legend span{display:block;font:600 19px/1.4 var(--display);color:var(--strong);letter-spacing:-.01em}
+.rdy-q legend .rdy-n{margin:0 0 6px;font:500 12px/1.6 var(--serif);color:var(--dim);letter-spacing:.04em}
+.rdy .rdy-opt{display:flex;gap:12px;align-items:flex-start;min-height:44px;padding:10px 14px;margin:0 0 8px;border:1px solid var(--rule);background:var(--panel);cursor:pointer;color:var(--text);font:400 15px/1.5 var(--display);letter-spacing:0;text-transform:none;box-sizing:border-box}
+.rdy-opt:hover{border-color:var(--dim)}
+.rdy .rdy-opt input{width:18px;height:18px;min-height:0;padding:0;flex:0 0 18px;margin:3px 0 0;accent-color:var(--strong)}
+.rdy-opt:has(input:checked){border-color:var(--strong);color:var(--strong)}
+.rdy-opt:focus-within{outline:1px solid var(--strong);outline-offset:2px}
+.rdy-pts{flex:0 0 auto;font:500 13px/1.7 var(--serif);color:var(--dim)}
+.rdy-bar{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:16px;margin:16px 0 0;padding:12px 14px;background:var(--night);border:1px solid var(--strong);font:500 13px/1.5 var(--serif);color:var(--strong)}
+.rdy-bar[hidden]{display:none}
+.rdy-nojs{border:1px solid var(--rule);padding:12px 14px;color:var(--strong)}
+.rdy-result{border-top:1px solid var(--rule);margin-top:40px;padding-top:32px}
+.rdy-total strong{font:640 clamp(2rem,6vw,2.75rem)/1.1 var(--display);color:var(--strong);letter-spacing:-.03em;margin-right:12px}
+.rdy-total span{font:500 13px/1.6 var(--serif);color:var(--dim)}
+.rdy-result h3{font:600 18px/1.4 var(--display);color:var(--strong);margin:24px 0 8px}
+.rdy .rdy-bars{list-style:none;padding:0;margin:20px 0}
+.rdy .rdy-bars li{margin:0 0 14px;padding:0}
+.rdy-bars .rdy-label{display:flex;justify-content:space-between;font:500 14px/1.6 var(--serif);color:var(--mid)}
+.rdy-bars .rdy-track{display:block;height:10px;background:var(--panel);border:1px solid var(--rule);margin-top:6px}
+.rdy-bars .rdy-fill{display:block;height:100%;background:var(--strong)}
+.rdy-again{min-height:48px;padding:12px 22px;margin-top:12px;background:transparent;color:var(--mid);border:1px solid var(--rule);font:600 15px/1 var(--display);cursor:pointer}
+.rdy-again:hover{border-color:var(--strong);color:var(--strong)}
+.rdy .rdy-bands,.rdy .rdy-steps,.rdy .rdy-owners{list-style:none;padding:0;margin:16px 0 0}
+.rdy .rdy-bands li,.rdy .rdy-steps li,.rdy .rdy-owners li{padding:12px 14px;margin:0 0 8px;border:1px solid var(--rule);background:var(--panel)}
+.rdy .rdy-bands li[aria-current],.rdy .rdy-steps li[aria-current]{border-color:var(--strong)}
+.rdy-tag{display:block;margin:0 0 4px;font:500 12px/1.6 var(--serif);letter-spacing:.08em;text-transform:uppercase;color:var(--strong)}
+.rdy-source p{color:var(--mid)}
+.rdy-close{border-top:1px solid var(--rule);padding-top:20px;margin-top:40px}
+@media (max-width:640px){.rdy-q legend span{font-size:18px}.rdy-bar{flex-direction:column;gap:2px}}
