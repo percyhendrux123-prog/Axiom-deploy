@@ -132,3 +132,18 @@ test('with JavaScript off the questions, bands, steps and owners still read', as
     await ctx.close();
   } finally { await browser.close(); }
 });
+
+test('A1181 copy: tied areas read as a list, and the 7-12 band does not mention zeros when there are none', async () => {
+  const browser = await chromium.launch();
+  try {
+    const { page } = await open(browser);
+    for (let i = 0; i < 9; i++) await pick(page, NAMES[i], 1);
+    const step = await page.textContent('#rdy-step');
+    assert.ok(step.includes('Route, Runtime, Evidence, Judgment and Rules are at the same level'), step);
+    assert.ok(!/ and \w+ and /.test(step), 'no "A and B and C" chain');
+    assert.match(await page.textContent('#rdy-read'), /^The agent can be built now\. Nothing scored 0/);
+    await pick(page, 's1', 0);
+    assert.match(await page.textContent('#rdy-read'), /The zeros are the schedule risk/);
+    await page.close();
+  } finally { await browser.close(); }
+});

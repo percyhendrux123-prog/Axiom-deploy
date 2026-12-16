@@ -67,7 +67,7 @@
     if (!complete) return;
     var band = bandFor(total);
     $('rdy-band').textContent = total + ' of ' + MAX + ': ' + band.name;
-    $('rdy-read').textContent = band.read;
+    $('rdy-read').textContent = (band.n === 2 && zeros.length === 0) ? 'The agent can be built now. Nothing scored 0, so the schedule risk sits in the questions you scored 1. Request those this week.' : band.read;
     var bandLi = document.querySelector('#rdy-bands li[data-band="' + band.n + '"]');
     if (bandLi) tag(bandLi, 'Your band');
     var bars = $('rdy-bars');
@@ -105,7 +105,7 @@
     step.appendChild(document.createTextNode(stepLi.textContent.replace(/^[^.]*\.\s*/, '')));
     if (tied.length > 1) {
       var others = tied.slice(1).map(function (r) { return r.a.name; });
-      step.appendChild(document.createTextNode(' ' + others.join(' and ') + (others.length > 1 ? ' are' : ' is') + ' at the same level; the steps for ' + (others.length > 1 ? 'them are' : 'it is') + ' listed under One step per area.'));
+      step.appendChild(document.createTextNode(' ' + (others.length > 1 ? others.slice(0, -1).join(', ') + ' and ' + others[others.length - 1] : others[0]) + (others.length > 1 ? ' are' : ' is') + ' at the same level; the steps for ' + (others.length > 1 ? 'them are' : 'it is') + ' listed under One step per area.'));
     }
     tag(stepLi, 'Your lowest area');
     tied.slice(1).forEach(function (r) { tag($('step-' + r.a.id), 'Also lowest'); });

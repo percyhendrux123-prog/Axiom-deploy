@@ -52,5 +52,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1048 (Percy 12-10: "add to both sites") deliberately adds the text-only line in #contact and the Text footer link (12-11: hold note in the HTML comment updated at publish); nothing else changes.
   // One Front Door v2 (Percy 12-13: "update deployaxiom.com/notes/one-front-door to /one-front-door-v2") deliberately points the Findings note row at /notes/one-front-door-v2/ and retitles it "One Front Door, v2"; nothing else changes.
   // A1179 (Percy 12-15: "it goes on the site") deliberately swaps the Findings Essay row from Weights to "I applied for a job I already have"; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '76136634b0535f1f9c333f11249e05d35183de4126cf233a35ecffd9ecc0ae4a');
+  // A1181 (Percy 12-16: "your call") deliberately adds the Readiness scorecard footer link after Paper or running?; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a5b0772886ddaf8e8d5a0386e0f90fbff5f27800488c5de3c702c3bc8c249782');
 });

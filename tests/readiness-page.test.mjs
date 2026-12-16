@@ -8,7 +8,7 @@ const js = read('assets/readiness.js');
 
 test('readiness page is canonical, wired into the build and the sitemap', () => {
   assert.ok(page.includes('<link rel="canonical" href="https://deployaxiom.com/readiness/">'));
-  assert.ok(page.includes('/assets/readiness.css?v=1') && page.includes('/assets/readiness.js?v=1'));
+  assert.ok(page.includes('/assets/readiness.css?v=1') && page.includes('/assets/readiness.js?v=2'));
   assert.ok(existsSync(new URL('../assets/readiness.css', import.meta.url)));
   assert.ok(read('netlify.toml').includes('cp -R readiness dist/readiness && cp assets/readiness.css assets/readiness.js dist/assets/'));
   assert.ok(read('sitemap.xml').includes('<loc>https://deployaxiom.com/readiness/</loc>'));
