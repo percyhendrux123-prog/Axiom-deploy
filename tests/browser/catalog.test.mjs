@@ -7,7 +7,8 @@ import { chromium } from 'playwright';
 
 const root = new URL('../..', import.meta.url);
 const dist = resolve(root.pathname, 'dist');
-const plugins = ['tripwire', 'handydandy', 'hermes-axioma', 'hermes-standing', 'hermes-gatekeeper', 'hermes-axiom-agent'];
+// A1222 (H125 M1) deliberately lists all thirteen catalog entries as of 2026-12-17.
+const plugins = ['tripwire', 'handydandy', 'hermes-axioma', 'hermes-standing', 'hermes-gatekeeper', 'hermes-axiom-agent', 'chiron', 'send-lock', 'hermes-axiom-coach', 'run-receipts', 'hermes-declines', 'front-desk', 'handsoff-handoff'];
 let browser, server, base;
 before(async () => {
   const config = await readFile(new URL('netlify.toml', root), 'utf8');
