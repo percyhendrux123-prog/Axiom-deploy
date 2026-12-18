@@ -50,15 +50,25 @@ CHECKS += [
     ("proof table link", r"/proof/#results", ["facts", "llms.txt"]),
     ("H1 per action", r"one action at a time", ["home", "home-ld", "facts", "facts-ld", "llms.txt", "proof"]),
     ("H1 standing", r"(?i)(approve[sd]? (once|in advance)[^.]{0,40}by name|approved in advance by name|Approved in advance)", ["home", "facts", "llms.txt", "proof"]),
+    ("name bridge facts", r"<p>P\. K\. \(Percy Keith\) Stewart, founder of Deploy Axiom", ["facts"]),
+    ("name bridge llms", r"Founder: P\. K\. \(Percy Keith\) Stewart", ["llms.txt"]),
+    ("alternateName", r'"alternateName": "Percy Keith Stewart"', ["home-ld", "facts-ld"]),
     ("dateModified", r'"dateModified": "2026-12-17"', ["home-ld", "facts-ld", "proof-ld"]),
 ]
 STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|\b6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
          ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1"),
          ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins"), ("ledger 1180", r"\b1180\b"),
          ("14 plugins", r"(?i)\b(fourteen|14) (plugins|accepted|entries)|one direct commit"),
-         ("old results ledger", r">345<|>212<|>123<"), ("independently verified", r"independently verified"),
-         ("Percy Keith (held)", r"Percy Keith")]
+         ("old results ledger", r">345<|>212<|>123<"), ("independently verified", r"independently verified")]
 fails, rows = 0, []
+# A1227 name bridge: "Percy Keith" may appear only in these exact places; any other hit on any surface fails.
+ALLOWED_PK = {"facts": [r"<p>P\. K\. \(Percy Keith\) Stewart, founder of Deploy Axiom"], "llms.txt": [r"Founder: P\. K\. \(Percy Keith\) Stewart"],
+              "home-ld": [r'"alternateName": "Percy Keith Stewart"'], "facts-ld": [r'"alternateName": "Percy Keith Stewart"']}
+for s, txt in S.items():
+    total = len(re.findall(r"Percy Keith", txt)); allowed = sum(len(re.findall(a, txt)) for a in ALLOWED_PK.get(s, []))
+    extra = total - allowed
+    if extra or allowed > len(ALLOWED_PK.get(s, [])): fails += 1; rows.append(f"FAIL  Percy Keith outside the bridge  {s:9} total={total} allowed={allowed}")
+    else: rows.append(f"PASS  Percy Keith bridge-only     {s:9} total={total}")
 for name, rx, surfaces in CHECKS:
     for s in surfaces:
         n = len(re.findall(rx, S[s]))

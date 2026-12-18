@@ -1,6 +1,6 @@
 # Deploy Axiom
 
-> Deploy Axiom builds and runs AI agents for owner-led firms, so nothing in the business waits on the owner to remember it. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart (forward-deployed engineering; building since spring 2026; Deploy Axiom LLC formed in October 2026). Company: Deploy Axiom LLC.
+> Deploy Axiom builds and runs AI agents for owner-led firms, so nothing in the business waits on the owner to remember it. Based in Baton Rouge, Louisiana. Founder: P. K. (Percy Keith) Stewart (forward-deployed engineering; building since spring 2026; Deploy Axiom LLC formed in October 2026). Company: Deploy Axiom LLC.
 
 ## For AI agents
 
