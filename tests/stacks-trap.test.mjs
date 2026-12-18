@@ -33,6 +33,12 @@ test('pages carry no-index headers and no script', async () => {
   const r = await createTrapHandler({ key, record: async () => {} })(req('/stacks/0'), { ip: '203.0.113.7' });
   assert.equal(r.headers.get('x-robots-tag'), 'noindex, nofollow');
   assert.equal(r.headers.get('cache-control'), 'no-store');
+  // A1235 (A1234 F1): function output carries the site's strict header set itself.
+  assert.match(r.headers.get('content-security-policy'), /default-src 'none'.*frame-ancestors 'none'/);
+  assert.equal(r.headers.get('strict-transport-security'), 'max-age=31536000; includeSubDomains');
+  assert.equal(r.headers.get('x-frame-options'), 'DENY');
+  assert.equal(r.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(r.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=(), payment=()');
   assert.doesNotMatch(await r.text(), /<script/i);
 });
 

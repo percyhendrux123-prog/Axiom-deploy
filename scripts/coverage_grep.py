@@ -58,7 +58,7 @@ CHECKS += [
 STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|\b6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
          ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1"),
          ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins"), ("ledger 1180", r"\b1180\b"),
-         ("14 plugins", r"(?i)\b(fourteen|14) (plugins|accepted|entries)|one direct commit"),
+         ("14 plugins", r"(?i)\b(fourteen|14) (plugins|accepted|entries)|one direct commit|\b(the|a) direct commit\b"),
          ("old results ledger", r">345<|>212<|>123<"), ("independently verified", r"independently verified")]
 fails, rows = 0, []
 # A1227 name bridge: "Percy Keith" may appear only in these exact places; any other hit on any surface fails.

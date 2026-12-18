@@ -75,8 +75,15 @@ export function fingerprint(request,context) {
 
 const nextHref=(path,depth)=>`/stacks/${depth+1}-${createHash('md5').update(path+'0').digest('hex').slice(0,6)}`;
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// A1235 (A1234 F1): function output does not get the netlify.toml [[headers]] set, so the
+// decoy carries the same strict headers as every other page (no scripts here, so the CSP is tighter).
 const HEAD={'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-robots-tag':'noindex, nofollow',
-  'x-content-type-options':'nosniff'};
+  'x-content-type-options':'nosniff',
+  'content-security-policy':"default-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  'strict-transport-security':'max-age=31536000; includeSubDomains',
+  'x-frame-options':'DENY',
+  'referrer-policy':'strict-origin-when-cross-origin',
+  'permissions-policy':'camera=(), microphone=(), geolocation=(), payment=()'};
 
 export function createTrapHandler({key,record}) {
   return async (request,context)=>{
