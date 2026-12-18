@@ -21,9 +21,13 @@ CORE7 = ["home", "home-ld", "facts", "facts-ld", "proof", "proof-ld", "llms.txt"
 CHECKS = [(t, re.escape(t), CORE7) for t in TOOLS]
 CHECKS += [
     ("Halo", r"Halo verifier", CORE7),
-    ("14 plugins", r"14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit \(as of Dec 17, 2026\)", ["home", "home-ld", "facts", "facts-ld", "proof", "llms.txt"]),
-    ("14 on /plugins/", r"14 accepted, Oct 29 to Nov 26, 2026", ["plugins"]),
+    ("16 plugins", r"16 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus three direct commits \(as of Dec 17, 2026\)", ["home", "home-ld", "facts", "facts-ld", "proof", "llms.txt"]),
+    ("16 on /plugins/", r"16 accepted, Oct 29 to Dec 6, 2026", ["plugins"]),
     ("repeat-pause yaml", r"plugin-catalog/repeat-pause\.yaml", ["plugins"]),
+    ("wet-paint yaml", r"plugin-catalog/wet-paint\.yaml", ["plugins"]),
+    ("expect yaml", r"plugin-catalog/expect\.yaml", ["plugins"]),
+    ("wet-paint commit", r"commit/8680c80b05da750849b8a52a0bb6a1e7d3f8e2d5", ["plugins"]),
+    ("expect commit", r"commit/108a8fec77845d40a09b889aa10dfb55f60790a0", ["plugins"]),
     ("20 merged", r"20 (merged pull requests|pull requests reviewed and merged)", ["home", "facts", "llms.txt", "proof"]),
     ("ledger 1,174", r'ledger__num">1,174<', ["home"]),
     ("ledger 1,174 results", r">1,174<", ["results"]),
@@ -48,9 +52,10 @@ CHECKS += [
     ("H1 standing", r"(?i)(approve[sd]? (once|in advance)[^.]{0,40}by name|approved in advance by name|Approved in advance)", ["home", "facts", "llms.txt", "proof"]),
     ("dateModified", r'"dateModified": "2026-12-17"', ["home-ld", "facts-ld", "proof-ld"]),
 ]
-STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
+STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|\b6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
          ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1"),
          ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins"), ("ledger 1180", r"\b1180\b"),
+         ("14 plugins", r"(?i)\b(fourteen|14) (plugins|accepted|entries)|one direct commit"),
          ("old results ledger", r">345<|>212<|>123<"), ("independently verified", r"independently verified"),
          ("Percy Keith (held)", r"Percy Keith")]
 fails, rows = 0, []

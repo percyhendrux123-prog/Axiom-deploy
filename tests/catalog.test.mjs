@@ -26,12 +26,15 @@ const expected = [
   { name: 'hermes-declines', version: '0.1.0', date: '2026-11-24', label: 'Nov 24, 2026', pr: 158865, repo: 'hermes-declines' },
   { name: 'front-desk', version: '0.2.0', date: '2026-11-26', label: 'Nov 26, 2026', pr: 160274, repo: 'hermes-front-desk' },
   { name: 'handsoff-handoff', version: '0.1.1', date: '2026-11-26', label: 'Nov 26, 2026', pr: 160317, repo: 'hermes-handsoff-handoff' },
+  // A1223 review fix: wet-paint and expect landed as direct commits (no PR) on 2026-12-06; both updated 2026-12-08.
+  { name: 'wet-paint', version: '0.1.0', date: '2026-12-06', label: 'Dec 6, 2026', commit: '8680c80b05da750849b8a52a0bb6a1e7d3f8e2d5', repo: 'caution-wet-paint' },
+  { name: 'expect', version: '0.3.2', date: '2026-12-06', label: 'Dec 6, 2026', commit: '108a8fec77845d40a09b889aa10dfb55f60790a0', repo: 'hermes-expect' },
 ];
 
 const items = [...section.matchAll(/<li class="catalog__item" data-plugin="([^"]+)" data-version="([^"]+)"(?: id="[^"]+")?>([\s\S]*?)<\/li>/g)];
 const bodyOf = name => items.find(m => m[1] === name)?.[3] ?? '';
 
-test('catalog lists all fourteen accepted plugins with current versions, dates, installs and sources', () => {
+test('catalog lists all sixteen accepted plugins with current versions, dates, installs and sources', () => {
   assert.ok(section, 'catalog section exists');
   assert.equal((section.match(/class="catalog__item"/g) ?? []).length, expected.length);
   assert.deepEqual(items.map(m => [m[1], m[2]]), expected.map(p => [p.name, p.version]));
@@ -59,15 +62,15 @@ test('catalog lists all fourteen accepted plugins with current versions, dates, 
 
 test('the homepage points to the plugin page instead of listing the catalog (A413)', () => {
   assert.ok(!home.includes('id="catalog"'), 'no catalog section on the homepage');
-  assert.ok(home.includes('<a href="/plugins/">see the 14 plugins</a>'), 'Work links the plugin page');
+  assert.ok(home.includes('<a href="/plugins/">see the 16 plugins</a>'), 'Work links the plugin page');
   assert.match(plugins, /<link rel="canonical" href="https:\/\/deployaxiom\.com\/plugins\/">/);
   assert.equal((plugins.match(/<h1\b/g) || []).length, 1, 'one h1 on the plugin page');
   assert.ok(readFileSync(new URL('../sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://deployaxiom.com/plugins/</loc>'));
   assert.ok(readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8').includes('cp -R plugins dist/plugins'));
 });
 
-test('catalog count and lookup reflect the December 17 snapshot (A1222, A1223: 14 with the direct commit)', () => {
-  assert.ok(section.includes('14 accepted, Oct 29 to Nov 26, 2026 · versions as of Dec 17, 2026'));
+test('catalog count and lookup reflect the December 17 snapshot (A1222, A1223: 16 with the three direct commits)', () => {
+  assert.ok(section.includes('16 accepted, Oct 29 to Dec 6, 2026 · versions as of Dec 17, 2026'));
   // A413: section labels are plain words; the shell prompt retired with the homepage's.
   assert.ok(section.includes('<h1 id="catalog-title">In the Hermes Agent plugin catalog</h1>'));
   assert.ok(section.includes('accepted into the Hermes Agent plugin catalog'));
@@ -75,7 +78,7 @@ test('catalog count and lookup reflect the December 17 snapshot (A1222, A1223: 1
   assert.ok(section.includes('c95be0baea4b4644dc622277b0aba1c085b9e792'));
   for (const p of expected) assert.ok(section.includes(`hermes plugins info ${p.name}`), `${p.name}: lookup command`);
   assert.doesNotMatch(section, /partner|endorse|official|certified|approved by/i);
-  assert.doesNotMatch(section, /0\.3\.1|442374c11b3f03598ea6ff9fb6263e13af505795|six plugins|6 accepted/i, 'no stale November 9 snapshot');
+  assert.doesNotMatch(section, /0\.3\.1|442374c11b3f03598ea6ff9fb6263e13af505795|six plugins|\b6 accepted/i, 'no stale November 9 snapshot');
   assert.doesNotMatch(section, /<(video|iframe|script)\b/i, 'no media or scripts in the section');
 });
 

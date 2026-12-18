@@ -18,7 +18,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time.
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
-- Public code for technical reviewers: 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026).
+- Public code for technical reviewers: 16 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus three direct commits (as of Dec 17, 2026).
 - Deploy Axiom runs its own two companies the same way: a roster of seventeen AI agents plus the orchestrator behind one front door (as of Dec 17, 2026; personal and trial seats are not counted).
 
 ## Agent security testing
@@ -83,7 +83,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - [Know your worth](https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes. Public facts with sources, five deal traps, and two messages to copy.
 - [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for a team of insurance agents, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
 - [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for a team of insurance agents, including what is not proven yet.
-- [Plugins](https://deployaxiom.com/plugins/): 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026). Public code for technical reviewers.
+- [Plugins](https://deployaxiom.com/plugins/): 16 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus three direct commits (as of Dec 17, 2026). Public code for technical reviewers.
 - [How we test](https://deployaxiom.com/proof/): the send-lock method, every dated run with its verdict, the limits, and the public code behind each claim.
 - [Operator layer](https://deployaxiom.com/operator-layer/): how the whole system works for a founder.
 - [Terms](https://deployaxiom.com/terms/) and [Privacy](https://deployaxiom.com/privacy/)
