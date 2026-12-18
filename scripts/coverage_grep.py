@@ -22,14 +22,16 @@ CHECKS += [
     ("Halo", r"Halo verifier", list(S)),
     ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins", ["home", "facts", "proof", "llms.txt"]),
     ("20 merged", r"20 (merged changes|changes reviewed and merged)", ["home", "facts", "llms.txt", "proof"]),
-    ("20 agents", r"(?i)twenty AI agents", ["home", "facts"]),
+    ("17 agents", r"(?i)seventeen AI agents plus the orchestrator", ["home", "home-ld", "facts", "llms.txt"]),
+    ("ledger as of", r"as of Dec 17, 2026</span>", ["home"]),
+    ("public code", r"axiom-discovery-kit", ["facts", "llms.txt"]),
     ("H2 status", r"22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule", ["home-ld", "facts", "facts-ld", "llms.txt", "proof"]),
     ("proof table link", r"/proof/#results", ["facts", "llms.txt"]),
     ("H1 per action", r"one action at a time", ["home", "home-ld", "facts", "facts-ld", "llms.txt", "proof"]),
     ("H1 standing", r"(?i)(approve[sd]? (once|in advance)[^.]{0,40}by name|approved in advance by name|Approved in advance)", ["home", "facts", "llms.txt", "proof"]),
     ("dateModified", r'"dateModified": "2026-12-17"', ["home-ld", "facts-ld", "proof-ld"]),
 ]
-STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"),
+STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
          ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1")]
 fails, rows = 0, []
 for name, rx, surfaces in CHECKS:

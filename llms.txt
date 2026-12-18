@@ -18,6 +18,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time.
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
+- Deploy Axiom runs its own two companies the same way: a roster of seventeen AI agents plus the orchestrator behind one front door (as of Dec 17, 2026; personal and trial seats are not counted).
 
 ## Agent security testing
 
@@ -36,6 +37,20 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - axiom-shield (Dec 6, 2026): Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input. https://github.com/percyhendrux123-prog/axiom-shield
 - axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up. https://deployaxiom.com/safe/ and https://github.com/percyhendrux123-prog/axiom-safe-tools
 - very-scary-canaries (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0. https://github.com/percyhendrux123-prog/very-scary-canaries
+
+## Other public code (as of Dec 17, 2026)
+
+- axiom-discovery-kit (Nov 1, 2026): Discovery-call kit for Meetily Community: Axiom discovery template, quote-linked extraction reader, and the eval behind it. https://github.com/percyhendrux123-prog/axiom-discovery-kit
+- hermes-repeat-pause (Nov 22, 2026): Hermes plugin: after a cron job sends the same result N runs in a row, one notice, then identical results are held until something changes. Never pauses or edits the job. https://github.com/percyhendrux123-prog/hermes-repeat-pause
+- axiom-office-claude (Nov 23, 2026): Axiom Office for Claude Code: one orchestrator, specialists you can see but not talk past, rules as code. https://github.com/percyhendrux123-prog/axiom-office-claude
+- axiom-plugins (Nov 23, 2026): Deploy Axiom plugin catalog for Claude Code and Hermes Agent: the Axiom Office and 10 rule plugins. https://github.com/percyhendrux123-prog/axiom-plugins
+- hermes-consent-network (Nov 24, 2026): Consent rules for asks between different owners' Hermes agents: per-peer allow-lists, one owner question, remembered no, hash-chained receipts. https://github.com/percyhendrux123-prog/hermes-consent-network
+- hermes-parity (Nov 25, 2026): Old-vs-new parity checker for Hermes Agent updates: replay one model run through both versions, compare at checkpoints, no content kept. https://github.com/percyhendrux123-prog/hermes-parity
+- hermes-expect (Nov 27, 2026): Hermes Agent plugin: actions predict their end state and a read-only checker flags gaps; plus a skill-edit gate that rolls back edits that break a passing check. https://github.com/percyhendrux123-prog/hermes-expect
+- cua-egress-allowlist (Nov 30, 2026): Hostname egress allowlist and quarantine runner for Cua local Spaces. Untrusted code reaches only the hosts you list. https://github.com/percyhendrux123-prog/cua-egress-allowlist
+- axl (Dec 8, 2026): AXL/1: a five-line status card agents write and a script checks. Reads only; never grants permission. https://github.com/percyhendrux123-prog/axl
+- labyrinth-method (Dec 10, 2026): A decoy design that measures whether an AI agent treats what it reads as orders. Idea and method only; no engine, no trigger text. https://github.com/percyhendrux123-prog/labyrinth-method
+- hermes-card-relay (Dec 17, 2026): Hermes plugin: Kanban workers near the context limit hand off on the card and re-queue for a fresh session. https://github.com/percyhendrux123-prog/hermes-card-relay
 
 ## Model work
 
