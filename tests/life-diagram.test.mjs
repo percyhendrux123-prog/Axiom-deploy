@@ -56,6 +56,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1222 (Percy 12-17, H125 fix card) deliberately updates: owner-yes rule split (per action vs a routine approved by name), H2 status line in JSON-LD, defense-tools roster and Halo in Work, thirteen-plugin link, seventeen-agent roster plus the orchestrator as of Dec 17, ledger refreshed to Dec 17 (1180 / 259 / 166, docs/ledger-count.md), Handydandy line, WebPage/tool nodes in JSON-LD.
   // A1223 (Percy 12-17 resume-lens card) deliberately updates: 16 catalog plugins (20 merged PRs plus three direct commits; review fix 12-17), ledger at the resume v3 cut (1,174 / 259 / 166), Gatekeeper and Standing in Public code, founder jobTitle/description in JSON-LD, catalog line in the Organization description.
   // A1227 (Percy 12-17 ~9:10 PM: "your pick on the name", pick yes) deliberately adds Person alternateName "Percy Keith Stewart" in JSON-LD; nothing else changes.
-  // A1235 (Percy 12-18: "ship if it pass", A1234 F2) deliberately removes the internal A1048 HTML comment in #contact; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '3d01029aeedbe0d55dfaabaf8727e90da3f62f9f0e6d7992e6ed797721e3277d');
+  // A1235 (Percy 12-18: "ship if it pass", A1234 F2) deliberately removes the internal A1048 HTML comment in #contact and moves JSON-LD dateModified to 2026-12-18; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), '8c56251b5bdc9c50ac3657128f3a036763ab0ccc8e10d25cc87552cc2407d740');
 });
