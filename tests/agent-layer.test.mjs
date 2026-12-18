@@ -65,7 +65,8 @@ test('A615: llms.txt and the visible facts page carry the same agent front door 
 // JSON-LD on the remaining public pages, /results/ in llms.txt, and agent security testing as scoping calls.
 const visibleText = html => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&rsquo;|’/g, "'").replace(/\s+/g, ' ');
 const AUDIENCE = "insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders' offices";
-const STATUS = 'Status: no escapes in 132 live-model runs; testing ongoing.';
+// A1222 (H125 H2) deliberately rewords the status: attempted sends, the inconclusive verdict and its date.
+const STATUS = 'Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule.';
 
 test('A855: JSON-LD parses on every public page that carries it', () => {
   for (const p of ['baton-rouge/index.html', 'create/index.html', 'create/know-your-worth/index.html', 'plugins/index.html', 'results/index.html', 'operator-layer/index.html']) {
@@ -117,7 +118,9 @@ test('A855: security testing is scoping calls with the honest status line and no
   assert.ok(text.includes(STATUS));
   assert.ok(read('llms.txt').includes(STATUS));
   assert.ok(text.includes("We don't call anything secure, certified or compliant."));
-  assert.doesNotMatch(text, /\d+\s?%|pass rate|coverage|Anthropic|guarantee|\$\s?\d/i, 'no rate, coverage, vendor or price claim');
+  // A1222: 'coverage' is allowed only inside the status line's "inconclusive under our coverage rule".
+  assert.doesNotMatch(text.replace(STATUS, ''), /\d+\s?%|pass rate|coverage|Anthropic|guarantee|\$\s?\d/i, 'no rate, coverage, vendor or price claim');
+  assert.ok(sec.includes('href="/proof/#results"'), 'links the proof table');
 });
 
 test('A855: llms.txt lists /results/', () => {

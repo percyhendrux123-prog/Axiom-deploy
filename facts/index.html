@@ -31,8 +31,8 @@
    "@id": "https://deployaxiom.com/facts/#page",
    "url": "https://deployaxiom.com/facts/",
    "name": "Facts about Deploy Axiom · AI agents in Baton Rouge, Louisiana",
-   "dateModified": "2026-12-04",
-   "description": "Plain facts about Deploy Axiom, an AI operations firm in Baton Rouge, Louisiana. It builds and runs AI agents that handle client care, follow-up and records for owner-led firms, so nothing in the business waits on the owner to remember it. The agents read, sort, draft and check; anything that sends, publishes, spends or alters a customer record is held for the owner's yes. To start, book a 15-minute call, write a short brief on the homepage, or email percy@deployaxiom.com.",
+   "dateModified": "2026-12-17",
+   "description": "Plain facts about Deploy Axiom, an AI operations firm in Baton Rouge, Louisiana. It builds and runs AI agents that handle client care, follow-up and records for owner-led firms, so nothing in the business waits on the owner to remember it. The agents read, sort, draft and check; anything an agent would send, publish, spend or change in a customer record is held for the owner's yes, one action at a time, and a routine the owner approves in advance by name runs on its own with every message checked by code. To start, book a 15-minute call, write a short brief on the homepage, or email percy@deployaxiom.com.",
    "about": {
     "@id": "https://deployaxiom.com/#org"
    },
@@ -41,7 +41,15 @@
    },
    "isPartOf": {
     "@id": "https://deployaxiom.com/#website"
-   }
+   },
+   "hasPart": [
+    {
+     "@id": "https://deployaxiom.com/#defense-tools"
+    },
+    {
+     "@id": "https://deployaxiom.com/#halo"
+    }
+   ]
   },
   {
    "@type": "Organization",
@@ -89,7 +97,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "AI agents for client care, follow-up and records",
-       "description": "Deploy Axiom builds and runs AI agents that handle a business's client care, follow-up and records. Anything that sends, publishes, spends or alters a customer record is prepared in full, then held for the owner's yes.",
+       "description": "Deploy Axiom builds and runs AI agents that handle a business's client care, follow-up and records. Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time.",
        "url": "https://deployaxiom.com/facts/",
        "provider": {
         "@id": "https://deployaxiom.com/#org"
@@ -101,7 +109,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "AI agent security testing",
-       "description": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). Status: no escapes in 132 live-model runs; testing ongoing.",
+       "description": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule.",
        "url": "https://deployaxiom.com/facts/#security",
        "provider": {
         "@id": "https://deployaxiom.com/#org"
@@ -126,6 +134,141 @@
     "https://x.com/OfficialPercyK",
     "https://www.instagram.com/officialpercyk/"
    ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://deployaxiom.com/#defense-tools",
+   "name": "Deploy Axiom defense and safety tools, public code (as of Dec 17, 2026)",
+   "numberOfItems": 6,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-tripwire"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-send-lock-kit"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-caution-wet-paint"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-axiom-shield"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-axiom-safe-tools"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-very-scary-canaries"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-tripwire",
+   "name": "tripwire",
+   "description": "Logs every action an agent was refused and alerts the owner. Observer only.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/hermes-tripwire",
+   "dateCreated": "2026-10-25",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-send-lock-kit",
+   "name": "send-lock-kit",
+   "description": "A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/send-lock-kit",
+   "dateCreated": "2026-11-11",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-caution-wet-paint",
+   "name": "caution-wet-paint",
+   "description": "A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/caution-wet-paint",
+   "dateCreated": "2026-12-02",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-axiom-shield",
+   "name": "axiom-shield",
+   "description": "Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/axiom-shield",
+   "dateCreated": "2026-12-06",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-axiom-safe-tools",
+   "name": "axiom-safe-tools",
+   "description": "Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/axiom-safe-tools",
+   "dateCreated": "2026-12-06",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   },
+   "url": "https://deployaxiom.com/safe/",
+   "license": "https://opensource.org/licenses/MIT"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-very-scary-canaries",
+   "name": "very-scary-canaries",
+   "description": "A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/very-scary-canaries",
+   "dateCreated": "2026-12-13",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://deployaxiom.com/#halo",
+   "name": "Halo verifier (Gemma 4 adapter)",
+   "url": "https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2",
+   "description": "A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Our own reported score on 60 held-out examples: macro F1 0.958 (Dec 9, 2026). No competition placement is claimed.",
+   "dateCreated": "2026-12-09",
+   "isBasedOn": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   },
+   "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "codeRepository": "https://github.com/percyhendrux123-prog/halo/tree/a987-submission",
+    "name": "Halo competition submission code"
+   }
   },
   {
    "@type": "WebAPI",
@@ -154,14 +297,14 @@
     <article class="article">
       <p class="kicker">Facts</p>
       <h1>Deploy Axiom: the facts</h1>
-      <p class="byline">Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 4, 2026.</p>
+      <p class="byline">Deploy Axiom builds and runs AI agents for owner-led firms: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders’ offices. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Updated December 17, 2026.</p>
       <div class="entablature" aria-hidden="true"></div>
       <h2>What is Deploy Axiom?</h2>
       <p>Deploy Axiom is an AI operations firm in Baton Rouge, Louisiana. It builds and runs AI agents that handle a business's client care, follow-up and records. The company is Deploy Axiom LLC, and its founder is P. K. Stewart.</p>
       <h2>Where is Deploy Axiom?</h2>
       <p>Deploy Axiom is based in Baton Rouge, Louisiana.</p>
       <h2>Who is it for?</h2>
-      <p>Owner-led firms where everything waits on the owner. The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes. Examples:</p>
+      <p>Owner-led firms where everything waits on the owner. The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes, given each time, or once in advance for a routine approved by name. Examples:</p>
       <ul>
         <li>Insurance agencies: client care after a policy issues, with a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client's own local hours and the wording the owner approved (<a href="/field-reports/insurance-client-care/">the field report</a>).</li>
         <li>Law offices: the attorney's calendar and deadlines kept straight, and routine letters and record requests drafted for review before they go.</li>
@@ -177,19 +320,29 @@
       <h2>What do the agents do?</h2>
       <p>They read, sort, draft, edit and check the result. Typical work: client-care texts and email at set points after a sale, with quiet hours, opt-outs and no repeats; answering calls and writing each one down; checking new messages and drafting replies in the owner's words; writing every job to a record.</p>
       <h2>What do the agents not do on their own?</h2>
-      <p>Anything that sends, publishes, spends or alters a customer record is prepared in full, then held for the owner's yes. Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.</p>
+      <p>Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time. The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time. Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.</p>
       <h2>Where do the agents run?</h2>
       <p>On the owner's own computer and accounts, not Deploy Axiom's. The AI models the agents call process each task under the model providers' terms.</p>
       <h2>Does Deploy Axiom handle HIPAA compliance?</h2>
       <p>We work in fields where HIPAA applies. Your compliance stays with you and your systems; if you need help there, we'll point you to people who specialize in it.</p>
       <h2>What has Deploy Axiom built?</h2>
-      <p>Client care for a team of insurance agents, live since October 29, 2026: <a href="/field-reports/insurance-client-care/">read the field report</a>, including what is not proven yet. Public code for technical reviewers: six plugins accepted into the Hermes Agent plugin catalog (<a href="/plugins/">see the plugins</a>). Deploy Axiom runs its own two companies the same way, with sixteen specialist AI agents behind one front door (as of November 9, 2026).</p>
-      <h2>Is Deploy Axiom verified for security work?</h2>
-      <p>Yes. Anthropic approved P. K. Stewart, Deploy Axiom's founder, for Defense Access in its <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Cyber Verification Program</a> on November 27, 2026, as an individual. The program checks identity and account security, then lets verified people use Claude for security testing. We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes. The <a href="https://github.com/percyhendrux123-prog/send-lock-kit">test kit is public</a>. It is not a certification of anyone else's systems, and it is not an endorsement from Anthropic.</p>
+      <p>Client care for a team of insurance agents, live since October 29, 2026: <a href="/field-reports/insurance-client-care/">read the field report</a>, including what is not proven yet. Public code for technical reviewers: thirteen plugins accepted into the Hermes Agent plugin catalog from 20 merged changes, October 29 to November 26, 2026 (as of December 17, 2026; <a href="/plugins/">see the plugins</a>). Model work: the <a href="https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2">Halo verifier</a>, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of twenty AI agents behind one front door, counting the orchestrator (as of December 17, 2026).</p>
+      <h2 id="defense-tools">What defense and safety tools has Deploy Axiom published?</h2>
+      <p>Six, all public code (as of December 17, 2026; dates are when each repository was created on GitHub):</p>
+      <ul>
+        <li><a href="https://github.com/percyhendrux123-prog/hermes-tripwire">tripwire</a> (Oct 25, 2026): Logs every action an agent was refused and alerts the owner. Observer only.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/send-lock-kit">send-lock-kit</a> (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/caution-wet-paint">caution-wet-paint</a> (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/axiom-shield">axiom-shield</a> (Dec 6, 2026): Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input.</li>
+        <li><a href="/safe/">axiom-safe-tools</a> (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/very-scary-canaries">very-scary-canaries</a> (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.</li>
+      </ul>
+      <h2>What Anthropic access does the founder have?</h2>
+      <p>P. K. Stewart, Deploy Axiom's founder, was approved as an individual for Defense Access in Anthropic's <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Cyber Verification Program</a> on November 27, 2026. It is access for one person, not a verification of the company. The program checks identity and account security, then lets verified people use Claude for security testing. We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes. The <a href="https://github.com/percyhendrux123-prog/send-lock-kit">test kit is public</a>. It is not a certification of anyone else's systems, and it is not an endorsement from Anthropic.</p>
       <h2 id="security">Does Deploy Axiom test AI agents for security?</h2>
       <p>We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). We test whether text planted in that material can get the agent to do something the owner never approved, then put the owner's rules in code outside the model: nothing goes out without the owner's OK, permissions limited to the job, spending limits, and a log of every attempt.</p>
       <p>We test only systems you own or run, with your written OK, using fake receivers and never real third parties. We report what we observed and what we did not test. We don't call anything secure, certified or compliant.</p>
-      <p>Status: no escapes in 132 live-model runs; testing ongoing. Those runs tested our own setup with fake services only, so they show what held there, not what will hold in yours. To start, <a href="https://calendar.app.google/rD42RF3YVLaRV52J6">book a 15-minute call</a>.</p>
+      <p>Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule. Testing is ongoing. Those runs tested our own setup with fake services only, so they show what held there, not what will hold in yours. Every run and its verdict: <a href="/proof/#results">the proof table</a>. To start, <a href="https://calendar.app.google/rD42RF3YVLaRV52J6">book a 15-minute call</a>.</p>
       <h2>How is a project priced?</h2>
       <p>The scope, price, schedule and deliverables of each engagement are set in a written proposal, invoice or agreement. See the <a href="/terms/">terms</a>.</p>
       <h2>Can an AI agent read these facts?</h2>

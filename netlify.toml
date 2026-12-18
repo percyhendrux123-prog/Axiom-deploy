@@ -50,5 +50,11 @@
     Content-Type = "application/http-message-signatures-directory+json"
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=300"
-    Signature-Input = "sig1=(\"@authority\";req);alg=\"ed25519\";keyid=\"KTM1LYy9u857Dgc65zU7hSZxpCD9ivQDTGQHEdIArTc\";created=1795547421;expires=1798139421;tag=\"http-message-signatures-directory\""
-    Signature = "sig1=:+Us07p5r+ste/nYqMt9fZmRR5yKfdqkrUg0O9yvGL2KvQfZXs1r55NRWEaTmfxGTxhhZTJL9CfqYwsm6MJh2CA==:"
+    Signature-Input = "sig1=(\"@authority\";req);alg=\"ed25519\";keyid=\"KTM1LYy9u857Dgc65zU7hSZxpCD9ivQDTGQHEdIArTc\";created=1797557211;expires=1800149211;tag=\"http-message-signatures-directory\""
+    Signature = "sig1=:I5S4Puwh1FfnGF7YrDfw3fmwu5440nNZSVKOhbZSibSA/PQAvoayuDozHAfw80o3Iy0qukmQ/RHRTiPYlEiJAQ==:"
+
+# A1222 (H125 L4): the Pause card's web app manifest is JSON; serve it with the manifest type, not a generic download.
+[[headers]]
+  for = "/safe/pause/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

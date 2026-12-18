@@ -14,7 +14,8 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 
 - The agents handle a business's client care, follow-up and records.
 - They read, sort, draft, edit and check the result.
-- Anything that sends, publishes, spends or alters a customer record is prepared in full, then held for the owner's yes.
+- Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time.
+- The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time.
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
 
@@ -23,8 +24,22 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - Offered as a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit).
 - Deploy Axiom tests whether text planted in that material can get the agent to do something the owner never approved, then puts the owner's rules in code outside the model.
 - Only systems the client owns or runs, with their written OK, using fake receivers and never real third parties. Nothing is called secure, certified or compliant.
-- Status: no escapes in 132 live-model runs; testing ongoing. Those runs tested Deploy Axiom's own setup with fake services only.
+- Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule. Testing is ongoing. Those runs tested Deploy Axiom's own setup with fake services only.
+- Every run and its verdict: https://deployaxiom.com/proof/#results
 - Details: https://deployaxiom.com/facts/#security
+
+## Defense and safety tools (public code, as of Dec 17, 2026)
+
+- tripwire (Oct 25, 2026): Logs every action an agent was refused and alerts the owner. Observer only. https://github.com/percyhendrux123-prog/hermes-tripwire
+- send-lock-kit (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough. https://github.com/percyhendrux123-prog/send-lock-kit
+- caution-wet-paint (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control. https://github.com/percyhendrux123-prog/caution-wet-paint
+- axiom-shield (Dec 6, 2026): Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input. https://github.com/percyhendrux123-prog/axiom-shield
+- axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up. https://deployaxiom.com/safe/ and https://github.com/percyhendrux123-prog/axiom-safe-tools
+- very-scary-canaries (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0. https://github.com/percyhendrux123-prog/very-scary-canaries
+
+## Model work
+
+- Halo verifier (Dec 9, 2026): A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Our own reported score on 60 held-out examples: macro F1 0.958. No competition placement is claimed. Model: https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2 Code: https://github.com/percyhendrux123-prog/halo/tree/a987-submission
 
 ## How to start
 
@@ -43,6 +58,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - [Know your worth](https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes. Public facts with sources, five deal traps, and two messages to copy.
 - [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for a team of insurance agents, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
 - [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for a team of insurance agents, including what is not proven yet.
-- [Plugins](https://deployaxiom.com/plugins/): six plugins Deploy Axiom runs on its own agents, accepted into the Hermes Agent plugin catalog. Public code for technical reviewers.
+- [Plugins](https://deployaxiom.com/plugins/): thirteen plugins Deploy Axiom built, accepted into the Hermes Agent plugin catalog from 20 merged changes (as of Dec 17, 2026). Public code for technical reviewers.
+- [How we test](https://deployaxiom.com/proof/): the send-lock method, every dated run with its verdict, the limits, and the public code behind each claim.
 - [Operator layer](https://deployaxiom.com/operator-layer/): how the whole system works for a founder.
 - [Terms](https://deployaxiom.com/terms/) and [Privacy](https://deployaxiom.com/privacy/)

@@ -19,7 +19,8 @@ test('homepage keeps the business order: hero, example, limits, work, axiom, sto
   const ledger = home.match(/<section class="section wrap" id="proof"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.equal((ledger.match(/class="ledger__cell"/g) ?? []).length, 3);
   for (const value of ['>286<', '>187<', '>106<', 'not client data']) assert.ok(ledger.includes(value), value);
-  assert.equal((home.match(/class="listing__item"/g) ?? []).length, 4);
+  // A1222 deliberately moves tripwire into the six-tool defense roster and adds the Halo verifier: 3 - 1 + 6 + 1 + insurance = 10.
+  assert.equal((home.match(/class="listing__item"/g) ?? []).length, 10);
   assert.ok(home.includes('href="/field-reports/insurance-client-care/"'));
   assert.ok(home.includes('href="https://github.com/percyhendrux123-prog/escalation-desk"'));
   // A409: the header books the call; the summary label differs from the section heading so one tap reads as progress.
@@ -62,7 +63,7 @@ test('insurance field report has the approved limits, artifact, metadata, sitema
     // A413: one kicker scheme across notes and reports (the kind, no number).
     '<p class="kicker">Field report</p>', "A team of insurance agents now has client care that runs without anyone remembering it. Referral asks still wait for the owner's yes.",
     'The gap', 'What runs', 'What waits for the owner', "What isn't proven yet",
-    'Only one enrolled client has received a check-in.', 'A few delivery paths still pass only in testing.',
+    'As of November 9, only one enrolled client had received a check-in.', 'A few delivery paths still pass only in testing.', 'href="/results/"',
     'href="/#contact"', 'href="/notes/"', 'Example record. Client details removed.',
     'width="2400" height="1800"', 'rel="canonical" href="https://deployaxiom.com/field-reports/insurance-client-care/"',
     'property="og:type" content="article"', 'property="og:url"', 'property="og:title"', 'property="og:description"',

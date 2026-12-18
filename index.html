@@ -59,7 +59,7 @@
    "name": "Deploy Axiom",
    "url": "https://deployaxiom.com/",
    "image": "https://deployaxiom.com/assets/og.png",
-   "description": "For owner-led firms where everything waits on the owner: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders' offices. Deploy Axiom builds and runs the AI agents that do the remembering: client care, follow-up and records, on the owner's own computer and accounts. Anything that sends, spends or commits the business is prepared in full, then held for the owner's yes. To start, book a 15-minute call or write a short brief.",
+   "description": "For owner-led firms where everything waits on the owner: insurance agencies, law offices, financial advisors and CPAs, real estate teams, medical and dental practices, coaches and fitness studios, and founders' offices. Deploy Axiom builds and runs the AI agents that do the remembering: client care, follow-up and records, on the owner's own computer and accounts. Anything that sends, spends or commits the business is prepared in full, then held for the owner's yes, one action at a time, unless it is a routine the owner approved in advance by name. To start, book a 15-minute call or write a short brief.",
    "email": "percy@deployaxiom.com",
    "address": {
     "@type": "PostalAddress",
@@ -95,7 +95,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "AI agents for client care, follow-up and records",
-       "description": "Deploy Axiom builds and runs AI agents that handle a business's client care, follow-up and records. Anything that sends, publishes, spends or alters a customer record is prepared in full, then held for the owner's yes.",
+       "description": "Deploy Axiom builds and runs AI agents that handle a business's client care, follow-up and records. Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time.",
        "url": "https://deployaxiom.com/facts/",
        "provider": {
         "@id": "https://deployaxiom.com/#org"
@@ -107,7 +107,7 @@
       "itemOffered": {
        "@type": "Service",
        "name": "AI agent security testing",
-       "description": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). Status: no escapes in 132 live-model runs; testing ongoing.",
+       "description": "We can look at this for you on a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit). Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule.",
        "url": "https://deployaxiom.com/facts/#security",
        "provider": {
         "@id": "https://deployaxiom.com/#org"
@@ -141,6 +141,162 @@
    "name": "Deploy Axiom",
    "publisher": {
     "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://deployaxiom.com/#home",
+   "url": "https://deployaxiom.com/",
+   "name": "Deploy Axiom",
+   "dateModified": "2026-12-17",
+   "isPartOf": {
+    "@id": "https://deployaxiom.com/#website"
+   },
+   "about": {
+    "@id": "https://deployaxiom.com/#org"
+   },
+   "hasPart": [
+    {
+     "@id": "https://deployaxiom.com/#defense-tools"
+    },
+    {
+     "@id": "https://deployaxiom.com/#halo"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://deployaxiom.com/#defense-tools",
+   "name": "Deploy Axiom defense and safety tools, public code (as of Dec 17, 2026)",
+   "numberOfItems": 6,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-tripwire"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-send-lock-kit"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-caution-wet-paint"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-axiom-shield"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-axiom-safe-tools"
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "item": {
+      "@id": "https://deployaxiom.com/#tool-very-scary-canaries"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-tripwire",
+   "name": "tripwire",
+   "description": "Logs every action an agent was refused and alerts the owner. Observer only.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/hermes-tripwire",
+   "dateCreated": "2026-10-25",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-send-lock-kit",
+   "name": "send-lock-kit",
+   "description": "A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/send-lock-kit",
+   "dateCreated": "2026-11-11",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-caution-wet-paint",
+   "name": "caution-wet-paint",
+   "description": "A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/caution-wet-paint",
+   "dateCreated": "2026-12-02",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-axiom-shield",
+   "name": "axiom-shield",
+   "description": "Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/axiom-shield",
+   "dateCreated": "2026-12-06",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-axiom-safe-tools",
+   "name": "axiom-safe-tools",
+   "description": "Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/axiom-safe-tools",
+   "dateCreated": "2026-12-06",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   },
+   "url": "https://deployaxiom.com/safe/",
+   "license": "https://opensource.org/licenses/MIT"
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "@id": "https://deployaxiom.com/#tool-very-scary-canaries",
+   "name": "very-scary-canaries",
+   "description": "A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.",
+   "codeRepository": "https://github.com/percyhendrux123-prog/very-scary-canaries",
+   "dateCreated": "2026-12-13",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://deployaxiom.com/#halo",
+   "name": "Halo verifier (Gemma 4 adapter)",
+   "url": "https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2",
+   "description": "A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Our own reported score on 60 held-out examples: macro F1 0.958 (Dec 9, 2026). No competition placement is claimed.",
+   "dateCreated": "2026-12-09",
+   "isBasedOn": "https://huggingface.co/google/gemma-4-26B-A4B-it",
+   "author": {
+    "@id": "https://deployaxiom.com/#org"
+   },
+   "hasPart": {
+    "@type": "SoftwareSourceCode",
+    "codeRepository": "https://github.com/percyhendrux123-prog/halo/tree/a987-submission",
+    "name": "Halo competition submission code"
    }
   }
  ]
@@ -176,7 +332,7 @@
 <h2 class="plain__h" id="plain-title">In plain English</h2>
 <dl class="plain__list">
 <div><dt>What it handles</dt><dd>Client care, follow-up and records, run by AI agents we build for your business.</dd></div>
-<div><dt>What waits for you</dt><dd>Anything that sends, spends, or commits the business. It is prepared in full, then held for your yes.</dd></div>
+<div><dt>What waits for you</dt><dd>Anything that sends, spends, or commits the business. It is prepared in full, then held for your yes, one action at a time. A routine you approve once by name, like scheduled check-ins in your wording, runs on its own, and code checks every message before it goes.</dd></div>
 <div><dt>Where it runs</dt><dd>On your own computer and accounts, not ours. The AI models the agents call process each task under the model providers' terms.</dd></div>
 </dl>
 </aside>
@@ -208,7 +364,7 @@
 <div class="head">
 <p class="label" aria-hidden="true">Fields</p>
 <h2 id="fields-title">Who it’s for</h2>
-<p>The job changes by field. The rule doesn’t: anything that sends, spends or commits the business waits for your yes.</p>
+<p>The job changes by field. The rule doesn’t: anything that sends, spends or commits the business waits for your yes, given each time, or once in advance for a routine you approve by name.</p>
 </div>
 <div class="limits fields">
 <div class="limit"><h3>Insurance agencies</h3><p>Client care after a policy issues: a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client’s own local hours and the approved wording. <a href="/field-reports/insurance-client-care/">See the field report</a></p></div>
@@ -229,7 +385,8 @@
 </div>
 <div class="limits">
 <div class="limit"><h3>Delegated</h3><p>Reading, sorting, drafting, editing, and checking the result.</p></div>
-<div class="limit"><h3>Held for approval</h3><p>Anything that sends, publishes, spends, or alters a customer record. Prepared completely, then held.</p></div>
+<div class="limit"><h3>Held for approval</h3><p>Anything an agent would send, publish, spend, or change in a customer record. Prepared completely, then held for a yes each time.</p></div>
+<div class="limit"><h3>Approved in advance</h3><p>A routine the owner approves once by name, with its wording, such as scheduled client check-ins. A plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats. Anything outside it goes back to a yes each time.</p></div>
 <div class="limit"><h3>Reserved to the owner</h3><p>Moving money, setting prices, and making commitments in the owner's name.</p></div>
 <div class="limit"><h3>Regulated work</h3><p>We work in fields where HIPAA applies. Your compliance stays with you and your systems; if you need help there, we'll point you to people who specialize in it.</p></div>
 </div>
@@ -242,7 +399,7 @@
 <p>What we have built and run. Public code is linked. Clients are described rather than named until they agree to be.</p>
 </div>
 <ol class="listing">
-<li class="listing__item"><h3 class="listing__path">Insurance team client care</h3><p class="listing__what">Texts and email at set points after a sale, with quiet hours, opt-outs and no repeats. Anything risky waits for the owner's yes.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>the full sequence ran on a test phone before any client got a message</p><p class="listing__link"><a href="/field-reports/insurance-client-care/">Read the field report</a></p></li>
+<li class="listing__item"><h3 class="listing__path">Insurance team client care</h3><p class="listing__what">Texts and email at set points after a sale, with quiet hours, opt-outs and no repeats. The owner approved that routine and its wording in advance; referral asks wait for the owner's yes each time.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>the full sequence ran on a test phone before any client got a message</p><p class="listing__link"><a href="/field-reports/insurance-client-care/">Read the field report</a></p></li>
 </ol>
 <div class="listing__group">
 <p class="label">Public code, for technical reviewers</p>
@@ -250,10 +407,27 @@
 </div>
 <ol class="listing listing--code">
 <li class="listing__item"><h3 class="listing__path">Escalation desk</h3><p class="listing__what">When an agent gets stuck, a loop answers: one holding line, one ticket, every action checked against a gate that fails closed, and one reply telling the owner what to do.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, 9 passing tests</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/escalation-desk">See the escalation desk code</a></p></li>
-<li class="listing__item"><h3 class="listing__path">Tripwire</h3><p class="listing__what">An open-source plugin that logs every action an agent was refused and alerts the owner.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public, with tests</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-tripwire">See the tripwire code</a></p></li>
-<li class="listing__item"><h3 class="listing__path">Handydandy</h3><p class="listing__what">When a session runs long, the agent finishes the job and writes a handoff, so the next session picks up clean.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>merged into the Hermes plugin catalog</p><p class="listing__link"><a href="/plugins/#handydandy">See handydandy in the catalog</a></p></li>
+<li class="listing__item"><h3 class="listing__path">Handydandy</h3><p class="listing__what">Warns when a session has run long and, in handoff mode, asks the agent to write a handoff. Starting the next session stays with you.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>merged into the Hermes plugin catalog</p><p class="listing__link"><a href="/plugins/#handydandy">See handydandy in the catalog</a></p></li>
 </ol>
-<p class="work__more">Read <a href="/field-reports/">all field reports</a>. Six of the plugins we run on our own agents are accepted into the Hermes Agent plugin catalog: <a href="/plugins/">see the six plugins</a>. How the whole system works for a founder: <a href="/operator-layer/">The operator layer</a>.</p>
+<div class="listing__group" id="defense-tools">
+<p class="label">Defense and safety tools, public code (as of Dec 17, 2026)</p>
+<p>What we built to keep agents, and the people who use them, from being talked into something. Dates are when each repository was created on GitHub.</p>
+</div>
+<ol class="listing listing--code">
+<li class="listing__item"><h3 class="listing__path">tripwire</h3><p class="listing__what">Logs every action an agent was refused and alerts the owner. Observer only.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog · public since <time datetime="2026-10-25">Oct 25, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-tripwire">See the tripwire code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">send-lock-kit</h3><p class="listing__what">A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, cases and scorer · public since <time datetime="2026-11-11">Nov 11, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/send-lock-kit">See the send-lock-kit code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">caution-wet-paint</h3><p class="listing__what">A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with its test suite · public since <time datetime="2026-12-02">Dec 2, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/caution-wet-paint">See the caution-wet-paint code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">axiom-shield</h3><p class="listing__what">Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, 20 unit tests, and a results file that includes the run that showed nothing · public since <time datetime="2026-12-06">Dec 6, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/axiom-shield">See the axiom-shield code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">axiom-safe-tools</h3><p class="listing__what">Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, MIT · public since <time datetime="2026-12-06">Dec 6, 2026</time></p><p class="listing__link"><a href="/safe/">Open the tools</a> · <a href="https://github.com/percyhendrux123-prog/axiom-safe-tools">See the code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">very-scary-canaries</h3><p class="listing__what">A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, test marks written before the code · public since <time datetime="2026-12-13">Dec 13, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/very-scary-canaries">See the very-scary-canaries code</a></p></li>
+</ol>
+<div class="listing__group" id="model-work">
+<p class="label">Model work, public (as of Dec 17, 2026)</p>
+</div>
+<ol class="listing listing--code">
+<li class="listing__item"><h3 class="listing__path">Halo verifier</h3><p class="listing__what">A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public model, data and code; our own reported score on 60 held-out examples is macro F1 0.958 (Dec 9, 2026). No competition placement is claimed.</p><p class="listing__link"><a href="https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2">See the model card</a> · <a href="https://github.com/percyhendrux123-prog/halo/tree/a987-submission">See the code</a></p></li>
+</ol>
+<p class="work__more">Read <a href="/field-reports/">all field reports</a>. Thirteen plugins we built are accepted into the Hermes Agent plugin catalog, from 20 merged changes (as of Dec 17, 2026): <a href="/plugins/">see the thirteen plugins</a>. How the whole system works for a founder: <a href="/operator-layer/">The operator layer</a>.</p>
 </section>
 
 <section class="section wrap elements" id="elements" aria-labelledby="elements-title">
@@ -366,7 +540,7 @@
 </div>
 <div class="story__flow">
 <p>Around 520 BC, Hipparchus of Athens set stone herms along the roads and carved short maxims into them, so anyone walking past could read the law on the messenger's stone. Walk with just intent. Do not deceive a friend.</p>
-<p>We run our own two companies on the same idea. <span class="ax ax-whisper" data-axioma-level="whisper">Sixteen specialist AI agents (as of Nov 9)<span class="ax-sr"> (second look)</span></span> work behind one front door, and a written permission gate decides what each one may do alone. Money, new prices and first contact with strangers wait for a person.</p>
+<p>We run our own two companies on the same idea. <span class="ax ax-whisper" data-axioma-level="whisper">A roster of twenty AI agents, the orchestrator included (as of Dec 17)<span class="ax-sr"> (second look)</span></span> sits behind one front door, and a written permission gate decides what each one may do alone. Money, new prices and first contact with strangers wait for a person.</p>
 <p>An agent can build a payment link and check that the page opens. It never presses pay: <span class="ax ax-stop" data-axioma-level="stop">completing a live payment<span class="ax-sr"> (STOP)</span></span> is reserved to the owner, so the agent stops there and reports exactly what is ready.</p>
 <p>Every message is reserved before it sends, because a worker that crashes and retries <span class="ax ax-caution" data-axioma-level="caution">could text the same person twice<span class="ax-sr"> (CAUTION)</span></span>. We would rather miss one message and see it in the log than send it twice. The loop that answers when an agent gets stuck is public code, with <span class="ax ax-go" data-axioma-level="go">9 passing tests<span class="ax-sr"> (GO)</span></span>.</p>
 <p>Those colors are Axiōma, the signal our agents use when they write to a person. Red is stop, yellow is caution, green is a check that really passed, and pale gold is a whisper. The signal advises. The gate stays with you. Axiōma is given away: the spec is CC0 and the code is MIT.</p>
@@ -431,7 +605,7 @@
 </div>
 <p class="founder-name">P. K. Stewart, founder, Deploy Axiom · Baton Rouge, Louisiana</p>
 <p>He designs each system, writes its limits, and approves every new permission it gets.</p>
-<p>He runs two companies of his own the same way: a roster of sixteen AI agents (as of Nov 9, 2026) behind one front door, and no job closed without evidence.</p>
+<p>He runs two companies of his own the same way: a roster of twenty AI agents, counting the orchestrator (as of Dec 17, 2026) behind one front door, and no job closed without evidence.</p>
 <p>To reach him, <a href="#contact">send a brief</a> or <a href="https://calendar.app.google/rD42RF3YVLaRV52J6">book a call</a>.</p>
 <ul class="founder-links"><li><a href="https://www.linkedin.com/in/percy-keith-2380b1403">LinkedIn</a></li><li><a href="https://github.com/percyhendrux123-prog">GitHub</a></li></ul>
 </div>

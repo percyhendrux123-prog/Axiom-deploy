@@ -53,5 +53,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // One Front Door v2 (Percy 12-13: "update deployaxiom.com/notes/one-front-door to /one-front-door-v2") deliberately points the Findings note row at /notes/one-front-door-v2/ and retitles it "One Front Door, v2"; nothing else changes.
   // A1179 (Percy 12-15: "it goes on the site") deliberately swaps the Findings Essay row from Weights to "I applied for a job I already have"; nothing else changes.
   // A1181 (Percy 12-16: "your call") deliberately adds the Readiness scorecard footer link after Paper or running?; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a5b0772886ddaf8e8d5a0386e0f90fbff5f27800488c5de3c702c3bc8c249782');
+  // A1222 (Percy 12-17, H125 fix card) deliberately updates: owner-yes rule split (per action vs a routine approved by name), H2 status line in JSON-LD, defense-tools roster and Halo in Work, thirteen-plugin link, twenty-agent roster as of Dec 17, Handydandy line, WebPage/tool nodes in JSON-LD.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'caad089f8a4fa8ac90884255b95a00e0c5882c1f1d9e34903949c32ea5e70ef1');
 });
