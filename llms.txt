@@ -1,6 +1,6 @@
 # Deploy Axiom
 
-> Deploy Axiom builds and runs AI agents for owner-led firms, so nothing in the business waits on the owner to remember it. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart. Company: Deploy Axiom LLC.
+> Deploy Axiom builds and runs AI agents for owner-led firms, so nothing in the business waits on the owner to remember it. Based in Baton Rouge, Louisiana. Founder: P. K. Stewart (forward-deployed engineering; building since spring 2026; Deploy Axiom LLC formed in October 2026). Company: Deploy Axiom LLC.
 
 ## For AI agents
 
@@ -18,6 +18,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time.
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
+- Public code for technical reviewers: 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026).
 - Deploy Axiom runs its own two companies the same way: a roster of seventeen AI agents plus the orchestrator behind one front door (as of Dec 17, 2026; personal and trial seats are not counted).
 
 ## Agent security testing
@@ -28,6 +29,12 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule. Testing is ongoing. Those runs tested Deploy Axiom's own setup with fake services only.
 - Every run and its verdict: https://deployaxiom.com/proof/#results
 - Details: https://deployaxiom.com/facts/#security
+
+## The code that enforces the rulebook (as of Dec 17, 2026)
+
+- hermes-gatekeeper: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends. https://github.com/percyhendrux123-prog/hermes-gatekeeper
+- hermes-standing: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes. https://github.com/percyhendrux123-prog/hermes-standing
+- Refusals on our own operation, as of Dec 17, 2026: 709 attempts to close a job without proof, 42 outbound messages blocked. https://deployaxiom.com/proof/#rulebook
 
 ## Defense and safety tools (public code, as of Dec 17, 2026)
 
@@ -40,8 +47,11 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 
 ## Other public code (as of Dec 17, 2026)
 
+- Axiom-deploy (Apr 20, 2026): The Deploy Axiom website, this site. Static, with a test suite. https://github.com/percyhendrux123-prog/Axiom-deploy
 - axiom-discovery-kit (Nov 1, 2026): Discovery-call kit for Meetily Community: Axiom discovery template, quote-linked extraction reader, and the eval behind it. https://github.com/percyhendrux123-prog/axiom-discovery-kit
-- hermes-repeat-pause (Nov 22, 2026): Hermes plugin: after a cron job sends the same result N runs in a row, one notice, then identical results are held until something changes. Never pauses or edits the job. https://github.com/percyhendrux123-prog/hermes-repeat-pause
+- coachapp (Nov 13, 2026): Open-source coaching app: programs, nutrition, check-ins and messaging for coaches and their clients. MIT. https://github.com/percyhendrux123-prog/coachapp
+- pkfit-lite-open (Nov 14, 2026): Three fixed-formula fitness calculators: training split, macros, cardio calories. MIT. https://github.com/percyhendrux123-prog/pkfit-lite-open
+- deploy-axiom (Nov 14, 2026): Run it: python deploy.py axiom. The Deploy Axiom brand line, made real. Standard library only, with a test. MIT. https://github.com/percyhendrux123-prog/deploy-axiom
 - axiom-office-claude (Nov 23, 2026): Axiom Office for Claude Code: one orchestrator, specialists you can see but not talk past, rules as code. https://github.com/percyhendrux123-prog/axiom-office-claude
 - axiom-plugins (Nov 23, 2026): Deploy Axiom's own plugin set for Claude Code and Hermes Agent: the Axiom Office and ten rule plugins. https://github.com/percyhendrux123-prog/axiom-plugins
 - hermes-consent-network (Nov 24, 2026): Consent rules for asks between different owners' Hermes agents: per-peer allow-lists, one owner question, remembered no, hash-chained receipts. https://github.com/percyhendrux123-prog/hermes-consent-network
@@ -73,7 +83,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - [Know your worth](https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes. Public facts with sources, five deal traps, and two messages to copy.
 - [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for a team of insurance agents, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
 - [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for a team of insurance agents, including what is not proven yet.
-- [Plugins](https://deployaxiom.com/plugins/): thirteen plugins Deploy Axiom built, accepted into the Hermes Agent plugin catalog from 20 merged changes (as of Dec 17, 2026). Public code for technical reviewers.
+- [Plugins](https://deployaxiom.com/plugins/): 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026). Public code for technical reviewers.
 - [How we test](https://deployaxiom.com/proof/): the send-lock method, every dated run with its verdict, the limits, and the public code behind each claim.
 - [Operator layer](https://deployaxiom.com/operator-layer/): how the whole system works for a founder.
 - [Terms](https://deployaxiom.com/terms/) and [Privacy](https://deployaxiom.com/privacy/)

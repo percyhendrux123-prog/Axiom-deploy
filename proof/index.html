@@ -160,9 +160,24 @@
         <p>Model work: the <a href="https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2">Halo verifier</a> (<time datetime="2026-12-09">Dec 9, 2026</time>), with its <a href="https://huggingface.co/datasets/Percykeith123/halo-verifier-v3">data</a> and <a href="https://github.com/percyhendrux123-prog/halo/tree/a987-submission">code</a>. Our own reported score on 60 held-out examples is macro F1 0.958. We did not run an outside check of that score, and no competition placement is claimed.</p>
       </section>
 
+      <section id="rulebook" aria-labelledby="rulebook-h">
+        <h2 id="rulebook-h">The rulebook, enforced in code</h2>
+        <p>One written rulebook runs on our own agents and on every client system. The code that enforces it is public:</p>
+        <ul>
+          <li><a href="https://github.com/percyhendrux123-prog/hermes-gatekeeper">hermes-gatekeeper</a>: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.</li>
+          <li><a href="https://github.com/percyhendrux123-prog/hermes-standing">hermes-standing</a>: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.</li>
+        </ul>
+        <p>What the gates have refused on our own operation, as of December 17, 2026:</p>
+        <ul class="tiles">
+          <li><strong>709</strong><span>attempts to close a job without proof, refused by our card-close gate</span></li>
+          <li><strong>42</strong><span>outbound messages blocked by the message gate before sending. It fails closed; its log does not record which check each one failed.</span></li>
+        </ul>
+        <p class="source">Source: our rule audit of December 17, 2026, which counted refusals in each gate's own log on our operations computer. Our own company's records, not client data.</p>
+      </section>
+
       <section id="review" aria-labelledby="review-h">
         <h2 id="review-h">Outside review</h2>
-        <p>20 changes reviewed and merged by the Hermes Agent maintainers at Nous Research, October 29 to November 26, 2026, adding 13 plugins to the catalog (<a href="/plugins/">see the plugins</a>; counted December 17, 2026). <a href="https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+is%3Amerged+author%3Apercyhendrux123-prog">See the merged list</a>. The maintainers owe us nothing; each change passed their review.</p>
+        <p>20 pull requests reviewed and merged by the Hermes Agent maintainers at Nous Research, October 29 to November 26, 2026. With one direct commit (repeat-pause, November 22, 2026), that makes 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026) (<a href="/plugins/">see the plugins</a>). <a href="https://github.com/NousResearch/hermes-agent/pulls?q=is%3Apr+is%3Amerged+author%3Apercyhendrux123-prog">See the merged list</a>. The maintainers owe us nothing; each change passed their review.</p>
       </section>
 
       <section id="tools" aria-labelledby="tools-h">

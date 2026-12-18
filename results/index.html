@@ -54,7 +54,7 @@
     <article class="article results">
       <p class="kicker">Results</p>
       <h1>What&rsquo;s running, dated</h1>
-      <p class="byline">P. K. Stewart, founder · Deploy Axiom · Figures as of November 18, 2026. Client identities are withheld. Every number here is read from a log or a ledger and carries its date. Where a number is not known yet, it is left blank.</p>
+      <p class="byline">P. K. Stewart, founder · Deploy Axiom · Figures as of November 18, 2026, unless a row gives its own date. Client identities are withheld. Every number here is read from a log or a ledger and carries its date. Where a number is not known yet, it is left blank.</p>
       <div class="entablature" aria-hidden="true"></div>
       <p class="results-index"><a href="#insurance">Insurance team client care</a><a href="#escalation">Escalation desk</a><a href="#content">Content system</a><a href="#company">Our own company</a><a href="#contractor">Contractor, in progress</a></p>
 
@@ -101,6 +101,14 @@
           <li>Automatic texts stop the moment a client replies. The owner or the agent takes over.</li>
           <li>A read-only check runs every morning and flags anything that should have sent but did not.</li>
         </ul>
+        <h3>Later work, dated</h3>
+        <table>
+          <tbody>
+            <tr><th scope="row">Nov 9</th><td>Owner alerts filtered: on a replay of the same day's 11:30 AM to 7:30 PM window, alerts fell from 31 to 18.</td></tr>
+            <tr><th scope="row">Nov 29 to 30</th><td>Every scheduled job moved into its own sandbox, reaching only an allowlist of hosts. Before the cutover, a no-send test passed for all 27 scripted jobs (27 of 27). After it, 30 of 30 recurring jobs ran clean inside the sandbox on the first live day.</td></tr>
+          </tbody>
+        </table>
+        <p class="source">Counts: the client decision log (Nov 9 replay) and the sandbox cutover record with its live-cycle check (Nov 30, 7:26 PM Central).</p>
         <h3>What broke, and how it recovered</h3>
         <p>On November 17 the owner's computer lost name lookups for about three and a half hours. The daily check flagged 8 texts as unconfirmed. Once the network came back, the same check read 9 of 9 delivered. The alarms were the check failing to look up status, not failed texts.</p>
         <p>At the 9:15 AM check, 7 of the 61 entries had no first contact yet. Six were held with a reason on record: an agent not yet switched on, a state license not confirmed, a missing time zone. One was inside its normal sending window. Two removal requests were marked pending and being checked. Nothing is sent around a hold.</p>
@@ -123,6 +131,8 @@
         <h2 id="content-h">A wellness business: one person's content team</h2>
         <p>The founder had hours of customer testimonial footage and no time to turn it into posts.</p>
         <p>The system finds the clean cut points in the footage and drafts the captions. A second model reviews each caption against the founder's list of words to avoid. Every choice is logged with its reason, so the founder can read why a line was written the way it was.</p>
+        <p>Public replies are written in the owner's voice behind hard stops. On November 5, 2026, a batch answered comments that were 45 weeks old. We added an age rule and a burst rule that fail closed: a comment more than 60 days old, or with no readable date, is refused, and replies per post and per day are capped. The reply gate's tests passed 61 of 61 after the fix.</p>
+        <p class="source">Source: the client decision log and the fix's test record, November 5, 2026.</p>
         <p>The retainer is the only revenue stated on this page, and the only figure here we can show a payment record for. Hours saved and post counts are the founder's numbers to give. They are blank until then.</p>
       </section>
 
@@ -131,11 +141,12 @@
         <h2 id="company-h">Our own company, run by agents</h2>
         <p>Deploy Axiom runs on a team of specialist agents behind one front door. Work moves on a board, every finished job needs evidence, and a written permission gate says what agents may do alone and what waits for the founder: money, new prices and first contact with strangers.</p>
         <ul class="tiles tiles--three">
-          <li><strong>345</strong><span>outcomes on record</span></li>
-          <li><strong>212</strong><span>independently verified</span></li>
-          <li><strong>123</strong><span>failures caught and recovered</span></li>
+          <li><strong>1,174</strong><span>outcomes on record</span></li>
+          <li><strong>259</strong><span>verified against recorded evidence</span></li>
+          <li><strong>166</strong><span>with a failure caught and recovered</span></li>
         </ul>
-        <p class="source">Counts from our own company's ledger, November 18, 2026. Not client data. An outcome without a recorded readback counts as an outcome, never as verified.</p>
+        <p class="source">Counts from our own company's ledger as of December 17, 2026, the same cut as the homepage. Not client data. An outcome without a recorded readback counts as an outcome, never as verified.</p>
+        <p>The gates refuse work too: 709 attempts to close a job without proof and 42 outbound messages blocked, as of December 17, 2026. <a href="/proof/#rulebook">See the rulebook in code</a>.</p>
         <p>The plugins we run on our own agents are public: <a href="/plugins/">see the plugins</a>.</p>
       </section>
 

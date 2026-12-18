@@ -2,7 +2,10 @@
 // Prints the three homepage ledger numbers from the operating ledger CSV.
 // Rule and labels: docs/ledger-count.md. Read-only: the CSV is never written.
 //
-// Usage: node scripts/ledger-count.mjs <path-to-OS-EVENTS.csv> [--through YYYY-MM-DD] [--json]
+// Usage: node scripts/ledger-count.mjs <path-to-OS-EVENTS.csv> [--through YYYY-MM-DD] [--first N] [--json]
+// --first N keeps only the first N dated rows in file order. The ledger is append-only and its
+// dates carry no time, so this is how a cut inside one day ("the ledger as it stood when it had
+// N rows") is reproduced. The last counted row's task_id is printed so the cut can be cited.
 import { readFileSync } from 'node:fs';
 
 // Columns the rule depends on. A ledger without any of them is refused, never counted.
@@ -38,10 +41,14 @@ export function parseCsv(text) {
   return body.map((values) => Object.fromEntries(header.map((name, i) => [name.trim(), (values[i] ?? '').trim()])));
 }
 
-export function countLedger(rows, through) {
-  const inRange = rows.filter((r) => /^\d{4}-\d{2}-\d{2}/.test(r.date) && (!through || r.date.slice(0, 10) <= through));
+export function countLedger(rows, through, first) {
+  let inRange = rows.filter((r) => /^\d{4}-\d{2}-\d{2}/.test(r.date) && (!through || r.date.slice(0, 10) <= through));
+  if (first !== undefined) inRange = inRange.slice(0, first);
+  const last = inRange[inRange.length - 1];
+  const cut = first === undefined ? {} : { first, lastRow: last ? `${last.date.slice(0, 10)} ${last.task_id ?? ''}`.trim() : null };
   return {
     through: through ?? null,
+    ...cut,
     outcomes: inRange.length,
     verified: inRange.filter((r) => r.status === 'verified' && typeof r.evidence === 'string' && r.evidence.length > 0).length,
     recovered: inRange.filter((r) => r.failure_recovered === 'yes').length,
@@ -52,19 +59,22 @@ export function countLedger(rows, through) {
 const isMain = process.argv[1] && import.meta.url === new URL(`file://${process.argv[1]}`).href;
 if (isMain) {
   const args = process.argv.slice(2);
-  const path = args.find((a) => !a.startsWith('--') && !/^\d{4}-\d{2}-\d{2}$/.test(a));
   const t = args.indexOf('--through');
   const through = t >= 0 ? args[t + 1] : undefined;
-  if (!path || (t >= 0 && !/^\d{4}-\d{2}-\d{2}$/.test(through ?? ''))) {
-    console.error('usage: node scripts/ledger-count.mjs <OS-EVENTS.csv> [--through YYYY-MM-DD] [--json]');
+  const f = args.indexOf('--first');
+  const first = f >= 0 ? Number(args[f + 1]) : undefined;
+  const pathArg = args.find((a, i) => !a.startsWith('--') && !/^\d{4}-\d{2}-\d{2}$/.test(a) && !(f >= 0 && i === f + 1));
+  if (!pathArg || (t >= 0 && !/^\d{4}-\d{2}-\d{2}$/.test(through ?? '')) || (f >= 0 && !(Number.isInteger(first) && first > 0))) {
+    console.error('usage: node scripts/ledger-count.mjs <OS-EVENTS.csv> [--through YYYY-MM-DD] [--first N] [--json]');
     process.exit(2);
   }
   let result;
-  try { result = countLedger(parseCsv(readFileSync(path, 'utf8')), through); }
+  try { result = countLedger(parseCsv(readFileSync(pathArg, 'utf8')), through, first); }
   catch (err) { console.error(err.message); process.exit(2); }
   if (args.includes('--json')) console.log(JSON.stringify(result));
   else {
-    console.log(`through:   ${result.through ?? 'all rows'}`);
+    console.log(`through:   ${result.through ?? 'all rows'}${result.first ? ` (first ${result.first} dated rows)` : ''}`);
+    if (result.first) console.log(`last row:  ${result.lastRow}`);
     console.log(`outcomes:  ${result.outcomes}  (outcomes on record)`);
     console.log(`verified:  ${result.verified}  (verified against recorded evidence)`);
     console.log(`recovered: ${result.recovered}  (with a failure caught and recovered)`);

@@ -50,7 +50,7 @@
     "https://www.linkedin.com/company/deployaxiom",
     "https://www.instagram.com/deployaxiom/"
    ],
-   "description": "Deploy Axiom builds AI agents that do the remembering for owner-led firms, so nothing in the business waits on the owner to remember it. It runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator (as of Dec 17, 2026).",
+   "description": "Deploy Axiom builds AI agents that do the remembering for owner-led firms, so nothing in the business waits on the owner to remember it. It runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator (as of Dec 17, 2026). Public code: 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026).",
    "slogan": "Nothing in your business waits on you to remember it."
   },
   {
@@ -121,7 +121,8 @@
    "@type": "Person",
    "@id": "https://deployaxiom.com/#founder",
    "name": "P. K. Stewart",
-   "jobTitle": "Founder",
+   "jobTitle": "Founder, forward-deployed engineering",
+   "description": "Founder of Deploy Axiom. Forward-deployed engineering: building since spring 2026; Deploy Axiom LLC formed in October 2026.",
    "worksFor": {
     "@id": "https://deployaxiom.com/#org"
    },
@@ -407,6 +408,8 @@
 </div>
 <ol class="listing listing--code">
 <li class="listing__item"><h3 class="listing__path">Escalation desk</h3><p class="listing__what">When an agent gets stuck, a loop answers: one holding line, one ticket, every action checked against a gate that fails closed, and one reply telling the owner what to do.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, 9 passing tests</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/escalation-desk">See the escalation desk code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">Gatekeeper</h3><p class="listing__what">The code that enforces the message rules: it runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-gatekeeper">See the gatekeeper code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">Standing</h3><p class="listing__what">The code that enforces earned trust: it a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-standing">See the standing code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">Handydandy</h3><p class="listing__what">Warns when a session has run long and, in handoff mode, asks the agent to write a handoff. Starting the next session stays with you.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>merged into the Hermes plugin catalog</p><p class="listing__link"><a href="/plugins/#handydandy">See handydandy in the catalog</a></p></li>
 </ol>
 <div class="listing__group" id="defense-tools">
@@ -427,7 +430,7 @@
 <ol class="listing listing--code">
 <li class="listing__item"><h3 class="listing__path">Halo verifier</h3><p class="listing__what">A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public model, data and code; our own reported score on 60 held-out examples is macro F1 0.958 (Dec 9, 2026). No competition placement is claimed.</p><p class="listing__link"><a href="https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2">See the model card</a> · <a href="https://github.com/percyhendrux123-prog/halo/tree/a987-submission">See the code</a></p></li>
 </ol>
-<p class="work__more">Read <a href="/field-reports/">all field reports</a>. Thirteen plugins we built are accepted into the Hermes Agent plugin catalog, from 20 merged changes (as of Dec 17, 2026): <a href="/plugins/">see the thirteen plugins</a>. How the whole system works for a founder: <a href="/operator-layer/">The operator layer</a>.</p>
+<p class="work__more">Read <a href="/field-reports/">all field reports</a>. 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026): <a href="/plugins/">see the 14 plugins</a>. How the whole system works for a founder: <a href="/operator-layer/">The operator layer</a>.</p>
 </section>
 
 <section class="section wrap elements" id="elements" aria-labelledby="elements-title">
@@ -565,7 +568,7 @@
 <div class="term">
 <div class="term__head"><span>ledger</span><span class="tone-dim">our own operation, since September 2026 · as of Dec 17, 2026</span></div>
 <div class="ledger">
-<div class="ledger__cell"><span class="ledger__num">1180</span><span class="ledger__label">outcomes on record</span></div>
+<div class="ledger__cell"><span class="ledger__num">1,174</span><span class="ledger__label">outcomes on record</span></div>
 <div class="ledger__cell"><span class="ledger__num">259</span><span class="ledger__label">verified against recorded evidence</span></div>
 <div class="ledger__cell"><span class="ledger__num">166</span><span class="ledger__label">with a failure caught and recovered, not hidden</span></div>
 </div>

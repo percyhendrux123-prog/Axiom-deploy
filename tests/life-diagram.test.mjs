@@ -54,5 +54,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1179 (Percy 12-15: "it goes on the site") deliberately swaps the Findings Essay row from Weights to "I applied for a job I already have"; nothing else changes.
   // A1181 (Percy 12-16: "your call") deliberately adds the Readiness scorecard footer link after Paper or running?; nothing else changes.
   // A1222 (Percy 12-17, H125 fix card) deliberately updates: owner-yes rule split (per action vs a routine approved by name), H2 status line in JSON-LD, defense-tools roster and Halo in Work, thirteen-plugin link, seventeen-agent roster plus the orchestrator as of Dec 17, ledger refreshed to Dec 17 (1180 / 259 / 166, docs/ledger-count.md), Handydandy line, WebPage/tool nodes in JSON-LD.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'e20ef19555c5580395895f5407d04b1a71775c3547443fb8457b7da0f2ee1440');
+  // A1223 (Percy 12-17 resume-lens card) deliberately updates: 14 catalog plugins (20 merged PRs plus one direct commit), ledger at the resume v3 cut (1,174 / 259 / 166), Gatekeeper and Standing in Public code, founder jobTitle/description in JSON-LD, catalog line in the Organization description.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'd006b576ce0ea202518850a6f34b633722b5de130d8c4054c90b1bbcd3cacd3d');
 });

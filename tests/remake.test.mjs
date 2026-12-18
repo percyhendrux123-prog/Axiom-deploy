@@ -18,9 +18,10 @@ test('homepage keeps the business order: hero, example, limits, work, axiom, sto
   }
   const ledger = home.match(/<section class="section wrap" id="proof"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.equal((ledger.match(/class="ledger__cell"/g) ?? []).length, 3);
-  for (const value of ['>1180<', '>259<', '>166<', 'not client data']) assert.ok(ledger.includes(value), value);
+  for (const value of ['>1,174<', '>259<', '>166<', 'not client data']) assert.ok(ledger.includes(value), value);
   // A1222 deliberately moves tripwire into the six-tool defense roster and adds the Halo verifier: 3 - 1 + 6 + 1 + insurance = 10.
-  assert.equal((home.match(/class="listing__item"/g) ?? []).length, 10);
+  // A1223 deliberately adds Gatekeeper and Standing (the code that enforces the rulebook) to Public code: 10 + 2 = 12.
+  assert.equal((home.match(/class="listing__item"/g) ?? []).length, 12);
   assert.ok(home.includes('href="/field-reports/insurance-client-care/"'));
   assert.ok(home.includes('href="https://github.com/percyhendrux123-prog/escalation-desk"'));
   // A409: the header books the call; the summary label differs from the section heading so one tap reads as progress.

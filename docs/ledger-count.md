@@ -23,8 +23,10 @@ Rows marked `done`, `completed`, `user_reported`, `verified_partial` or blank ar
 ## Refresh
 
 ```
-node scripts/ledger-count.mjs <path>/00-COMMAND/OS-EVENTS.csv --through YYYY-MM-DD
+node scripts/ledger-count.mjs <path>/00-COMMAND/OS-EVENTS.csv --through YYYY-MM-DD [--first N]
 ```
+
+`--first N` keeps only the first N dated rows in file order and prints the last counted row. The ledger is append-only and its dates carry no time of day, so this is how a cut inside one day is reproduced and cited.
 
 Put the three printed numbers into `index.html` (`#proof .ledger__num`), set the "as of" date in the ledger head to the `--through` date, and update the literal numbers in `tests/motion.test.mjs`, `tests/remake.test.mjs`, `tests/browser/motion.test.mjs` and the homepage hash in `tests/fixtures/polish-content.json`. Only numbers printed by the script go on the page.
 
@@ -34,7 +36,9 @@ As of Nov 9, 2026 (`--through 2026-11-09`, run 2026-11-09): 286 outcomes on reco
 
 The previous figures (247 / 165 / 99, set 2026-11-05) predate this rule and could not be reproduced from the CSV; the same rule cut at 2026-11-05 gives 252 / 170 / 100.
 
-As of Dec 17, 2026 (`--through 2026-12-17`, run 2026-12-17): 1180 outcomes on record, 259 verified against recorded evidence, 166 with a failure caught and recovered. Rows by month: Sep 137, Oct 98, Nov 204, Dec 741.
+As of Dec 17, 2026 (`--through 2026-12-17`, run 2026-12-17 ~7 PM, superseded): 1180 outcomes on record, 259 verified against recorded evidence, 166 with a failure caught and recovered. Rows by month: Sep 137, Oct 98, Nov 204, Dec 741.
+
+As of Dec 17, 2026, A1223 (`--through 2026-12-17 --first 1174`, last counted row `2026-12-17 A1220`): **1,174** outcomes on record, 259 verified against recorded evidence, 166 with a failure caught and recovered. This is the ledger as it stood when resume v3 was built (6:14 PM CT), so the site and the resume show the same cut. `--through 2026-12-16` gives 1132 / 259 / 166; the 42 rows of Dec 17 up to A1220 make 1,174. The home page and /results/ both show this cut, with a thousands comma.
 
 ## Agent count
 

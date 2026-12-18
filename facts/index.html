@@ -32,7 +32,7 @@
    "url": "https://deployaxiom.com/facts/",
    "name": "Facts about Deploy Axiom · AI agents in Baton Rouge, Louisiana",
    "dateModified": "2026-12-17",
-   "description": "Plain facts about Deploy Axiom, an AI operations firm in Baton Rouge, Louisiana. It builds and runs AI agents that handle client care, follow-up and records for owner-led firms, so nothing in the business waits on the owner to remember it. The agents read, sort, draft and check; anything an agent would send, publish, spend or change in a customer record is held for the owner's yes, one action at a time, and a routine the owner approves in advance by name runs on its own with every message checked by code. To start, book a 15-minute call, write a short brief on the homepage, or email percy@deployaxiom.com.",
+   "description": "Plain facts about Deploy Axiom, an AI operations firm in Baton Rouge, Louisiana. It builds and runs AI agents that handle client care, follow-up and records for owner-led firms, so nothing in the business waits on the owner to remember it. The agents read, sort, draft and check; anything an agent would send, publish, spend or change in a customer record is held for the owner's yes, one action at a time, and a routine the owner approves in advance by name runs on its own with every message checked by code. Public code: 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026). To start, book a 15-minute call, write a short brief on the homepage, or email percy@deployaxiom.com.",
    "about": {
     "@id": "https://deployaxiom.com/#org"
    },
@@ -123,7 +123,8 @@
    "@type": "Person",
    "@id": "https://deployaxiom.com/#founder",
    "name": "P. K. Stewart",
-   "jobTitle": "Founder",
+   "jobTitle": "Founder, forward-deployed engineering",
+   "description": "Founder of Deploy Axiom. Forward-deployed engineering: building since spring 2026; Deploy Axiom LLC formed in October 2026.",
    "worksFor": {
     "@id": "https://deployaxiom.com/#org"
    },
@@ -326,7 +327,14 @@
       <h2>Does Deploy Axiom handle HIPAA compliance?</h2>
       <p>We work in fields where HIPAA applies. Your compliance stays with you and your systems; if you need help there, we'll point you to people who specialize in it.</p>
       <h2>What has Deploy Axiom built?</h2>
-      <p>Client care for a team of insurance agents, live since October 29, 2026: <a href="/field-reports/insurance-client-care/">read the field report</a>, including what is not proven yet. Public code for technical reviewers: thirteen plugins accepted into the Hermes Agent plugin catalog from 20 merged changes, October 29 to November 26, 2026 (as of December 17, 2026; <a href="/plugins/">see the plugins</a>). Model work: the <a href="https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2">Halo verifier</a>, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator behind one front door (as of December 17, 2026; personal and trial seats are not counted).</p>
+      <p>Client care for a team of insurance agents, live since October 29, 2026: <a href="/field-reports/insurance-client-care/">read the field report</a>, including what is not proven yet. Public code for technical reviewers: 14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit (as of Dec 17, 2026); <a href="/plugins/">see the plugins</a>. The pull requests merged October 29 to November 26, 2026; the direct commit added repeat-pause on November 22, 2026. Model work: the <a href="https://huggingface.co/Percykeith123/gemma4-stage-b-v3-lora-2">Halo verifier</a>, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate. Built for the White Circle Halo Competition. Its public model, data and code date from December 9, 2026; our own reported score on 60 held-out examples is macro F1 0.958, and no competition placement is claimed. Deploy Axiom runs its own two companies the same way, with a roster of seventeen AI agents plus the orchestrator behind one front door (as of December 17, 2026; personal and trial seats are not counted).</p>
+      <h2 id="rulebook">What code enforces the rulebook?</h2>
+      <p>The same written rules run on our own agents and on every client system, and two public plugins enforce them in code (as of December 17, 2026):</p>
+      <ul>
+        <li><a href="https://github.com/percyhendrux123-prog/hermes-gatekeeper">hermes-gatekeeper</a>: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/hermes-standing">hermes-standing</a>: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.</li>
+      </ul>
+      <p>What they have refused on our own operation, with dates: <a href="/proof/#rulebook">the proof page</a>.</p>
       <h2 id="defense-tools">What defense and safety tools has Deploy Axiom published?</h2>
       <p>Six, all public code (as of December 17, 2026; dates are when each repository was created on GitHub):</p>
       <ul>
@@ -338,10 +346,13 @@
         <li><a href="https://github.com/percyhendrux123-prog/very-scary-canaries">very-scary-canaries</a> (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.</li>
       </ul>
       <h2 id="public-code">What other code has Deploy Axiom published?</h2>
-      <p>Eleven more public repositories (as of December 17, 2026; dates are when each repository was created on GitHub; descriptions are the repositories' own, lightly edited):</p>
+      <p>Fourteen more public repositories (as of December 17, 2026; dates are when each repository was created on GitHub; descriptions are the repositories' own, lightly edited):</p>
       <ul>
+        <li><a href="https://github.com/percyhendrux123-prog/Axiom-deploy">Axiom-deploy</a> (Apr 20, 2026): The Deploy Axiom website, this site. Static, with a test suite.</li>
         <li><a href="https://github.com/percyhendrux123-prog/axiom-discovery-kit">axiom-discovery-kit</a> (Nov 1, 2026): Discovery-call kit for Meetily Community: Axiom discovery template, quote-linked extraction reader, and the eval behind it.</li>
-        <li><a href="https://github.com/percyhendrux123-prog/hermes-repeat-pause">hermes-repeat-pause</a> (Nov 22, 2026): Hermes plugin: after a cron job sends the same result N runs in a row, one notice, then identical results are held until something changes. Never pauses or edits the job.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/coachapp">coachapp</a> (Nov 13, 2026): Open-source coaching app: programs, nutrition, check-ins and messaging for coaches and their clients. MIT.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/pkfit-lite-open">pkfit-lite-open</a> (Nov 14, 2026): Three fixed-formula fitness calculators: training split, macros, cardio calories. MIT.</li>
+        <li><a href="https://github.com/percyhendrux123-prog/deploy-axiom">deploy-axiom</a> (Nov 14, 2026): Run it: python deploy.py axiom. The Deploy Axiom brand line, made real. Standard library only, with a test. MIT.</li>
         <li><a href="https://github.com/percyhendrux123-prog/axiom-office-claude">axiom-office-claude</a> (Nov 23, 2026): Axiom Office for Claude Code: one orchestrator, specialists you can see but not talk past, rules as code.</li>
         <li><a href="https://github.com/percyhendrux123-prog/axiom-plugins">axiom-plugins</a> (Nov 23, 2026): Deploy Axiom's own plugin set for Claude Code and Hermes Agent: the Axiom Office and ten rule plugins.</li>
         <li><a href="https://github.com/percyhendrux123-prog/hermes-consent-network">hermes-consent-network</a> (Nov 24, 2026): Consent rules for asks between different owners' Hermes agents: per-peer allow-lists, one owner question, remembered no, hash-chained receipts.</li>
@@ -352,6 +363,8 @@
         <li><a href="https://github.com/percyhendrux123-prog/labyrinth-method">labyrinth-method</a> (Dec 10, 2026): A decoy design that measures whether an AI agent treats what it reads as orders. Idea and method only; no engine, no trigger text.</li>
         <li><a href="https://github.com/percyhendrux123-prog/hermes-card-relay">hermes-card-relay</a> (Dec 17, 2026): Hermes plugin: Kanban workers near the context limit hand off on the card and re-queue for a fresh session.</li>
       </ul>
+      <h2 id="founder">Who is the founder?</h2>
+      <p>P. K. Stewart, founder of Deploy Axiom, works in forward-deployed engineering: he goes into a business, finds where the work breaks, and ships AI agents that fix it in production, then runs them. Building since spring 2026; Deploy Axiom LLC was formed in October 2026.</p>
       <h2>What Anthropic access does the founder have?</h2>
       <p>P. K. Stewart, Deploy Axiom's founder, was approved as an individual for Defense Access in Anthropic's <a href="https://support.claude.com/en/articles/14604842-cyber-verification-program">Cyber Verification Program</a> on November 27, 2026. It is access for one person, not a verification of the company. The program checks identity and account security, then lets verified people use Claude for security testing. We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes. The <a href="https://github.com/percyhendrux123-prog/send-lock-kit">test kit is public</a>. It is not a certification of anyone else's systems, and it is not an endorsement from Anthropic.</p>
       <h2 id="security">Does Deploy Axiom test AI agents for security?</h2>

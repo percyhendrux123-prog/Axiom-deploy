@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""A1222 coverage grep: every defense tool and fixed count on every intended surface; stale strings gone.
+"""A1222/A1223 coverage grep: every defense tool and fixed count on every intended surface; stale strings gone.
 
     python3 coverage_grep.py https://deployaxiom.com            # after a deploy
     python3 coverage_grep.py https://a1222-fix-pass--axiom-deploy.netlify.app
@@ -13,15 +13,32 @@ def get(p):
 def ld(html): return " ".join(re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S))
 def visible(html): return re.sub(r"<script.*?</script>", " ", html, flags=re.S)
 
-home, facts, proof, plugins, llms = get("/"), get("/facts/"), get("/proof/"), get("/plugins/"), get("/llms.txt")
+home, facts, proof, plugins, llms, results = get("/"), get("/facts/"), get("/proof/"), get("/plugins/"), get("/llms.txt"), get("/results/")
 S = {"home": visible(home), "home-ld": ld(home), "facts": visible(facts), "facts-ld": ld(facts),
-     "proof": visible(proof), "proof-ld": ld(proof), "llms.txt": llms}
+     "proof": visible(proof), "proof-ld": ld(proof), "llms.txt": llms, "plugins": plugins, "results": visible(results)}
 TOOLS = ["tripwire", "send-lock-kit", "caution-wet-paint", "axiom-shield", "axiom-safe-tools", "very-scary-canaries"]
-CHECKS = [(t, re.escape(t), list(S)) for t in TOOLS]
+CORE7 = ["home", "home-ld", "facts", "facts-ld", "proof", "proof-ld", "llms.txt"]
+CHECKS = [(t, re.escape(t), CORE7) for t in TOOLS]
 CHECKS += [
-    ("Halo", r"Halo verifier", list(S)),
-    ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins", ["home", "facts", "proof", "llms.txt"]),
-    ("20 merged", r"20 (merged changes|changes reviewed and merged)", ["home", "facts", "llms.txt", "proof"]),
+    ("Halo", r"Halo verifier", CORE7),
+    ("14 plugins", r"14 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus one direct commit \(as of Dec 17, 2026\)", ["home", "home-ld", "facts", "facts-ld", "proof", "llms.txt"]),
+    ("14 on /plugins/", r"14 accepted, Oct 29 to Nov 26, 2026", ["plugins"]),
+    ("repeat-pause yaml", r"plugin-catalog/repeat-pause\.yaml", ["plugins"]),
+    ("20 merged", r"20 (merged pull requests|pull requests reviewed and merged)", ["home", "facts", "llms.txt", "proof"]),
+    ("ledger 1,174", r'ledger__num">1,174<', ["home"]),
+    ("ledger 1,174 results", r">1,174<", ["results"]),
+    ("gate refusals", r"709(</strong><span>| )attempts to close a job without proof", ["proof", "results", "llms.txt"]),
+    ("message blocks", r"42(</strong><span>| )outbound messages", ["proof", "results", "llms.txt"]),
+    ("wellness 61/61", r"61 of 61", ["results"]),
+    ("egress 27/27 30/30", r"27 of 27[\s\S]{0,200}30 of 30", ["results"]),
+    ("alerts 31 to 18", r"from 31 to 18", ["results"]),
+    ("gatekeeper", r"github\.com/percyhendrux123-prog/hermes-gatekeeper", ["home", "facts", "proof", "llms.txt"]),
+    ("standing", r"github\.com/percyhendrux123-prog/hermes-standing", ["home", "facts", "proof", "llms.txt"]),
+    ("coachapp", r"github\.com/percyhendrux123-prog/coachapp", ["facts", "llms.txt", "plugins"]),
+    ("pkfit-lite-open", r"github\.com/percyhendrux123-prog/pkfit-lite-open", ["facts", "llms.txt"]),
+    ("deploy-axiom", r"github\.com/percyhendrux123-prog/deploy-axiom\b", ["facts", "llms.txt"]),
+    ("Axiom-deploy", r"github\.com/percyhendrux123-prog/Axiom-deploy", ["facts", "llms.txt"]),
+    ("founder line", r"forward-deployed engineering[\s\S]{0,160}spring 2026[\s\S]{0,80}October 2026", ["facts", "facts-ld", "home-ld", "llms.txt"]),
     ("17 agents", r"(?i)seventeen AI agents plus the orchestrator", ["home", "home-ld", "facts", "llms.txt"]),
     ("ledger as of", r"as of Dec 17, 2026</span>", ["home"]),
     ("public code", r"axiom-discovery-kit", ["facts", "llms.txt"]),
@@ -32,7 +49,10 @@ CHECKS += [
     ("dateModified", r'"dateModified": "2026-12-17"', ["home-ld", "facts-ld", "proof-ld"]),
 ]
 STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
-         ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1")]
+         ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1"),
+         ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins"), ("ledger 1180", r"\b1180\b"),
+         ("old results ledger", r">345<|>212<|>123<"), ("independently verified", r"independently verified"),
+         ("Percy Keith (held)", r"Percy Keith")]
 fails, rows = 0, []
 for name, rx, surfaces in CHECKS:
     for s in surfaces:
@@ -40,10 +60,10 @@ for name, rx, surfaces in CHECKS:
         ok = n > 0; fails += not ok
         rows.append(f"{'PASS' if ok else 'FAIL'}  {name:18} {s:9} hits={n}")
 for name, rx in STALE:
-    for s, txt in list(S.items()) + [("plugins", plugins)]:
+    for s, txt in S.items():
         n = len(re.findall(rx, txt))
         if n: fails += 1; rows.append(f"FAIL  stale {name:12} {s:9} hits={n}")
-    rows.append(f"PASS  stale {name:12} absent from all surfaces" if not any(re.search(rx, t) for t in list(S.values()) + [plugins]) else "")
+    rows.append(f"PASS  stale {name:12} absent from all surfaces" if not any(re.search(rx, t) for t in S.values()) else "")
 print(f"coverage grep against {base}")
 print("\n".join(r for r in rows if r))
 print("RESULT", "PASS" if not fails else f"FAIL ({fails})")

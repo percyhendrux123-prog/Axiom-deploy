@@ -74,6 +74,8 @@ test('ledger shows an as-of date, and the counting rule matches its labels', () 
   const csv = 'date,task_id,status,evidence,failure_recovered\r\n2026-11-01,a,verified,file.md,yes\n2026-11-02,b,verified,,no\n2026-11-03,"c, quoted",done,x,"yes: note"\n2026-11-10,d,verified,y,yes\nnot-a-date,e,verified,z,yes\n';
   assert.deepEqual(countLedger(parseCsv(csv), '2026-11-09'), { through: '2026-11-09', outcomes: 3, verified: 1, recovered: 1, skippedUndated: 1 });
   assert.ok(existsSync(join(root, 'docs/ledger-count.md')));
+  // A1223: --first N reproduces an intraday cut (the ledger is append-only; dates carry no time).
+  assert.deepEqual(countLedger(parseCsv(csv), '2026-11-09', 2), { through: '2026-11-09', first: 2, lastRow: '2026-11-02 b', outcomes: 2, verified: 1, recovered: 1, skippedUndated: 1 });
 });
 
 test('ledger counter refuses a CSV missing a rule column, never counts it (A340 P2)', () => {
