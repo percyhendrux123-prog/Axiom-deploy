@@ -21,14 +21,14 @@ CORE7 = ["home", "home-ld", "facts", "facts-ld", "proof", "proof-ld", "llms.txt"
 CHECKS = [(t, re.escape(t), CORE7) for t in TOOLS]
 CHECKS += [
     ("Halo", r"Halo verifier", CORE7),
-    ("16 plugins", r"16 plugins in the official Hermes Agent catalog, from 20 merged pull requests plus three direct commits \(as of Dec 17, 2026\)", ["home", "home-ld", "facts", "facts-ld", "proof", "llms.txt"]),
-    ("16 on /plugins/", r"16 accepted, Oct 29 to Dec 6, 2026", ["plugins"]),
+    ("17 plugins", r"17 plugins in the official Hermes Agent catalog, from 21 merged pull requests plus three direct commits \(as of Dec 20, 2026\)", ["home", "home-ld", "facts", "facts-ld", "proof", "llms.txt"]),
+    ("17 on /plugins/", r"17 accepted, Oct 29 to Dec 19, 2026", ["plugins"]),
     ("repeat-pause yaml", r"plugin-catalog/repeat-pause\.yaml", ["plugins"]),
     ("wet-paint yaml", r"plugin-catalog/wet-paint\.yaml", ["plugins"]),
     ("expect yaml", r"plugin-catalog/expect\.yaml", ["plugins"]),
     ("wet-paint commit", r"commit/8680c80b05da750849b8a52a0bb6a1e7d3f8e2d5", ["plugins"]),
     ("expect commit", r"commit/108a8fec77845d40a09b889aa10dfb55f60790a0", ["plugins"]),
-    ("20 merged", r"20 (merged pull requests|pull requests reviewed and merged)", ["home", "facts", "llms.txt", "proof"]),
+    ("21 merged", r"21 (merged pull requests|pull requests reviewed and merged)", ["home", "facts", "llms.txt", "proof"]),
     ("ledger 1,174", r'ledger__num">1,174<', ["home"]),
     ("ledger 1,174 results", r">1,174<", ["results"]),
     ("gate refusals", r"709(</strong><span>| )attempts to close a job without proof", ["proof", "results", "llms.txt"]),
@@ -53,12 +53,12 @@ CHECKS += [
     ("name bridge facts", r"<p>P\. K\. \(Percy Keith\) Stewart, founder of Deploy Axiom", ["facts"]),
     ("name bridge llms", r"Founder: P\. K\. \(Percy Keith\) Stewart", ["llms.txt"]),
     ("alternateName", r'"alternateName": "Percy Keith Stewart"', ["home-ld", "facts-ld"]),
-    ("dateModified", r'"dateModified": "2026-12-1[78]"', ["home-ld", "facts-ld", "proof-ld"]),
+    ("dateModified", r'"dateModified": "2026-12-20"', ["home-ld", "facts-ld", "proof-ld"]),
 ]
 STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|\b6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
          ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1"),
          ("13 plugins", r"(?i)\b(thirteen|13) (plugins|accepted|entries)|adding 13 plugins"), ("ledger 1180", r"\b1180\b"),
-         ("14 plugins", r"(?i)\b(fourteen|14) (plugins|accepted|entries)|one direct commit|\b(the|a) direct commit\b"),
+         ("16 plugins", r"(?i)\b(sixteen|16) (plugins|accepted|entries)|\b20 merged pull requests|\b20 pull requests reviewed"), ("14 plugins", r"(?i)\b(fourteen|14) (plugins|accepted|entries)|one direct commit|\b(the|a) direct commit\b"),
          ("old results ledger", r">345<|>212<|>123<"), ("independently verified", r"independently verified")]
 fails, rows = 0, []
 # A1227 name bridge: "Percy Keith" may appear only in these exact places; any other hit on any surface fails.

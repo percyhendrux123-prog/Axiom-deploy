@@ -57,5 +57,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1223 (Percy 12-17 resume-lens card) deliberately updates: 16 catalog plugins (20 merged PRs plus three direct commits; review fix 12-17), ledger at the resume v3 cut (1,174 / 259 / 166), Gatekeeper and Standing in Public code, founder jobTitle/description in JSON-LD, catalog line in the Organization description.
   // A1227 (Percy 12-17 ~9:10 PM: "your pick on the name", pick yes) deliberately adds Person alternateName "Percy Keith Stewart" in JSON-LD; nothing else changes.
   // A1235 (Percy 12-18: "ship if it pass", A1234 F2) deliberately removes the internal A1048 HTML comment in #contact and moves JSON-LD dateModified to 2026-12-18; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '8c56251b5bdc9c50ac3657128f3a036763ab0ccc8e10d25cc87552cc2407d740');
+  // A1253 (site drift 12-20, card-relay accepted 12-19) deliberately updates: 17 catalog plugins from 21 merged PRs plus three direct commits (as of Dec 20, 2026) in Work and the Organization description, and JSON-LD dateModified to 2026-12-20; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a4a7c354f4c5ab7b8857057b45b1bde62d9d4f40b7249e8a070702191dda492a');
 });

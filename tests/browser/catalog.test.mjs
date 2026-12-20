@@ -7,8 +7,8 @@ import { chromium } from 'playwright';
 
 const root = new URL('../..', import.meta.url);
 const dist = resolve(root.pathname, 'dist');
-// A1222 (H125 M1) deliberately lists all catalog entries as of 2026-12-17; A1223 adds the three direct commits (repeat-pause, wet-paint, expect), sixteen in all.
-const plugins = ['tripwire', 'handydandy', 'hermes-axioma', 'hermes-standing', 'hermes-gatekeeper', 'hermes-axiom-agent', 'chiron', 'send-lock', 'hermes-axiom-coach', 'repeat-pause', 'run-receipts', 'hermes-declines', 'front-desk', 'handsoff-handoff', 'wet-paint', 'expect'];
+// A1222 (H125 M1) deliberately lists all catalog entries as of 2026-12-17; A1223 adds the three direct commits (repeat-pause, wet-paint, expect), sixteen in all; A1253 adds card-relay (PR #171875, 2026-12-19), seventeen.
+const plugins = ['tripwire', 'handydandy', 'hermes-axioma', 'hermes-standing', 'hermes-gatekeeper', 'hermes-axiom-agent', 'chiron', 'send-lock', 'hermes-axiom-coach', 'repeat-pause', 'run-receipts', 'hermes-declines', 'front-desk', 'handsoff-handoff', 'wet-paint', 'expect', 'card-relay'];
 let browser, server, base;
 before(async () => {
   const config = await readFile(new URL('netlify.toml', root), 'utf8');
