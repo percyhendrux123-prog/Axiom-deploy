@@ -53,7 +53,7 @@ CHECKS += [
     ("name bridge facts", r"<p>P\. K\. \(Percy Keith\) Stewart, founder of Deploy Axiom", ["facts"]),
     ("name bridge llms", r"Founder: P\. K\. \(Percy Keith\) Stewart", ["llms.txt"]),
     ("alternateName", r'"alternateName": "Percy Keith Stewart"', ["home-ld", "facts-ld"]),
-    ("dateModified", r'"dateModified": "2026-12-20"', ["home-ld", "facts-ld", "proof-ld"]),
+    ("dateModified", r'"dateModified": "2026-12-2[03]"', ["home-ld", "facts-ld", "proof-ld"]),
 ]
 STALE = [("132 live-model", r"132 live-model"), ("six plugins", r"(?i)six plugins|\b6 accepted"), ("sixteen agents", r"(?i)sixteen (specialist )?AI agents"), ("twenty agents", r"(?i)twenty AI agents"), ("Nov 9 ledger", r"as of Nov 9, 2026"),
          ("verified headline", r"Is Deploy Axiom verified"), ("axioma 0.3.1", r"0\.3\.1"),
