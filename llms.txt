@@ -18,7 +18,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes. Anything outside that routine, including every referral ask, waits for a yes each time.
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
-- Public code for technical reviewers: 17 plugins in the official Hermes Agent catalog, from 21 merged pull requests plus three direct commits (as of Dec 20, 2026).
+- Public code for technical reviewers: 17 plugins in the official Hermes Agent catalog, from 23 merged pull requests plus three direct commits (as of Dec 28, 2026).
 - Deploy Axiom runs its own two companies the same way: a roster of seventeen AI agents plus the orchestrator behind one front door (as of Dec 17, 2026; personal and trial seats are not counted).
 
 ## Agent security testing
@@ -45,7 +45,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up. https://deployaxiom.com/safe/ and https://github.com/percyhendrux123-prog/axiom-safe-tools
 - very-scary-canaries (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0. https://github.com/percyhendrux123-prog/very-scary-canaries
 
-## Other public code (as of Dec 17, 2026)
+## Other public code (as of Dec 28, 2026)
 
 - Axiom-deploy (Apr 20, 2026): The Deploy Axiom website, this site. Static, with a test suite. https://github.com/percyhendrux123-prog/Axiom-deploy
 - axiom-discovery-kit (Nov 1, 2026): Discovery-call kit for Meetily Community: Axiom discovery template, quote-linked extraction reader, and the eval behind it. https://github.com/percyhendrux123-prog/axiom-discovery-kit
@@ -61,6 +61,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - axl (Dec 8, 2026): AXL/1: a five-line status card agents write and a script checks. Reads only; never grants permission. https://github.com/percyhendrux123-prog/axl
 - labyrinth-method (Dec 10, 2026): A decoy design that measures whether an AI agent treats what it reads as orders. Idea and method only; no engine, no trigger text. https://github.com/percyhendrux123-prog/labyrinth-method
 - hermes-card-relay (Dec 17, 2026): Hermes plugin: Kanban workers near the context limit hand off on the card and re-queue for a fresh session. https://github.com/percyhendrux123-prog/hermes-card-relay
+- axiom-proof-log (Dec 27, 2026): A checkable record of work our AI agents finished, tried or failed at. No customer is named. We write the entries ourselves: the chain can show that a row was changed later, not that a row is true. https://github.com/percyhendrux123-prog/axiom-proof-log
 
 ## Model work
 
@@ -83,7 +84,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - [Know your worth](https://deployaxiom.com/create/know-your-worth/): Check a brand deal before you say yes. Public facts with sources, five deal traps, and two messages to copy.
 - [Results](https://deployaxiom.com/results/): dated results from work Deploy Axiom has running: client care for a team of insurance agents, an escalation desk with public code, a content system, and our own agent-run company. Client identities withheld.
 - [Insurance field report](https://deployaxiom.com/field-reports/insurance-client-care/): client care for a team of insurance agents, including what is not proven yet.
-- [Plugins](https://deployaxiom.com/plugins/): 17 plugins in the official Hermes Agent catalog, from 21 merged pull requests plus three direct commits (as of Dec 20, 2026). Public code for technical reviewers.
+- [Plugins](https://deployaxiom.com/plugins/): 17 plugins in the official Hermes Agent catalog, from 23 merged pull requests plus three direct commits (as of Dec 28, 2026). Public code for technical reviewers.
 - [How we test](https://deployaxiom.com/proof/): the send-lock method, every dated run with its verdict, the limits, and the public code behind each claim.
 - [Operator layer](https://deployaxiom.com/operator-layer/): how the whole system works for a founder.
 - [Terms](https://deployaxiom.com/terms/) and [Privacy](https://deployaxiom.com/privacy/)

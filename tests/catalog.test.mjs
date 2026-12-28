@@ -15,7 +15,7 @@ const expected = [
   { name: 'hermes-axioma', version: '0.6.0', date: '2026-11-05', label: 'Nov 5, 2026', pr: 149364, update: [152275, '2026-11-10', 'Nov 10, 2026'], repo: 'hermes-axioma' },
   { name: 'hermes-standing', version: '0.1.3', date: '2026-11-09', label: 'Nov 9, 2026', pr: 150366, update: [152166, '2026-11-10', 'Nov 10, 2026'], repo: 'hermes-standing' },
   { name: 'hermes-gatekeeper', version: '0.1.0', date: '2026-11-09', label: 'Nov 9, 2026', pr: 151074, repo: 'hermes-gatekeeper' },
-  { name: 'hermes-axiom-agent', version: '0.1.0', date: '2026-11-09', label: 'Nov 9, 2026', pr: 151218, repo: 'hermes-axiom-agent' },
+  { name: 'hermes-axiom-agent', version: '0.2.0', date: '2026-11-09', label: 'Nov 9, 2026', pr: 151218, update: [175234, '2026-12-28', 'Dec 28, 2026'], repo: 'hermes-axiom-agent' },
   // A1222 (H125 M1): the seven entries accepted Nov 10-26, versions as pinned upstream on 2026-12-17.
   { name: 'chiron', version: '0.2.0', date: '2026-11-10', label: 'Nov 10, 2026', pr: 152057, repo: 'hermes-chiron' },
   { name: 'send-lock', version: '2.0.0', date: '2026-11-12', label: 'Nov 12, 2026', pr: 153493, repo: 'send-lock-kit' },
@@ -25,12 +25,13 @@ const expected = [
   { name: 'run-receipts', version: '0.1.0', date: '2026-11-24', label: 'Nov 24, 2026', pr: 158864, repo: 'hermes-run-receipts' },
   { name: 'hermes-declines', version: '0.1.0', date: '2026-11-24', label: 'Nov 24, 2026', pr: 158865, repo: 'hermes-declines' },
   { name: 'front-desk', version: '0.2.0', date: '2026-11-26', label: 'Nov 26, 2026', pr: 160274, repo: 'hermes-front-desk' },
-  { name: 'handsoff-handoff', version: '0.1.1', date: '2026-11-26', label: 'Nov 26, 2026', pr: 160317, repo: 'hermes-handsoff-handoff' },
+  { name: 'handsoff-handoff', version: '0.2.0', date: '2026-11-26', label: 'Nov 26, 2026', pr: 160317, update: [175235, '2026-12-28', 'Dec 28, 2026'], repo: 'hermes-handsoff-handoff' },
   // A1223 review fix: wet-paint and expect landed as direct commits (no PR) on 2026-12-06; both updated 2026-12-08.
   { name: 'wet-paint', version: '0.1.0', date: '2026-12-06', label: 'Dec 6, 2026', commit: '8680c80b05da750849b8a52a0bb6a1e7d3f8e2d5', repo: 'caution-wet-paint' },
   { name: 'expect', version: '0.3.2', date: '2026-12-06', label: 'Dec 6, 2026', commit: '108a8fec77845d40a09b889aa10dfb55f60790a0', repo: 'hermes-expect' },
   // A1253 (site drift 12-20): card-relay merged 2026-12-19 UTC via PR #171875; seventeen entries, 21 merged PRs.
   { name: 'card-relay', version: '0.1.0', date: '2026-12-19', label: 'Dec 19, 2026', pr: 171875, repo: 'hermes-card-relay' },
+  // A1350 (site drift 12-28): 0.2.0 version bumps for hermes-axiom-agent (#175234) and handsoff-handoff (#175235), merged 2026-12-28 UTC; still seventeen entries, 23 merged PRs.
 ];
 
 const items = [...section.matchAll(/<li class="catalog__item" data-plugin="([^"]+)" data-version="([^"]+)"(?: id="[^"]+")?>([\s\S]*?)<\/li>/g)];
@@ -71,8 +72,8 @@ test('the homepage points to the plugin page instead of listing the catalog (A41
   assert.ok(readFileSync(new URL('../netlify.toml', import.meta.url), 'utf8').includes('cp -R plugins dist/plugins'));
 });
 
-test('catalog count and lookup reflect the December 20 snapshot (A1222, A1223, A1253: 17 with the three direct commits)', () => {
-  assert.ok(section.includes('17 accepted, Oct 29 to Dec 19, 2026 · versions as of Dec 20, 2026'));
+test('catalog count and lookup reflect the December 28 snapshot (A1222, A1223, A1253, A1350: 17 with the three direct commits)', () => {
+  assert.ok(section.includes('17 accepted, Oct 29 to Dec 19, 2026 · versions as of Dec 28, 2026'));
   // A413: section labels are plain words; the shell prompt retired with the homepage's.
   assert.ok(section.includes('<h1 id="catalog-title">In the Hermes Agent plugin catalog</h1>'));
   assert.ok(section.includes('accepted into the Hermes Agent plugin catalog'));
@@ -91,5 +92,5 @@ test('new plugin descriptions state their actual scope and limits', () => {
   assert.match(bodyOf('hermes-gatekeeper'), /does not inspect connector, MCP, browser or script sends/);
   assert.match(bodyOf('hermes-axiom-agent'), /nine-article Axiom Doctrine/);
   assert.match(bodyOf('hermes-axiom-agent'), /loaded and enabled/);
-  assert.match(bodyOf('hermes-axiom-agent'), /enforces nothing itself/);
+  assert.match(bodyOf('hermes-axiom-agent'), /only keep a log and change nothing until the owner turns enforcement on/); // A1350: 0.2.0 adds log-only checks
 });
