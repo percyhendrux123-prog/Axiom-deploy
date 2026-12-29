@@ -76,7 +76,7 @@ async function onFile(f) {
   if (mine !== turn) return;
   file = f; boxes = []; drag = null;
   ({ data: bytes, meta, bitmap } = next);
-  $('status').textContent = `Opened ${f.name} on this device. Nothing was uploaded.`;
+  $('status').textContent = `Opened ${f.name} on this device. Nothing was uploaded.${meta.moving ? ' This picture moves. If the copy has to be redrawn, it will be a still picture.' : ''}`;
   $('work').classList.remove('hidden');
   showFound(); renderChecklist(); draw();
 }
