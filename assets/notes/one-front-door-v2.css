@@ -21,7 +21,7 @@
 .fd-side{border-style:dashed;border-color:var(--muted)}
 .fd-check,.fd-gate{border-style:solid;border-width:1px 1px 1px 3px;border-color:var(--ink)}
 .fd-link{display:flex;justify-content:space-between;gap:10px;padding:2px 6px;font:13px/1.4 var(--serif);color:var(--muted);transition:opacity .28s ease}
-.fd-map.is-live .fd-node,.fd-map.is-live .fd-link{opacity:.62}
+.fd-map.is-live .fd-node,.fd-map.is-live .fd-link{opacity:.76}
 .fd-map.is-live .is-on{opacity:1}
 .fd-map.is-live .fd-node.is-on{outline:2px solid var(--ink);outline-offset:2px}
 .fd-paths{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
