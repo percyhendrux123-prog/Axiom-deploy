@@ -47,7 +47,7 @@ function detail(title, rows, extra = '') {
 }
 
 // Did any part of the lookup go unanswered?
-const partly = () => !!result && (result.dns.some(({ state }) => listed(state) === UNKNOWN) || [UNKNOWN, 'Partial sample'].includes(result.github?.state && listed(result.github.state)));
+const partly = () => headerResult?.state === UNKNOWN || !!result && (result.dns.some(({ state }) => listed(state) === UNKNOWN) || [UNKNOWN, 'Partial sample'].includes(result.github?.state && listed(result.github.state)));
 
 function render() {
   const steps = fixOrder(result, headerResult);

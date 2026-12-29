@@ -103,7 +103,7 @@ async function cleanCopy({ bytes, meta, bitmap, boxes }) {
   // Some browsers write their own details block into the new file. Take that out too.
   const plain = stripLossless(new Uint8Array(await blob.arrayBuffer()));
   if (!plain) throw new Error('the copy could not be read');
-  return { blob: new Blob([plain.bytes], { type }), ext, resized: s < 1 };
+  return { blob: new Blob([plain.bytes], { type }), ext, resized: s < 1, still: !!meta.moving };
 }
 
 async function save() {
@@ -114,7 +114,7 @@ async function save() {
   const show = ({ tone, text, note }) => $('saved').replaceChildren(el('span', `line ${tone}`, text), note ? ` ${note}` : '');
   $('save').disabled = true;
   try {
-    const { blob, ext, resized } = await cleanCopy(photo);
+    const { blob, ext, resized, still } = await cleanCopy(photo);
     const check = readMeta(new Uint8Array(await blob.arrayBuffer()));
     if (stale()) return;
     const left = describe(check);
@@ -137,6 +137,7 @@ async function save() {
     }
     const n = photo.boxes.length;
     show(say('photo', 'copyClean', { covered: n ? `, and ${n} spot${n > 1 ? 's are' : ' is'} covered` : '' }));
+    if (still) $('saved').append(el('span', 'small', ' The copy is a still picture; your original moves.'));
     if (resized) $('saved').append(el('span', 'small', ' The copy is slightly smaller so your phone can handle it.'));
   } catch {
     if (!stale()) show(say('photo', 'unknown'));

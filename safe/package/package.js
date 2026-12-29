@@ -105,10 +105,12 @@ export function scorePackage({ registry, name, status, firstSeen, downloads }, n
     ? 'This package was created less than 30 days ago.'
     : 'The oldest upload PyPI shows is less than 30 days old. Older uploads may have been removed.');
   if (downloads !== null && downloads < 100) reasons.push('npm reports fewer than 100 downloads in the last 7 days.');
+  if (registry === 'npm' && downloads === null) reasons.push("Couldn't check how many times it was downloaded.");
   if (copy) return answer('lookalike', stop);
-  if (reasons.length) return answer('careful', verify);
   // PyPI never gives a download count, so only npm's can be missing.
-  if (!(age >= 0) || (registry === 'npm' && downloads === null)) return answer('partly', verify);
+  const missed = registry === 'npm' && downloads === null;
+  if (reasons.length > Number(missed)) return answer('careful', verify);
+  if (missed || !(age >= 0)) return answer('partly', verify);
   return answer('none', verify);
 }
 

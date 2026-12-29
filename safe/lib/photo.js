@@ -178,6 +178,7 @@ export function readMeta(bytes) {
   } else if (format === 'png') {
     let end = 0;
     for (const c of pngChunks(b)) {
+      if (c.type === 'acTL') meta.moving = true;
       if (!PNG_KEEP.has(c.type)) meta.blocks.push(c.type);
       else if (c.type === 'IEND') end = c.end;
       if (c.type === 'eXIf') Object.assign(meta, parseTiff(b.subarray(c.dataStart, c.dataStart + c.len)));
