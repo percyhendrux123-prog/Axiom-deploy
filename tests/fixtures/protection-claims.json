@@ -217,6 +217,11 @@
    "says": "The owner turned training off in the ChatGPT and Claude accounts used for client work",
    "why": "the owner's own statement about account settings, dated; no program checks it"
   },
+  "training setting, API account": {
+   "record": "docs/ai-accounts.md",
+   "says": "The owner confirmed that data sharing is off in the OpenAI API account that runs some client work",
+   "why": "the owner's own statement about account settings, dated; no program checks it"
+  },
   "written rule": {
    "rule": "written rule",
    "why": "a person or an agent keeps it; no program is claimed"
@@ -601,7 +606,10 @@
    "We use information to respond to you, to deliver and improve the work you hire us for, to send invoices and receipts, to keep our systems secure, and to meet legal obligations.": "written rule",
    "We do not sell personal information, and we do not use it for advertising.": "written rule",
    "If you give us a mobile number, we use it only to reply about your request; reply STOP to any text and we stop.": "written rule",
-   "Training on our data is turned off in the accounts we use for that work (as of December 29, 2026).": "training setting",
+   "Training on our data is turned off in the accounts we use for that work (as of December 29, 2026).": [
+    "training setting",
+    "training setting, API account"
+   ],
    "Agents work inside written rules and boundaries, and consequential actions stay under human approval.": "written rule",
    "It is not sold and not used for advertising.": "written rule",
    "Ask us to delete yours and we will, unless the law requires us to keep it.": "written rule",
