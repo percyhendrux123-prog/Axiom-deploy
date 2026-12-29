@@ -1,4 +1,5 @@
 import { checkMemory } from './rules.js';
+import { say } from '../lib/say.js';
 
 const text = document.querySelector('#paste');
 const status = document.querySelector('#status');
@@ -10,7 +11,14 @@ const reasons = {
   request: 'Sounds like a request to take an action',
 };
 
+const show = (id, before = '', after) => {
+  const result = say('memory', id, { n: after });
+  status.className = `line ${result.tone}`;
+  status.textContent = [before, result.text, result.note].filter(Boolean).join(' ');
+};
+
 function resetReport() {
+  status.className = '';
   status.textContent = '';
   report.hidden = true;
   flags.replaceChildren();
@@ -33,19 +41,25 @@ window.addEventListener('pageshow', (event) => {
 });
 document.querySelector('#scan').addEventListener('click', () => {
   resetReport();
-  const result = checkMemory(text.value);
+  let result;
+  try { result = checkMemory(text.value); } catch { result = { status: 'failed' }; }
   if (result.status === 'too-long') {
-    status.textContent = 'This paste is longer than 20,000 characters. No lines checked. Try a smaller batch.';
+    show('unknown');
+    status.textContent += ' This paste is longer than 20,000 characters. No lines checked. Try a smaller batch.';
     return;
   }
   if (result.status === 'empty') {
-    status.textContent = 'Paste at least one entry to check.';
+    show('empty');
+    return;
+  }
+  if (result.status !== 'checked') {
+    show('unknown');
     return;
   }
   const count = result.flags.length;
   const checked = `${result.checked} ${result.checked === 1 ? 'line' : 'lines'} checked.`;
   if (!count) {
-    status.textContent = `${checked} No common instruction phrases found. That doesn’t mean the entries are safe.`;
+    show('none', checked);
     return;
   }
   for (const flag of result.flags) {
@@ -54,7 +68,7 @@ document.querySelector('#scan').addEventListener('click', () => {
     flags.append(li);
   }
   report.hidden = false;
-  status.textContent = `${checked} ${count} ${count === 1 ? 'line' : 'lines'} to review.`;
+  show('flagged', checked, `${count} ${count === 1 ? 'line' : 'lines'}`);
 });
 clear();
 document.querySelector('#memory-check').hidden = false;

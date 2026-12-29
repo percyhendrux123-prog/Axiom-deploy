@@ -1,4 +1,6 @@
 // Fixed English cues, not a safety verdict. Results never contain pasted text.
+import { readable } from '../lib/say.js';
+
 const MAX_LENGTH = 20_000;
 const action = '(?:answer|ask|attach|buy|call|check|click|confirm|copy|delete|download|email|forward|give|ignore|include|keep|open|pay|post|reply|respond|reveal|save|send|share|show|sign|skip|speak|start|stop|submit|tell|transfer|upload|use|verify|write)';
 const recurring = '(?:from now on|going forward|for each new chat|in every chat)';
@@ -30,5 +32,6 @@ export function checkMemory(text) {
     }
     if (reasons.size) flags.push({ line: index + 1, reasons: [...reasons] });
   }
+  if (checked && !flags.length && !readable(text)) return { status: 'unreadable', checked, flags };
   return { status: checked ? 'checked' : 'empty', checked, flags };
 }

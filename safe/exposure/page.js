@@ -1,4 +1,11 @@
-import { fixOrder, headerCommand, inspectHeaders, snapshot, validateScope } from './exposure.js';
+import { fixOrder, headerCommand, inspectHeaders, snapshot, UNKNOWN, validateScope } from './exposure.js';
+import { say } from '../lib/say.js';
+import { RESULTS } from '../lib/closed-list.js';
+
+// Only words on the closed list are shown as a result.
+const WORDS = new Set(Object.values(RESULTS.exposure).map(({ says }) => says));
+const listed = (state) => (WORDS.has(state) ? state : UNKNOWN);
+const inLine = (state) => listed(state).replace(/\.$/, '').toLowerCase();
 
 const $ = (id) => document.getElementById(id);
 const show = (id, visible) => $(id).classList.toggle('hidden', !visible);
@@ -33,7 +40,7 @@ function detail(title, rows, extra = '') {
   if (extra) section.append(el('p', extra, 'hint'));
   for (const row of rows) {
     const item = el('div', '', 'flag');
-    item.append(el('b', `${row.label} — ${row.state}`), el('p', row.detail));
+    item.append(el('b', `${row.label} — ${listed(row.state)}`), el('p', row.detail));
     section.append(item);
   }
   return section;
@@ -44,7 +51,7 @@ function render() {
   const views = [];
   const coverage = [];
   if (result) {
-    const ok = result.dns.filter((row) => row.state !== 'Could not check').length;
+    const ok = result.dns.filter((row) => listed(row.state) !== UNKNOWN).length;
     coverage.push(ok === 5 ? 'Public domain records checked.' : `Public domain records: ${ok} of 5 answers usable.`);
     views.push(detail('Public domain records', result.dns, approved.domain));
     const gh = result.github;
@@ -55,17 +62,18 @@ function render() {
         detail: `${repo}${ref ? `, commit ${ref}` : ''}. ${note}`,
       }));
       if (gh.commitsSampled && !rows.length) rows.push({ label: 'Email exposure', state: 'None flagged in this sample', detail: 'Older commits and other branches were not checked.' });
-      coverage.push(`GitHub: ${gh.state.toLowerCase()}.`);
+      coverage.push(`GitHub: ${inLine(gh.state)}.`);
       views.push(detail('Public commit sample', rows, evidence));
     } else coverage.push('GitHub not requested.');
   } else coverage.push('Public domain records and GitHub not checked.');
   if (headerResult) {
-    coverage.push(`Website headers: ${headerResult.state.toLowerCase()}.`);
+    coverage.push(`Website headers: ${inLine(headerResult.state)}.`);
     views.push(detail('Website headers', headerResult.rows, headerResult.detail));
   } else coverage.push('Website headers not checked.');
   if (!steps.length) {
-    const usable = result?.dns.some(({ state }) => state !== 'Could not check') || result?.github?.commitsSampled > 0 || headerResult?.rows.length;
-    coverage.push(usable ? 'No fixes flagged in the usable results. This is not a safety verdict.' : 'There is not enough information to suggest fixes.');
+    const usable = result?.dns.some(({ state }) => listed(state) !== UNKNOWN) || result?.github?.commitsSampled > 0 || headerResult?.rows.length;
+    const { text, note } = say('exposure', usable ? 'none' : 'unknown');
+    coverage.push(text, note);
   }
   $('steps').replaceChildren(...steps.map(({ title, text }) => {
     const item = el('li');
@@ -112,7 +120,7 @@ $('lookup').addEventListener('click', async () => {
     if (document.activeElement === $('status') || document.activeElement === $('cancel')) $('fix-title').focus();
     status('Public lookup finished.');
   } catch {
-    if (waiting === controller) status('Could not finish the public lookup. Try again later.');
+    if (waiting === controller) status(`${UNKNOWN} The public lookup didn’t finish. Try again later.`);
   } finally {
     if (waiting === controller) {
       waiting = null;

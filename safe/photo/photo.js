@@ -1,5 +1,6 @@
 // Photo Safe page. Reads and cleans the photo in this browser only. No network.
-import { readMeta, stripLossless, describe, detectFormat, foundIntro } from '../lib/photo.js';
+import { readMeta, stripLossless, describe, detectFormat, foundResult } from '../lib/photo.js';
+import { say } from '../lib/say.js';
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -16,7 +17,7 @@ export const CLUES = [
 ];
 
 const MAX_PIXELS = 16_000_000; // phone browsers refuse bigger canvases
-let file = null, bytes = null, meta = null, bitmap = null, boxes = [], drag = null;
+let file = null, bytes = null, meta = null, bitmap = null, boxes = [], drag = null, turn = 0;
 
 function renderChecklist() {
   $('checklist').replaceChildren(...CLUES.map(([t, s], i) => {
@@ -37,7 +38,7 @@ function draw() {
   for (const b of all) {
     const r = norm(b);
     g.fillStyle = '#121316'; g.fillRect(r.x * cv.width, r.y * cv.height, r.w * cv.width, r.h * cv.height);
-    g.strokeStyle = '#B89A62'; g.lineWidth = Math.max(2, cv.width / 400);
+    g.strokeStyle = '#F1EDE4'; g.lineWidth = Math.max(2, cv.width / 400);
     g.strokeRect(r.x * cv.width, r.y * cv.height, r.w * cv.width, r.h * cv.height);
   }
   $('undo').disabled = !boxes.length; $('clear-boxes').disabled = !boxes.length;
@@ -51,23 +52,30 @@ function point(e) {
 function showFound() {
   const lines = describe(meta);
   const ul = $('found');
-  $('found-intro').textContent = foundIntro(lines);
+  const result = foundResult(lines);
+  $('found-intro').className = `line ${result.tone}`;
+  $('found-intro').textContent = [result.text, result.note].filter(Boolean).join(' ');
   ul.replaceChildren(...lines.map((l) => el('li', l.serious ? 'serious' : null, l.text)));
 }
 
 async function onFile(f) {
   if (!f) return;
-  file = f; boxes = []; $('saved').textContent = '';
+  const mine = ++turn; // a second photo chosen while this one opens replaces it
+  $('saved').textContent = '';
+  $('work').classList.add('hidden');
   $('status').textContent = 'Reading the photo on this device...';
-  bytes = new Uint8Array(await f.arrayBuffer());
-  meta = readMeta(bytes);
+  let next;
   try {
-    bitmap = await createImageBitmap(f, { imageOrientation: 'from-image' });
+    const data = new Uint8Array(await f.arrayBuffer());
+    next = { data, meta: readMeta(data), bitmap: await createImageBitmap(f, { imageOrientation: 'from-image' }) };
   } catch {
-    $('status').textContent = 'This browser can\'t open this kind of photo. On iPhone, choose the photo from your Photos app and it will be handed over as a JPEG.';
-    $('work').classList.add('hidden');
+    if (mine !== turn) return;
+    $('status').textContent = say('photo', 'unknown').text + ' ' + 'This browser can\'t open this kind of photo. On iPhone, choose the photo from your Photos app and it will be handed over as a JPEG.';
     return;
   }
+  if (mine !== turn) return;
+  file = f; boxes = []; drag = null;
+  ({ data: bytes, meta, bitmap } = next);
   $('status').textContent = `Opened ${f.name} on this device. Nothing was uploaded.`;
   $('work').classList.remove('hidden');
   showFound(); renderChecklist(); draw();
@@ -89,7 +97,11 @@ async function cleanCopy() {
   g.fillStyle = '#121316';
   for (const b of boxes) { const r = norm(b); g.fillRect(r.x * cv.width, r.y * cv.height, r.w * cv.width, r.h * cv.height); }
   const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.92));
-  return { blob, ext: 'jpg', lossless: false, resized: s < 1 };
+  if (!blob) throw new Error('no copy was made');
+  // Some browsers write their own details block into the new file. Take that out too.
+  const plain = stripLossless(new Uint8Array(await blob.arrayBuffer()));
+  if (!plain) throw new Error('the copy could not be read');
+  return { blob: new Blob([plain.bytes], { type: 'image/jpeg' }), ext: 'jpg', lossless: false, resized: s < 1 };
 }
 
 async function save() {
@@ -98,6 +110,11 @@ async function save() {
     const { blob, ext, lossless, resized } = await cleanCopy();
     const check = readMeta(new Uint8Array(await blob.arrayBuffer()));
     const left = describe(check);
+    if (left.length) { // never hand over a copy that still carries something
+      const dirty = say('photo', left.some((l) => l.key === 'unread') ? 'unknown' : 'copyDirty');
+      $('saved').replaceChildren(el('span', `line ${dirty.tone}`, [dirty.text, dirty.note].filter(Boolean).join(' ')));
+      return;
+    }
     const name = (file.name.replace(/\.[^.]+$/, '') || 'photo') + '-clean.' + ext;
     const out = new File([blob], name, { type: blob.type });
     const touch = window.matchMedia('(pointer: coarse)').matches;
@@ -110,11 +127,12 @@ async function save() {
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
     }
-    const msg = left.length
-      ? 'Something hidden is still in the copy. Please don\'t post it; try again in another browser.'
-      : `Checked: the copy has no hidden location, date or camera details${boxes.length ? `, and ${boxes.length} spot${boxes.length > 1 ? 's are' : ' is'} covered` : ''}.`;
-    $('saved').replaceChildren(el('span', left.length ? null : 'ok', msg));
+    const covered = boxes.length ? `, and ${boxes.length} spot${boxes.length > 1 ? 's are' : ' is'} covered` : '';
+    $('saved').replaceChildren(el('span', 'line none', say('photo', 'copyClean', { covered }).text));
     if (!lossless) $('saved').append(el('span', 'small', resized ? ' The copy is slightly smaller so your phone can handle it.' : ''));
+  } catch {
+    const unknown = say('photo', 'unknown');
+    $('saved').replaceChildren(el('span', `line ${unknown.tone}`, `${unknown.text} ${unknown.note}`));
   } finally { $('save').disabled = false; }
 }
 

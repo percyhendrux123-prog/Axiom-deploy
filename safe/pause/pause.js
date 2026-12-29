@@ -1,5 +1,6 @@
 // Pause card. Everything stays in this browser (localStorage). No network.
 import { emptyCard, loadCard, saveCard, cleanCard, telHref } from '../lib/pausecard.js';
+import { say } from '../lib/say.js';
 
 const $ = (id) => document.getElementById(id);
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
@@ -46,6 +47,7 @@ function openNow() {
   $('now-word-h').classList.toggle('hidden', !w);
   $('now').classList.remove('hidden');
   document.body.classList.add('locked');
+  for (const part of document.querySelectorAll('header, main')) part.inert = true;
   $('now').scrollTop = 0;
   $('now-title').focus({ preventScroll: true });
 }
@@ -53,17 +55,18 @@ function openNow() {
 $('word').addEventListener('input', (e) => { card.word = e.target.value; });
 $('add-num').addEventListener('click', () => { card.numbers.push({ name: '', number: '' }); renderForm(); });
 $('save').addEventListener('click', () => {
-  const ok = saveCard(store, card);
-  $('save-note').textContent = ok ? 'Saved on this phone. Nothing was sent anywhere.' : 'This browser would not save it (private mode?). Print the card instead.';
+  $('save-note').textContent = say('pause', saveCard(store, card) ? 'saved' : 'notSaved').text;
 });
 $('wipe').addEventListener('click', () => {
   if (!confirm('Delete your word and numbers from this phone?')) return;
-  try { store && store.removeItem('axiom.pausecard'); } catch {}
+  let gone = false;
+  try { store.removeItem('axiom.pausecard'); gone = store.getItem('axiom.pausecard') === null; } catch { /* not confirmed */ }
   card = emptyCard(); renderForm();
-  $('save-note').textContent = 'Deleted from this phone.';
+  const result = say('pause', gone ? 'deleted' : 'unknown');
+  $('save-note').textContent = [result.text, result.note].filter(Boolean).join(' ');
 });
 $('open-now').addEventListener('click', openNow);
-function closeNow() { $('now').classList.add('hidden'); document.body.classList.remove('locked'); $('open-now').focus(); }
+function closeNow() { $('now').classList.add('hidden'); document.body.classList.remove('locked'); for (const part of document.querySelectorAll('header, main')) part.inert = false; $('open-now').focus(); }
 $('close-now').addEventListener('click', closeNow);
 $('show-word').addEventListener('click', () => { $('now-word').classList.remove('hidden'); $('show-word').classList.add('hidden'); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('now').classList.contains('hidden')) closeNow(); });

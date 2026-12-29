@@ -1,6 +1,7 @@
 // Photo Safe: read and remove hidden details from photo files.
 // Pure functions on bytes (Uint8Array). Runs in the browser and in Node tests.
 // Nothing here touches the network.
+import { say } from './say.js';
 
 const TAGS = {
   0x010e: 'description', 0x010f: 'make', 0x0110: 'model', 0x0112: 'orientation',
@@ -72,6 +73,7 @@ export function parseTiff(t) {
   }
   const gpsPtr = ifd0.entries.get(0x8825);
   if (gpsPtr) {
+    info.gpsPartial = true; // there is a place block, even if it can't be read
     const g = readIfd(t, value(t, gpsPtr, le), le);
     const lat = value(t, g.entries.get(2), le), lon = value(t, g.entries.get(4), le);
     const latRef = value(t, g.entries.get(1), le), lonRef = value(t, g.entries.get(3), le);
@@ -79,9 +81,11 @@ export function parseTiff(t) {
       let la = lat[0] + lat[1] / 60 + lat[2] / 3600, lo = lon[0] + lon[1] / 60 + lon[2] / 3600;
       if (latRef === 'S') la = -la;
       if (lonRef === 'W') lo = -lo;
-      if (la || lo) info.gps = { lat: Math.round(la * 1e6) / 1e6, lon: Math.round(lo * 1e6) / 1e6 };
+      if (Number.isFinite(la) && Number.isFinite(lo) && (la || lo)) {
+        info.gps = { lat: Math.round(la * 1e6) / 1e6, lon: Math.round(lo * 1e6) / 1e6 };
+        delete info.gpsPartial;
+      }
     }
-    if (!info.gps && g.entries.size) info.gpsPartial = true;
   }
   return info;
 }
@@ -160,12 +164,13 @@ export function readMeta(bytes) {
   const format = detectFormat(b);
   const meta = { format, blocks: [], extraAfterEnd: 0 };
   if (format === 'jpeg') {
-    const { segs, end } = jpegSegments(b);
+    const { segs, end, ok } = jpegSegments(b);
+    meta.damaged = !ok;
     for (const s of segs) {
       const name = jpegSegName(b, s);
       if (name && name !== 'jfif' && name !== 'adobe') meta.blocks.push(name);
       if (name === 'exif') Object.assign(meta, parseTiff(b.subarray(s.dataStart + 6, s.end)));
-      if (name === 'xmp' && /GPS(Latitude|Longitude)/.test(ascii(b, s.dataStart, s.end - s.dataStart).replace(/\0/g, ''))) meta.xmpGps = true;
+      if (name === 'xmp' && /GPS(Latitude|Longitude)/.test(new TextDecoder('latin1').decode(b.subarray(s.dataStart, s.end)).replace(/\0/g, ''))) meta.xmpGps = true;
     }
     meta.extraAfterEnd = Math.max(0, b.length - end);
   } else if (format === 'png') {
@@ -175,6 +180,7 @@ export function readMeta(bytes) {
       else if (c.type === 'IEND') end = c.end;
       if (c.type === 'eXIf') Object.assign(meta, parseTiff(b.subarray(c.dataStart, c.dataStart + c.len)));
     }
+    meta.damaged = !end || end > b.length;
     if (end) meta.extraAfterEnd = Math.max(0, b.length - end);
   }
   return meta;
@@ -222,14 +228,15 @@ export function stripLossless(bytes) {
     return { bytes: concat(parts), removed };
   }
   if (format === 'png') {
+    const last = pngChunks(b).at(-1);
+    if (last?.type !== 'IEND' || last.end > b.length) return null;
     const parts = [b.subarray(0, 8)];
     const removed = [];
     for (const c of pngChunks(b)) {
       if (!PNG_KEEP.has(c.type)) removed.push(c.type);
       else parts.push(b.subarray(c.start, c.end));
     }
-    const last = pngChunks(b).at(-1);
-    if (last && b.length > last.end) removed.push('extra-after-end');
+    if (b.length > last.end) removed.push('extra-after-end');
     return { bytes: concat(parts), removed };
   }
   return null;
@@ -255,7 +262,7 @@ export function prettyDate(s) {
 // Plain-language list of what was found, for the page.
 export function describe(meta) {
   const lines = [];
-  if (meta.format && !['jpeg', 'png'].includes(meta.format)) {
+  if (!['jpeg', 'png'].includes(meta.format) || meta.damaged) {
     lines.push({ key: 'unread', serious: true, text: "This page can't read hidden details in this kind of file, so it may still say where it was taken. Post the saved copy, not this file." });
   }
   if (meta.gps) lines.push({ key: 'gps', serious: true, text: `The exact spot where it was taken (map position ${meta.gps.lat.toFixed(4)}, ${meta.gps.lon.toFixed(4)}).` });
@@ -270,14 +277,14 @@ export function describe(meta) {
   if (meta.software) lines.push({ key: 'software', text: `The app that last edited it (${meta.software}).` });
   if (meta.extraAfterEnd > 0) lines.push({ key: 'extra', text: 'A second hidden image or extra data tucked after the picture.' });
   const other = meta.blocks.filter((x) => !['exif', 'icc'].includes(x));
-  if (other.length && !lines.length) lines.push({ key: 'other', text: 'Other hidden notes saved inside the file.' });
+  const unnamed = meta.blocks.includes('exif') && !lines.length; // a details block with nothing we can name
+  if ((other.length || unnamed) && !lines.length) lines.push({ key: 'other', text: 'Other hidden notes saved inside the file.' });
   return lines;
 }
 
-// The sentence shown above that list.
-export function foundIntro(lines) {
-  if (!lines.length) return 'Good: no hidden location, date or camera details were found in this file.';
-  if (lines.some((l) => l.key === 'unread')) return "This page can't check this kind of file:";
-  if (lines.some((l) => l.key === 'gps')) return 'This file carries the place it was taken. Anyone who gets the file can find that spot. It also has:';
-  return 'This file carries details you might not want to share:';
+// The result shown above that list.
+export function foundResult(lines) {
+  if (!Array.isArray(lines) || lines.some((l) => l.key === 'unread')) return say('photo', 'unknown');
+  if (!lines.length) return say('photo', 'none');
+  return say('photo', lines.some((l) => l.key === 'gps') ? 'gps' : 'details');
 }

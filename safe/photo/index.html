@@ -1,31 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tool="photo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121316">
 <meta name="robots" content="noindex">
 <title>Photo Safe · check a photo before you post · Axiom</title>
 <meta name="description" content="See what a photo gives away about where you live. Remove the hidden location and cover what's in view. The photo never leaves your device.">
+<script src="../lib/guard.js"></script>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="photo.js"></script>
 </head>
 <body>
-<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="home" href="https://deployaxiom.com/"><img src="../assets/lockup.svg" width="212" height="44" alt="Deploy Axiom, home page"></a><nav aria-label="Main"><a href="../">All tools</a></nav></div></header>
+<main id="main" tabindex="-1">
   <p class="eyebrow">Before you post</p>
   <h1>Photo Safe</h1>
   <p class="lead">A photo can tell a stranger where you live: through details hidden in the file, and through what's in the picture. Check both before you post.</p>
   <ul class="promise"><li>Your photo stays on this device</li><li>No upload, no account</li></ul>
 
   <div class="row">
+    <input class="pick" type="file" id="file" accept="image/*" aria-describedby="status">
     <label class="btn" for="file">Choose a photo</label>
-    <input class="hidden" type="file" id="file" accept="image/*">
   </div>
-  <p class="hint" id="status">Nothing is uploaded. This page has no server to send your photo to.</p>
+  <p class="hint" id="status" role="status">Nothing is uploaded. This page has no server to send your photo to.</p>
 
   <section id="work" class="hidden">
     <h2>1. Hidden in the file</h2>
@@ -49,14 +55,19 @@
     <h2>3. Save a clean copy</h2>
     <p id="save-intro">The copy leaves out the hidden location and other details. Your original stays as it is, so post the copy.</p>
     <div class="row"><button class="btn" type="button" id="save">Save clean copy</button></div>
-    <p id="saved" aria-live="polite"></p>
+    <p id="saved" role="status"></p>
     <p class="small">One more habit helps: post a photo after you've left a place, not while you're there.</p>
   </section>
 
   <h2>What this can't do</h2>
   <p>It can't stop an app from knowing where you are when you post, and it can't take a photo back once it's shared. For your camera, you can turn off location: on iPhone, Settings, Privacy, Location Services, Camera, Never. On Android, open the Camera app's settings and turn off location tags.</p>
 
-  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
 </main>
+<footer class="foot"><div class="in">
+  <p class="made">Made by Deploy Axiom. Free to use and share.</p>
+  <p>Deploy Axiom · Baton Rouge, Louisiana</p>
+  <ul class="links"><li><a href="../">All tools</a></li><li><a href="https://deployaxiom.com/">deployaxiom.com</a></li><li><a href="https://deployaxiom.com/privacy/">Privacy</a></li><li><a href="https://deployaxiom.com/terms/">Terms</a></li></ul>
+  <p class="tm">© 2026 Deploy Axiom LLC. Deploy Axiom™, Axiom™ and the triangle mark are trademarks of Deploy Axiom LLC.</p>
+</div></footer>
 </body>
 </html>

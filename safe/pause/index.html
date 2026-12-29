@@ -1,25 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tool="pause">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex">
 <title>Pause card · for a panic call · Axiom</title>
 <meta name="description" content="A code word and callback numbers you set before anything goes wrong, plus three lines to say when a scary call comes. Stays on your phone.">
+<script src="../lib/guard.js"></script>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Pause">
 <meta name="theme-color" content="#121316">
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <script type="module" src="pause.js"></script>
 </head>
 <body>
-<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="home" href="https://deployaxiom.com/"><img src="../assets/lockup.svg" width="212" height="44" alt="Deploy Axiom, home page"></a><nav aria-label="Main"><a href="../">All tools</a></nav></div></header>
+<main id="main" tabindex="-1">
   <p class="eyebrow">For a panic call</p>
   <h1>Pause card</h1>
   <p class="lead">A call can now sound exactly like your grandson, your daughter or your boss. Voices are easy to copy. The fix is old and simple: a word only your people know, and numbers you saved before anything went wrong.</p>
@@ -32,9 +37,9 @@
   <input type="text" id="word" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: blue kettle">
   <p class="hint">Pick something you'd never post online: not a pet's name, your street or your team. Two plain words work well.</p>
 
-  <label class="f">Numbers you trust</label>
+  <p class="f" id="nums-title">Numbers you trust</p>
   <p class="hint">The people who might be in trouble, and your bank. Copy each number from your contacts or the back of your card, not from a message.</p>
-  <ul class="numbers" id="nums"></ul>
+  <ul class="numbers" id="nums" aria-labelledby="nums-title"></ul>
   <div class="row"><button class="btn ghost" type="button" id="add-num">Add another number</button></div>
 
   <div class="row">
@@ -70,7 +75,6 @@
   <label class="check" for="print-word"><input type="checkbox" id="print-word"><div><b>Print my code word on the card</b><span>Leave this off to write it in by hand. A card in a lost wallet shouldn't give your word away.</span></div></label>
   <div class="row"><button class="btn ghost" type="button" id="print">Print the card</button></div>
 
-  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
 
   <section class="print-card" id="print-card" aria-hidden="true">
     <h1>Pause card</h1>
@@ -87,6 +91,12 @@
     <p>A real emergency will still be real in five minutes.</p>
   </section>
 </main>
+<footer class="foot"><div class="in">
+  <p class="made">Made by Deploy Axiom. Free to use and share.</p>
+  <p>Deploy Axiom · Baton Rouge, Louisiana</p>
+  <ul class="links"><li><a href="../">All tools</a></li><li><a href="https://deployaxiom.com/">deployaxiom.com</a></li><li><a href="https://deployaxiom.com/privacy/">Privacy</a></li><li><a href="https://deployaxiom.com/terms/">Terms</a></li></ul>
+  <p class="tm">© 2026 Deploy Axiom LLC. Deploy Axiom™, Axiom™ and the triangle mark are trademarks of Deploy Axiom LLC.</p>
+</div></footer>
 
 <div class="now hidden" id="now" role="dialog" aria-modal="true" aria-labelledby="now-title">
   <div class="in">

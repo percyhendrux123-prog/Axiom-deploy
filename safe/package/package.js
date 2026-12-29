@@ -1,3 +1,5 @@
+import { say } from '../lib/say.js';
+
 const FLAGS = {
   npm: new Set(['-D', '-S', '-O', '-P', '-E', '--save-dev', '--save-prod', '--save-optional', '--save-exact', '--no-save', '--ignore-scripts', '--legacy-peer-deps']),
   pypi: new Set(['-U', '--upgrade', '--no-deps', '--user', '--pre']),
@@ -87,20 +89,25 @@ function lookalike(registry, name) {
 
 export function scorePackage({ registry, name, status, firstSeen, downloads }, now = Date.now()) {
   const reasons = [];
+  // The words come from the closed list. A lookalike name keeps the stronger warning when the registry can't be reached.
+  const answer = (id, next, level) => {
+    const { tone, text, note } = say('package', id);
+    return { level: level ?? tone, title: text, reasons: note ? [note, ...reasons] : reasons, next };
+  };
   const copy = lookalike(registry, name);
   if (copy) reasons.push(`This name looks like ${copy}, one of the common names this tool checks. It might not be the same package.`);
   const verify = 'Find the project’s official instructions and copy the exact package name from there.';
   const stop = `Don't install this from the pasted command. ${verify}`;
-  if (status === 'missing') return { level: 'stop', title: 'Not found on the public registry', reasons, next: stop };
-  if (status === 'unknown') return { level: copy ? 'stop' : 'caution', title: "Couldn't check the public registry", reasons, next: `${stop} You can also try this check again.` };
+  if (status === 'missing') return answer('missing', stop);
+  if (status !== 'found') return answer('unknown', `${stop} You can also try this check again.`, copy && 'stop');
   const age = (now - Date.parse(firstSeen)) / DAY;
   if (age >= 0 && age < 30) reasons.push(registry === 'npm'
     ? 'This package was created less than 30 days ago.'
     : 'The oldest upload PyPI shows is less than 30 days old. Older uploads may have been removed.');
   if (downloads !== null && downloads < 100) reasons.push('npm reports fewer than 100 downloads in the last 7 days.');
-  if (copy) return { level: 'stop', title: 'Possible lookalike', reasons, next: stop };
-  if (reasons.length) return { level: 'caution', title: 'Found — check before installing', reasons, next: verify };
-  return { level: 'none', title: 'Found — not verified safe', reasons, next: verify };
+  if (copy) return answer('lookalike', stop);
+  if (reasons.length) return answer('careful', verify);
+  return answer('none', verify);
 }
 
 async function readRegistry(url, accept, fetchImpl, signal, timeout) {
@@ -234,7 +241,9 @@ function setup() {
     for (const name of approvedNames) {
       const result = await lookupPackage(registry, name, undefined, run.signal);
       if (run.signal.aborted) return;
-      out.append(resultCard(result));
+      let card;
+      try { card = resultCard(result); } catch { card = resultCard({ registry, name, status: 'unknown', firstSeen: null, downloads: null }); }
+      out.append(card);
     }
     active = null;
     status.textContent = `${approvedNames.length} ${approvedNames.length === 1 ? 'result' : 'results'} below.`;

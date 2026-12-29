@@ -1,22 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tool="keys">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'none'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types key-leash-worker">
 <meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#121316">
 <meta name="robots" content="noindex">
 <title>Key leash · cap AI spending and check your files · Axiom</title>
 <meta name="description" content="Check the spending caps on your AI access keys and look for exposed secrets in files you own. No uploads or key values to enter.">
+<script src="../lib/guard.js"></script>
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/icon-180.png">
+<link rel="preload" href="../assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="keys.css">
 <script type="module" src="page.js"></script>
 </head>
 <body>
-<header class="top"><div class="in"><a href="../"><img src="../assets/lockup.svg" alt="Deploy Axiom"></a><a href="../">All tools</a></div></header>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in"><a class="home" href="https://deployaxiom.com/"><img src="../assets/lockup.svg" width="212" height="44" alt="Deploy Axiom, home page"></a><nav aria-label="Main"><a href="../">All tools</a></nav></div></header>
+<main id="main" tabindex="-1">
   <p class="eyebrow">Before a key leaks</p>
   <h1>Key leash</h1>
   <p class="lead">Put a spending cap on each AI access key. Then check your own files for values that might have been left in the open.</p>
@@ -68,7 +73,12 @@
       </div>
     </div>
   </section>
-  <footer>Made by Deploy Axiom. Free to use and share. <a href="../">All tools</a></footer>
 </main>
+<footer class="foot"><div class="in">
+  <p class="made">Made by Deploy Axiom. Free to use and share.</p>
+  <p>Deploy Axiom · Baton Rouge, Louisiana</p>
+  <ul class="links"><li><a href="../">All tools</a></li><li><a href="https://deployaxiom.com/">deployaxiom.com</a></li><li><a href="https://deployaxiom.com/privacy/">Privacy</a></li><li><a href="https://deployaxiom.com/terms/">Terms</a></li></ul>
+  <p class="tm">© 2026 Deploy Axiom LLC. Deploy Axiom™, Axiom™ and the triangle mark are trademarks of Deploy Axiom LLC.</p>
+</div></footer>
 </body>
 </html>

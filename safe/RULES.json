@@ -1,0 +1,364 @@
+{
+  "about": "What each tool may do. scripts/build.mjs turns this file into the page policies, the server headers, the guard and the closed list of results. Tests fail if any of them disagree. Change this file first, then run: npm run build",
+  "siteLinks": [
+    "https://deployaxiom.com/",
+    "https://deployaxiom.com/privacy/",
+    "https://deployaxiom.com/terms/"
+  ],
+  "tools": {
+    "home": {
+      "path": "",
+      "name": "Axiom Safe Tools",
+      "reads": [],
+      "contacts": [],
+      "keeps": [],
+      "opens": [],
+      "privateWords": true,
+      "browser": {
+        "scripts": true
+      },
+      "results": {}
+    },
+    "check": {
+      "path": "check/",
+      "name": "Second look",
+      "reads": [
+        "the message and sender you paste"
+      ],
+      "contacts": [],
+      "keeps": [],
+      "opens": [],
+      "privateWords": true,
+      "browser": {
+        "scripts": true,
+        "forms": true
+      },
+      "results": {
+        "stopOne": {
+          "tone": "stop",
+          "says": "Stop. This has a serious warning sign."
+        },
+        "stop": {
+          "tone": "stop",
+          "says": "Stop. This has {n} warning signs."
+        },
+        "cautionOne": {
+          "tone": "caution",
+          "says": "Be careful. One warning sign."
+        },
+        "caution": {
+          "tone": "caution",
+          "says": "Be careful. {n} warning signs."
+        },
+        "none": {
+          "tone": "none",
+          "says": "No warning signs found.",
+          "note": "That does not prove it is safe. These rules catch common tricks, not every trick."
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "This is not a yes or a no."
+        }
+      }
+    },
+    "photo": {
+      "path": "photo/",
+      "name": "Photo Safe",
+      "reads": [
+        "the photo you choose"
+      ],
+      "contacts": [],
+      "keeps": [
+        "the clean copy, only when you save it"
+      ],
+      "opens": [],
+      "privateWords": true,
+      "browser": {
+        "scripts": true,
+        "downloads": true
+      },
+      "results": {
+        "gps": {
+          "tone": "stop",
+          "says": "This file carries the place it was taken. Anyone who gets the file can find that spot. It also has:"
+        },
+        "details": {
+          "tone": "caution",
+          "says": "This file carries details you might not want to share:"
+        },
+        "none": {
+          "tone": "none",
+          "says": "No hidden location, date or camera details were found in this file.",
+          "note": "That does not mean the photo is safe to post. Check what's in view too."
+        },
+        "copyClean": {
+          "tone": "none",
+          "says": "Checked: the copy has no hidden location, date or camera details{covered}."
+        },
+        "copyDirty": {
+          "tone": "stop",
+          "says": "Something hidden is still in the copy, so it was not saved. Please don't post this photo; try again in another browser."
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "Don't post this photo until you have a checked copy."
+        }
+      }
+    },
+    "pause": {
+      "path": "pause/",
+      "name": "Pause card",
+      "reads": [
+        "the code word and numbers you type"
+      ],
+      "contacts": [],
+      "keeps": [
+        "your code word and numbers, in this browser, until you delete them"
+      ],
+      "opens": [],
+      "privateWords": true,
+      "browser": {
+        "scripts": true,
+        "storage": [
+          "localStorage"
+        ],
+        "calls": true,
+        "manifest": true,
+        "noSandbox": "A sandbox could stop the call buttons from dialing on some phones, and that is the one thing this page must do."
+      },
+      "results": {
+        "saved": {
+          "tone": "none",
+          "says": "Saved on this phone. Nothing was sent anywhere."
+        },
+        "notSaved": {
+          "tone": "caution",
+          "says": "This browser would not save it (private mode?). Print the card instead."
+        },
+        "deleted": {
+          "tone": "none",
+          "says": "Deleted from this phone."
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "This browser did not confirm it was deleted. Clear this site's data in your browser settings."
+        }
+      }
+    },
+    "memory": {
+      "path": "memory/",
+      "name": "Memory check-up",
+      "reads": [
+        "the memory entries you paste"
+      ],
+      "contacts": [],
+      "keeps": [],
+      "opens": [
+        "https://help.openai.com/en/articles/8590148-memory-in-chatgpt",
+        "https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context",
+        "https://support.google.com/gemini/answer/18617127?hl=en&co=GENIE.Platform%3DDesktop"
+      ],
+      "privateWords": true,
+      "browser": {
+        "scripts": true,
+        "popups": true
+      },
+      "results": {
+        "flagged": {
+          "tone": "caution",
+          "says": "{n} to review."
+        },
+        "none": {
+          "tone": "none",
+          "says": "No common instruction phrases found.",
+          "note": "That doesn’t mean the entries are safe."
+        },
+        "empty": {
+          "tone": "none",
+          "says": "Paste at least one entry to check."
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "Treat these entries as unchecked and read them yourself."
+        }
+      }
+    },
+    "keys": {
+      "path": "keys/",
+      "name": "Key leash",
+      "reads": [
+        "the files you choose"
+      ],
+      "contacts": [],
+      "keeps": [],
+      "opens": [
+        "https://platform.openai.com/settings/organization/limits",
+        "https://platform.claude.com/spending/spend-limits",
+        "https://aistudio.google.com/spend",
+        "https://console.x.ai/team/default/billing",
+        "https://openrouter.ai/settings/keys"
+      ],
+      "privateWords": true,
+      "browser": {
+        "scripts": true,
+        "popups": true,
+        "worker": "key-leash-worker"
+      },
+      "results": {
+        "found": {
+          "tone": "caution",
+          "says": "Showing {n} possible matching lines."
+        },
+        "none": {
+          "tone": "none",
+          "says": "No matches in the text checked.",
+          "note": "That doesn’t mean the files are safe."
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "Treat these files as unchecked."
+        }
+      }
+    },
+    "browser": {
+      "path": "browser/",
+      "name": "Clean agent browser",
+      "reads": [],
+      "contacts": [],
+      "keeps": [],
+      "opens": [],
+      "privateWords": true,
+      "browser": {},
+      "results": {}
+    },
+    "package": {
+      "path": "package/",
+      "name": "Package check",
+      "reads": [
+        "the install command you paste"
+      ],
+      "contacts": [
+        "https://registry.npmjs.org",
+        "https://api.npmjs.org",
+        "https://pypi.org"
+      ],
+      "keeps": [],
+      "opens": [],
+      "privateWords": false,
+      "browser": {
+        "scripts": true,
+        "forms": true
+      },
+      "results": {
+        "missing": {
+          "tone": "stop",
+          "says": "Not found on the public registry"
+        },
+        "lookalike": {
+          "tone": "stop",
+          "says": "Possible lookalike"
+        },
+        "careful": {
+          "tone": "caution",
+          "says": "Found — check before installing"
+        },
+        "none": {
+          "tone": "none",
+          "says": "Found — not verified safe"
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "No clear answer came back from the public registry."
+        }
+      }
+    },
+    "exposure": {
+      "path": "exposure/",
+      "name": "Exposure snapshot",
+      "reads": [
+        "the domain, GitHub username and website headers you enter"
+      ],
+      "contacts": [
+        "https://dns.google",
+        "https://api.github.com"
+      ],
+      "keeps": [],
+      "opens": [],
+      "privateWords": false,
+      "browser": {
+        "scripts": true,
+        "forms": true
+      },
+      "results": {
+        "present": {
+          "tone": "none",
+          "says": "Present"
+        },
+        "missing": {
+          "tone": "caution",
+          "says": "Missing"
+        },
+        "review": {
+          "tone": "caution",
+          "says": "Needs review"
+        },
+        "noMail": {
+          "tone": "none",
+          "says": "No incoming mail"
+        },
+        "noName": {
+          "tone": "caution",
+          "says": "Name not found"
+        },
+        "noAlias": {
+          "tone": "caution",
+          "says": "Alias target not found"
+        },
+        "device": {
+          "tone": "caution",
+          "says": "Possible device or network name"
+        },
+        "email": {
+          "tone": "caution",
+          "says": "Visible email domain"
+        },
+        "noEmail": {
+          "tone": "none",
+          "says": "None flagged in this sample"
+        },
+        "sample": {
+          "tone": "none",
+          "says": "Checked sample"
+        },
+        "partial": {
+          "tone": "caution",
+          "says": "Partial sample"
+        },
+        "noRepos": {
+          "tone": "none",
+          "says": "No repos sampled"
+        },
+        "headers": {
+          "tone": "none",
+          "says": "Checked response"
+        },
+        "none": {
+          "tone": "none",
+          "says": "No fixes flagged in the usable results.",
+          "note": "This is not a safety verdict."
+        },
+        "unknown": {
+          "tone": "caution",
+          "says": "Couldn't check this.",
+          "note": "There is not enough information to suggest fixes."
+        }
+      }
+    }
+  }
+}

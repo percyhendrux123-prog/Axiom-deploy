@@ -1,4 +1,12 @@
 import { LIMITS } from './scan.js';
+import { say } from '../lib/say.js';
+
+// The one address a worker may be started from. Browsers with Trusted Types refuse any other.
+const WORKER = new URL('./worker.js', import.meta.url).href;
+const workerAddress = globalThis.trustedTypes
+  ? trustedTypes.createPolicy('key-leash-worker', { createScriptURL: () => WORKER }).createScriptURL('')
+  : WORKER;
+const SCAN_TIME = 60_000;
 
 const providers = [
   ['OpenAI', 'https://platform.openai.com/settings/organization/limits', 'Check the key, project or organization that pays for it. Under Spend, check the monthly budget. If your account shows a hard-limit option, verify it is on; if it only offers alerts, leave this unchecked.'],
@@ -92,6 +100,7 @@ const status = $('scan-status');
 const scanReport = $('scan-report');
 const findings = $('findings');
 let scan;
+let timer;
 
 function updatePickers() {
   pickFolder.hidden = !('webkitdirectory' in folder);
@@ -99,6 +108,8 @@ function updatePickers() {
   pickFiles.disabled = !own.checked;
 }
 function clearScan(message = '') {
+  clearTimeout(timer);
+  status.className = '';
   scan?.terminate();
   scan = undefined;
   folder.value = '';
@@ -116,17 +127,20 @@ function checkFiles(input) {
   const selected = Array.from({ length: Math.min(count, LIMITS.files + 1) }, (_, i) => input.files[i]);
   clearScan('Checking the selected files on this device…');
   clear.disabled = false;
-  const failure = 'The scan couldn’t finish. Try selecting fewer files or using a newer browser.';
+  const failure = `${say('keys', 'unknown').text} The scan couldn’t finish. Try selecting fewer files or using a newer browser.`;
   try {
-    const current = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
+    const current = new Worker(workerAddress, { type: 'module' });
     scan = current;
+    timer = setTimeout(() => { if (scan === current) clearScan(failure); }, SCAN_TIME);
     current.onmessage = ({ data }) => {
       if (scan !== current) return;
       if (!data) { clearScan(failure); return; }
       current.terminate();
+      clearTimeout(timer);
       scan = undefined;
-      renderScan(data, count);
+      try { renderScan(data, count); } catch { clearScan(failure); }
     };
+    current.onmessageerror = () => { if (scan === current) clearScan(failure); };
     current.onerror = (event) => {
       event.preventDefault();
       if (scan === current) clearScan(failure);
@@ -138,15 +152,17 @@ function checkFiles(input) {
   }
 }
 
-function renderScan(result, count) {
-  const { checked, skipped, limited, findings: rows } = result;
+function renderScan(report, count) {
+  const { checked, skipped, limited, findings: rows } = report;
   const unchecked = count - checked - skipped;
   const summary = [`Checked ${checked} of ${count} selected files.`];
   if (skipped) summary.push(`Skipped ${skipped} (folder exclusions, too large, unreadable or not plain text).`);
   if (unchecked) summary.push(`${unchecked} not reached.`);
   if (limited) summary.push('A scan or results limit was reached. Try a smaller selection.');
-  summary.push(rows.length ? `Showing ${rows.length} possible matching lines.` : checked ? 'No matches in the text checked.' : 'No text was checked.');
-  status.textContent = summary.join(' ');
+  const result = say('keys', rows.length ? 'found' : checked > 0 ? 'none' : 'unknown', { n: rows.length });
+  if (!rows.length && !checked) summary.push('No text was checked.');
+  status.className = `line ${result.tone}`;
+  status.textContent = [...summary, result.text, result.note].filter(Boolean).join(' ');
   for (const row of rows) {
     const item = make('li');
     item.append(make('b', `${row.path} · line ${row.line}`), ` — ${row.kind} ${row.masked}`);

@@ -1,3 +1,7 @@
+import { say } from '../lib/say.js';
+
+export const UNKNOWN = say('exposure', 'unknown').text;
+const WAIT = 10_000; // an answer that takes longer counts as no answer
 const DNS = 'https://dns.google/resolve';
 const GITHUB = 'https://api.github.com';
 const LABEL = /^(?!-)[a-z0-9-]{1,63}(?<!-)$/;
@@ -28,7 +32,8 @@ async function getJSON(url, { request, signal }) {
   signal?.throwIfAborted();
   const response = await request(url, {
     method: 'GET', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-    redirect: 'error', cache: 'no-store', signal,
+    redirect: 'error', cache: 'no-store',
+    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(WAIT)]) : AbortSignal.timeout(WAIT),
   });
   if (!response.ok) return { status: response.status };
   return { data: await response.json() };
@@ -71,7 +76,7 @@ async function checkDNS(domain, [label, type, id], options) {
   const name = label === 'DMARC' ? `_dmarc.${domain}` : domain;
   const url = new URL(DNS);
   url.search = new URLSearchParams({ name, type });
-  const unknown = row(label, 'Could not check', 'The public DNS service did not return a usable answer. Try again later.');
+  const unknown = row(label, UNKNOWN, 'The public DNS service did not return a usable answer. Try again later.');
   try {
     const { data } = await getJSON(url, options);
     if (!data || data.TC === true || ![0, 3].includes(data.Status) ||
@@ -149,7 +154,7 @@ async function checkRepo(username, name, options) {
 
 async function checkGitHub(username, options) {
   const empty = { reposChecked: 0, commitsSampled: 0, entries: [], actions: [] };
-  const unknown = { ...empty, state: 'Could not check', detail: 'GitHub didn’t return a public sample. Check the username or try again later; GitHub may limit anonymous requests.' };
+  const unknown = { ...empty, state: UNKNOWN, detail: 'GitHub didn’t return a public sample. Check the username or try again later; GitHub may limit anonymous requests.' };
   try {
     const url = new URL(`/users/${username}/repos`, GITHUB);
     url.search = new URLSearchParams({ type: 'owner', sort: 'pushed', direction: 'desc', per_page: LIST_LIMIT });
@@ -232,7 +237,7 @@ function parseHead(raw) {
 }
 
 export function inspectHeaders(raw) {
-  const fail = (detail) => ({ state: 'Could not check', detail, rows: [], steps: [] });
+  const fail = (detail) => ({ state: UNKNOWN, detail, rows: [], steps: [] });
   const parsed = parseHead(raw);
   if (!parsed) return fail('Paste the complete header output, starting with an HTTP status line and including the final blank line (up to 16,000 characters).');
   const { code, headers } = parsed;

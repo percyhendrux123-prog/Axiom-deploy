@@ -1,6 +1,7 @@
 // Second look: fixed rules for scary messages.
 // No AI, no network. The message is data only: nothing in it can change
 // which rules run or what they return.
+import { readable } from './say.js';
 
 // Letters that look like Latin letters (Cyrillic, Greek) and digit swaps.
 const CONFUSABLES = {
@@ -313,6 +314,7 @@ const NEXT_STEPS = [
   ['prize', 'Do not reply or tap any link. Real money owed to you can be checked by calling the company on a number you already have.'],
   ['urgency', 'Wait ten minutes, then check with the sender on a number you already have. A real deadline survives one phone call.'],
 ];
+const UNKNOWN_STEP = 'Treat it as unsafe for now. Check with the sender on a number you already had, not one in the message.';
 const NO_FLAG_STEP = 'If something still feels off, check with the sender on a number you already have. These rules catch common tricks, not every trick.';
 
 // The words people see: a pattern can stop mid-word ("pay the $"), so the
@@ -332,7 +334,13 @@ function dedupeContained(list) {
 
 const MAX_TEXT = 50_000;
 
-export function check({ from = '', text = '' } = {}) {
+// Anything that goes wrong reads as "couldn't check", never as "no warning signs".
+export function check(input) {
+  try { return look(input ?? {}); } catch { return { level: 'unknown', flags: [], nextStep: UNKNOWN_STEP }; }
+}
+
+function look({ from = '', text = '' }) {
+  if (typeof from !== 'string' || typeof text !== 'string') throw new TypeError('text only');
   const flags = [];
   if (text.length > MAX_TEXT || from.length > MAX_TEXT) {
     flags.push({ id: 'long', label: 'Too long to check in full', why: 'Only the first part was read. A trick could sit in the rest.',
@@ -358,6 +366,8 @@ export function check({ from = '', text = '' } = {}) {
   const ids = new Set(flags.map((f) => f.id));
   let level = 'none';
   if (flags.length) level = [...ids].some((i) => STOP_IDS.has(i)) || flags.length >= 3 ? 'stop' : 'caution';
+  // Too long to read in full, or not in letters these rules know, and nothing found in what was read.
+  if ((ids.size === 1 && ids.has('long')) || (!flags.length && !readable(`${from} ${text}`))) level = 'unknown';
   const step = NEXT_STEPS.find(([id]) => ids.has(id));
-  return { level, flags, nextStep: step ? step[1] : NO_FLAG_STEP };
+  return { level, flags, nextStep: step ? step[1] : level === 'unknown' ? UNKNOWN_STEP : NO_FLAG_STEP };
 }
