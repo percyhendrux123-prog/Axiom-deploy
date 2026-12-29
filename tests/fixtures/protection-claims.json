@@ -1,5 +1,5 @@
 {
- "about": "Every line on the site that says we protect, hold, block, keep private or record something, and what is behind it. A backing is a file here, a file in one of our public repositories, a dated record on a page, or the words 'written rule' when a person or an agent keeps it and no program is claimed. A line with several parts lists one for each. tests/claims.test.mjs fails on a line that is missing from this list. To add one, name its backing; don't loosen the pattern in scripts/claims.mjs.",
+ "about": "Every line on the site that says we protect, hold, block, keep private or record something, and what is behind it. A backing is a file here, a file in one of our public repositories, a dated record on a page or in docs, or the words 'written rule' when a person or an agent keeps it and no program is claimed. A line with several parts lists one for each. tests/claims.test.mjs fails on a line that is missing from this list. To add one, name its backing; don't loosen the pattern in scripts/claims.mjs.",
  "backings": {
   "no contact": {
    "files": [
@@ -211,6 +211,11 @@
    "record": "notes/one-tempo/index.html",
    "says": "Refuses keyless requests",
    "why": "what one build recorded"
+  },
+  "training setting": {
+   "record": "docs/ai-accounts.md",
+   "says": "The owner turned training off in the ChatGPT and Claude accounts used for client work",
+   "why": "the owner's own statement about account settings, dated; no program checks it"
   },
   "written rule": {
    "rule": "written rule",
@@ -596,7 +601,7 @@
    "We use information to respond to you, to deliver and improve the work you hire us for, to send invoices and receipts, to keep our systems secure, and to meet legal obligations.": "written rule",
    "We do not sell personal information, and we do not use it for advertising.": "written rule",
    "If you give us a mobile number, we use it only to reply about your request; reply STOP to any text and we stop.": "written rule",
-   "Ask us which ones, and what their terms and our settings say about training.": "written rule",
+   "Training on our data is turned off in the accounts we use for that work (as of December 28, 2026).": "training setting",
    "Agents work inside written rules and boundaries, and consequential actions stay under human approval.": "written rule",
    "It is not sold and not used for advertising.": "written rule",
    "Ask us to delete yours and we will, unless the law requires us to keep it.": "written rule",
