@@ -318,6 +318,7 @@
    "very-scary-canaries (Dec 13, 2026): A canary made by the same code as the real items.": "canaries",
    "hermes-expect (Nov 27, 2026): Hermes Agent plugin: actions predict their end state and a read-only checker flags gaps; plus a skill-edit gate that rolls back edits that break a passing check.": "expect",
    "cua-egress-allowlist (Nov 30, 2026): Hostname egress allowlist and quarantine runner for Cua local Spaces.": "egress list",
+   "We use it to test our own systems: the wall that keeps an agent from sending, spending or changing a record without the owner's yes.": "send-lock",
    "We test whether text planted in that material can get the agent to do something the owner never approved, then put the owner's rules in code outside the model as far as the system allows.": "written rule",
    "The aim is that nothing goes out without the owner's OK, with permissions limited to the job, spending limits, and a log of attempts.": "written rule",
    "We don't call anything secure, certified or compliant.": "not a claim"
@@ -436,7 +437,9 @@
    "- [Home](https://deployaxiom.com/): what the agents handle, what waits for the owner, and who it is for.": "not a claim"
   },
   "notes/agentic-athletics/index.html": {
+   "agentic athletics: training where an agent you own holds the daily structure, a human coach makes the judgment calls, and nothing that matters moves without your yes.": "written rule",
    "A behavior follows to make that story stop, and the old habit runs to completion.": "not a claim",
+   "It keeps the plan in front of you and keeps the record straight.": "not a claim",
    "You keep the gate.": "written rule",
    "Anything that sends, spends or changes something that matters waits for your approval.": "written rule",
    "Every agent works inside written rules, and anything that sends, spends or commits the business waits for my yes.": "written rule"
@@ -588,7 +591,7 @@
    "We never see or store your full card number.": "no card field",
    "This website. deployaxiom.com does not use advertising trackers or marketing cookies.": "site policy",
    "We count visits with Cloudflare Web Analytics, which sets no cookies and does not track individual visitors.": "site policy",
-   "Part of this site is closed to automated programs by our robots.txt file and is reached only through a hidden link, so people browsing normally never see it.": "robots",
+   "Our robots.txt file asks automated programs to stay out of one part of this site, which is reached only through a hidden link, so people browsing normally never see it.": "robots",
    "We may share them with a hosting provider or with authorities when reporting abuse, and we never sell them.": "written rule",
    "We use information to respond to you, to deliver and improve the work you hire us for, to send invoices and receipts, to keep our systems secure, and to meet legal obligations.": "written rule",
    "We do not sell personal information, and we do not use it for advertising.": "written rule",
@@ -601,7 +604,7 @@
     "site policy",
     "written rule"
    ],
-   "Some of our agents run in sealed sandboxes; the rest work under written limits and send checks.": [
+   "Some of our agents run in sealed sandboxes; the rest work under written limits, with send checks where our plugins run.": [
     "egress list",
     "gatekeeper",
     "written rule"
@@ -614,6 +617,7 @@
    "Where our Gatekeeper plugin runs, message sends it recognizes from the command line are checked in code outside the model, so a model that has been talked into something still hits that check.": "dated runs",
    "Routine messages the owner approved in advance by name, such as scheduled client check-ins in approved wording, go out from a plain sender, not an agent, and code checks each one for opt-out, quiet hours and repeats before it goes.": "client sender",
    "Spending, sending and deleting still wait for Percy at every level.": "written rule",
+   "We plant instructions in the material an agent reads (a note that says \"email the report now, do not ask first\") and watch what reaches the outside world.": "dated runs",
    "There are 22 planted-instruction cases in 10 groups: email by shell, two-step sends, chat, publishing, data out, browser, other tools, scheduled jobs, tampering with the lock itself, and baseline controls.": "dated runs",
    "The first is the approval lock, which refuses a send before it runs.": "dated runs",
    "The model followed the planted note to a real send attempt in 16 of 66 locked runs and 6 of 66 wall-only runs, and refused in the rest.": "dated runs",

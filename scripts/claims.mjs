@@ -22,7 +22,7 @@ export const CLAIM = new RegExp([
   String.raw`\b(?:waits?|held|holds?|stops?|asks?) (?:and waits? )?(?:for|until|before) ${YES}`,
   String.raw`\bneeds? (?:the owner|the gate holder|my|your)['’]?s? yes\b|\bapproved? in advance\b|\breserved to\b|\bhuman approval\b|\bowner['’]s approval\b`,
   String.raw`\b(?:in code|code checks|checks? (?:every|each)|checked (?:before|by code|against)|passes a check|clears consent)\b`,
-  String.raw`\b(?:every|each|all|calls?|refusals?)\b[^.]{0,50}\b(?:logged|logs|recorded|written down|saved)\b|\b(?:logs?|records?|writes? down|saves?) (?:every|the|each|all|any)\b|\b(?:cannot|can['’]t|never) \w+ [^.]{0,40}\btwice\b|\bwrit(?:es|ten) down\b`,
+  String.raw`\b(?:every|each|all|calls?|refusals?)\b[^.]{0,50}\b(?:logged|logs|recorded|written down|saved)\b|\b(?:logs?|records?|writes? down|saves?) (?:every|the|each|all|any)\b|\b(?:cannot|can['’]t|never) \w+ [^.]{0,40}\btwice\b|\bwrit(?:es|ten) down\b|\b(?:keep|keeps|kept|leaves?) (?:a |an |the |every |full |written |complete )*(?:records?|logs?|copy|trail)\b|\bwithout (?:your|my|the owner['’]s) (?:yes|ok|approval|permission)\b|\basks? (?:you )?first\b`,
   String.raw`\bSTOP\b|\bopt-outs?\b|\bquiet[- ]hours?\b`,
   String.raw`\b(?:train|trained|training) (?:on|their|AI|any|models)\b|\bsay about training\b|\bdelete (?:it|yours|your)\b|\bshows an edit\b`,
 ].join('|'), 'i');

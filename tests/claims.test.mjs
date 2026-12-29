@@ -45,7 +45,7 @@ test('each backing is a real file, a public repository, a dated record, or is ma
 });
 
 test('a made-up claim is noticed', () => {
-  for (const line of ['We block every bad message.', 'Your data never leaves your phone.', 'All calls are recorded.', 'We never sell your number.', 'Nothing you type is saved.', 'Your files are encrypted.', 'Our providers may not use it to train their models.', 'Nobody can tamper with the log.', 'The gate holds it for your yes.', 'We log all approvals.', 'We record every approval.', 'Your message history is private.', 'A retry cannot text the client twice.']) assert.match(line, CLAIM, line);
+  for (const line of ['We block every bad message.', 'Your data never leaves your phone.', 'All calls are recorded.', 'We never sell your number.', 'Nothing you type is saved.', 'Your files are encrypted.', 'Our providers may not use it to train their models.', 'Nobody can tamper with the log.', 'The gate holds it for your yes.', 'We log all approvals.', 'We record every approval.', 'We keep a record of all sends.', 'It does nothing without your permission.', 'The agent asks first.', 'Your message history is private.', 'A retry cannot text the client twice.']) assert.match(line, CLAIM, line);
 });
 
 test('a claim is found wherever a page can carry it', () => {
