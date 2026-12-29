@@ -28,7 +28,7 @@ const P={
   [['spec','axiom'],'Some jobs end with something going out or being removed: a message (send), a payment (spend), something published (spin), something deleted (scrub).'],
   [['gate'],'It stops at the gate first. It needs the owner\u2019s yes, unless it is a standard kind of action the owner okayed in advance, such as a routine reply in an approved format.'],
   [['gate','owner','l1'],'Some things always need the owner\u2019s own yes, every time: money, new prices and offers, a first message to a stranger, deleting client data, and changes to the rules.'],
-  [['gate','log'],'If the answer is no, nothing goes out, and the refusal is written down.'],
+  [['gate','log'],'If the answer is no, it does not go out. When Hermes, the software our agents run on, reports the refusal, it is written down.'],
   [['gate','world','board'],'With a yes, it goes out. The record of what went out becomes the proof, and the card can close.']]
 };
 let path=null, i=0;

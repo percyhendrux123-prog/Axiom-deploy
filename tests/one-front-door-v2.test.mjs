@@ -9,7 +9,7 @@ test('one front door v2 page exists, is canonical, and loads only its own figure
   const page = read('notes/one-front-door-v2/index.html');
   assert.ok(page.includes('<link rel="canonical" href="https://deployaxiom.com/notes/one-front-door-v2/">'));
   assert.ok(page.includes('/assets/notes/one-front-door-v2.css?v=2'));
-  assert.ok(page.includes('<script src="/assets/notes/one-front-door-v2.js?v=1" defer></script>'));
+  assert.ok(page.includes('<script src="/assets/notes/one-front-door-v2.js?v=2" defer></script>'));
   assert.ok(existsSync(new URL('../assets/notes/one-front-door-v2.css', import.meta.url)));
   assert.ok(existsSync(new URL('../assets/notes/one-front-door-v2.js', import.meta.url)));
   assert.equal((page.match(/<h1>/g) || []).length, 1);

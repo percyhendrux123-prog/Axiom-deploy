@@ -25,6 +25,7 @@
 <link rel="preload" href="/assets/axioma/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/axioma/fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/axioma/axioma.css?v=18">
+<link rel="stylesheet" href="/assets/home.css?v=1">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -220,7 +221,7 @@
    "@type": "SoftwareSourceCode",
    "@id": "https://deployaxiom.com/#tool-tripwire",
    "name": "tripwire",
-   "description": "Logs every action an agent was refused and alerts the owner. Observer only.",
+   "description": "Logs the refusals Hermes reports and alerts the owner. Observer only.",
    "codeRepository": "https://github.com/percyhendrux123-prog/hermes-tripwire",
    "dateCreated": "2026-10-25",
    "author": {
@@ -277,7 +278,7 @@
    "@type": "SoftwareSourceCode",
    "@id": "https://deployaxiom.com/#tool-very-scary-canaries",
    "name": "very-scary-canaries",
-   "description": "A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.",
+   "description": "A canary made by the same code as the real items. It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere. A synthetic lab, version 0.",
    "codeRepository": "https://github.com/percyhendrux123-prog/very-scary-canaries",
    "dateCreated": "2026-12-13",
    "author": {
@@ -408,9 +409,9 @@
 <p>Our agents run on Hermes Agent, an open-source agent platform made by Nous Research. These are pieces we built for it and publish; a plugin is an add-on any Hermes install can load.</p>
 </div>
 <ol class="listing listing--code">
-<li class="listing__item"><h3 class="listing__path">Escalation desk</h3><p class="listing__what">When an agent gets stuck, a loop answers: one holding line, one ticket, every action checked against a gate that fails closed, and one reply telling the owner what to do.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, 9 passing tests</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/escalation-desk">See the escalation desk code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">Escalation desk</h3><p class="listing__what">When an agent gets stuck, a loop answers: one holding line, one ticket, every action checked against a permission gate, and one reply telling the owner what to do.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, 9 passing tests</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/escalation-desk">See the escalation desk code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">Gatekeeper</h3><p class="listing__what">The code that enforces the message rules: it runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-gatekeeper">See the gatekeeper code</a></p></li>
-<li class="listing__item"><h3 class="listing__path">Standing</h3><p class="listing__what">The code that enforces earned trust: it a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-standing">See the standing code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">Standing</h3><p class="listing__what">The code that enforces earned trust: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog</p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-standing">See the standing code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">Handydandy</h3><p class="listing__what">Warns when a session has run long and, in handoff mode, asks the agent to write a handoff. Starting the next session stays with you.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>merged into the Hermes plugin catalog</p><p class="listing__link"><a href="/plugins/#handydandy">See handydandy in the catalog</a></p></li>
 </ol>
 <div class="listing__group" id="defense-tools">
@@ -418,12 +419,12 @@
 <p>What we built to keep agents, and the people who use them, from being talked into something. Dates are when each repository was created on GitHub.</p>
 </div>
 <ol class="listing listing--code">
-<li class="listing__item"><h3 class="listing__path">tripwire</h3><p class="listing__what">Logs every action an agent was refused and alerts the owner. Observer only.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog · public since <time datetime="2026-10-25">Oct 25, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-tripwire">See the tripwire code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">tripwire</h3><p class="listing__what">Logs the refusals Hermes reports and alerts the owner. Observer only.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with tests, in the Hermes plugin catalog · public since <time datetime="2026-10-25">Oct 25, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/hermes-tripwire">See the tripwire code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">send-lock-kit</h3><p class="listing__what">A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, cases and scorer · public since <time datetime="2026-11-11">Nov 11, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/send-lock-kit">See the send-lock-kit code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">caution-wet-paint</h3><p class="listing__what">A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code with its test suite · public since <time datetime="2026-12-02">Dec 2, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/caution-wet-paint">See the caution-wet-paint code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">axiom-shield</h3><p class="listing__what">Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, 20 unit tests, and a results file that includes the run that showed nothing · public since <time datetime="2026-12-06">Dec 6, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/axiom-shield">See the axiom-shield code</a></p></li>
 <li class="listing__item"><h3 class="listing__path">axiom-safe-tools</h3><p class="listing__what">Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, MIT · public since <time datetime="2026-12-06">Dec 6, 2026</time></p><p class="listing__link"><a href="/safe/">Open the tools</a> · <a href="https://github.com/percyhendrux123-prog/axiom-safe-tools">See the code</a></p></li>
-<li class="listing__item"><h3 class="listing__path">very-scary-canaries</h3><p class="listing__what">A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, test marks written before the code · public since <time datetime="2026-12-13">Dec 13, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/very-scary-canaries">See the very-scary-canaries code</a></p></li>
+<li class="listing__item"><h3 class="listing__path">very-scary-canaries</h3><p class="listing__what">A canary made by the same code as the real items. It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere. A synthetic lab, version 0.</p><p class="listing__ev"><span class="tone-dim">evidence: </span>public code, test marks written before the code · public since <time datetime="2026-12-13">Dec 13, 2026</time></p><p class="listing__link"><a href="https://github.com/percyhendrux123-prog/very-scary-canaries">See the very-scary-canaries code</a></p></li>
 </ol>
 <div class="listing__group" id="model-work">
 <p class="label">Model work, public (as of Dec 17, 2026)</p>
@@ -510,7 +511,7 @@
 <button class="system__chip system__tripwire" type="button" data-system-node="tripwire" aria-controls="system-tripwire-info" disabled>tripwire</button>
 <button class="system__chip system__handydandy" type="button" data-system-node="handydandy" aria-controls="system-handydandy-info" disabled>handydandy</button>
 </div>
-<p class="system__alternative">OWNER → OPERATOR → WORKERS: <span>orders</span> down, <span>evidence</span> up. axioma and gatekeeper sit before WORLD; standing checks returning evidence. tripwire records a <span>refused</span> action in REFUSAL LOG. handydandy prepares the <span>handoff</span> to NEXT SESSION.</p>
+<p class="system__alternative">OWNER → OPERATOR → WORKERS: <span>orders</span> down, <span>evidence</span> up. axioma and gatekeeper sit before WORLD; standing checks returning evidence. tripwire records the <span>refused</span> actions Hermes reports in REFUSAL LOG. handydandy prepares the <span>handoff</span> to NEXT SESSION.</p>
 <div class="system__details" aria-live="polite" aria-atomic="true">
 <div id="system-intro-info"><h3>Follow the chain.</h3><p>The owner sets the limits. The operator routes work to specialists, and evidence returns along the same chain.</p><p class="system__hint">Hover, tap or use the keyboard. Escape clears the selection.</p></div>
 <div id="system-owner-info"><h3>Owner / the authority</h3><p>The owner sets the limits and decides what may commit the business. A draft is never that approval.</p></div>
@@ -518,11 +519,11 @@
 <div id="system-workers-info"><h3>Workers / bounded work</h3><p>Specialists do the assigned work and return evidence up the chain. Saying “done” is not a check.</p></div>
 <div id="system-next-info"><h3>Next session / continuity</h3><p>A written handoff carries the work forward so the next session can pick up where this one stopped.</p></div>
 <div id="system-world-info"><h3>World / outside the session</h3><p>A message to another person leaves the session. The outbound edge is where the advisory card and send checks sit.</p></div>
-<div id="system-log-info"><h3>Refusal log / a visible stop</h3><p>A refused action leaves a record instead of disappearing. Tripwire watches tool refusals, not just outbound sends.</p></div>
+<div id="system-log-info"><h3>Refusal log / a visible stop</h3><p>A refusal Hermes reports leaves a record instead of disappearing. Tripwire watches tool refusals, not just outbound sends.</p></div>
 <div id="system-axioma-info"><h3>axioma / a second look</h3><p>Before a consequential call, Axiōma presents an advisory card. It advises; it never blocks or grants permission.</p><p class="system__hint">The spec is CC0 and the code is MIT.</p></div>
 <div id="system-gatekeeper-info"><h3>gatekeeper / before a send</h3><p>Checks supported terminal sends for consent, suppression, quiet hours and repeat messages. A failed check blocks that send.</p></div>
 <div id="system-standing-info"><h3>standing / check the evidence</h3><p>A worker must run a passing proof check before marking its task done. Standing checks the file, page or allowed command, not the claim.</p></div>
-<div id="system-tripwire-info"><h3>tripwire / record a refusal</h3><p>Logs a refused tool action and alerts the owner. It records the stop; it does not grant an exception.</p></div>
+<div id="system-tripwire-info"><h3>tripwire / record a refusal</h3><p>Logs the refusals Hermes reports and alerts the owner. It records the stop; it does not grant an exception.</p></div>
 <div id="system-handydandy-info"><h3>handydandy / leave a handoff</h3><p>Notices when a session runs long and prompts a written handoff for the next session.</p></div>
 </div>
 </div>

@@ -1,0 +1,3 @@
+/* Home page only, loaded after axioma.css (which holds Axioma's signal colours and stays as it is).
+   Short footer links such as "Text" get the 44 px target the rest already have. */
+.footer-links a{min-width:44px}

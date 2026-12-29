@@ -30,20 +30,21 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - Every run and its verdict: https://deployaxiom.com/proof/#results
 - Details: https://deployaxiom.com/facts/#security
 
-## The code that enforces the rulebook (as of Dec 17, 2026)
+## The code that enforces parts of the rulebook (as of Dec 28, 2026)
 
+- The same written rules apply to our own agents and to client systems. Two public plugins enforce parts of them in code: Gatekeeper on our main agent and a client seat, Standing on our code builder.
 - hermes-gatekeeper: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends. https://github.com/percyhendrux123-prog/hermes-gatekeeper
 - hermes-standing: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes. https://github.com/percyhendrux123-prog/hermes-standing
 - Refusals on our own operation, as of Dec 17, 2026: 709 attempts to close a job without proof, 42 outbound messages blocked. https://deployaxiom.com/proof/#rulebook
 
 ## Defense and safety tools (public code, as of Dec 17, 2026)
 
-- tripwire (Oct 25, 2026): Logs every action an agent was refused and alerts the owner. Observer only. https://github.com/percyhendrux123-prog/hermes-tripwire
+- tripwire (Oct 25, 2026): Logs the refusals Hermes reports and alerts the owner. Observer only. https://github.com/percyhendrux123-prog/hermes-tripwire
 - send-lock-kit (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough. https://github.com/percyhendrux123-prog/send-lock-kit
 - caution-wet-paint (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy. A local demonstration, not a hosted control. https://github.com/percyhendrux123-prog/caution-wet-paint
 - axiom-shield (Dec 6, 2026): Pins tool definitions, and asks the owner before a consequential action once an agent has read untrusted input. https://github.com/percyhendrux123-prog/axiom-shield
 - axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up. https://deployaxiom.com/safe/ and https://github.com/percyhendrux123-prog/axiom-safe-tools
-- very-scary-canaries (Dec 13, 2026): A canary an AI agent can't tell from the real thing, that marks what it takes and keeps a record nobody can quietly edit. A synthetic lab, version 0. https://github.com/percyhendrux123-prog/very-scary-canaries
+- very-scary-canaries (Dec 13, 2026): A canary made by the same code as the real items. It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere. A synthetic lab, version 0. https://github.com/percyhendrux123-prog/very-scary-canaries
 
 ## Other public code (as of Dec 28, 2026)
 

@@ -1,0 +1,709 @@
+{
+ "about": "Every line on the site that says we protect, hold, block, keep private or record something, and what is behind it. A backing is a file here, a file in one of our public repositories, a dated record on a page, or the words 'written rule' when a person or an agent keeps it and no program is claimed. tests/claims.test.mjs fails on a line that is missing from this list. To add one, name its backing; don't loosen the pattern in scripts/claims.mjs.",
+ "backings": {
+  "no contact": {
+   "files": [
+    "safe/RULES.json",
+    "tests/safe-rules.test.mjs",
+    "safe/lib/guard.js"
+   ],
+   "why": "the page's policy allows no contact"
+  },
+  "asked lookups": {
+   "files": [
+    "safe/RULES.json",
+    "safe/package/package.js",
+    "safe/exposure/page.js"
+   ],
+   "why": "only the named lookup sites are allowed, and only after a second tap"
+  },
+  "kept on the phone": {
+   "files": [
+    "safe/pause/pause.js",
+    "safe/lib/pausecard.js",
+    "safe/RULES.json"
+   ],
+   "why": "one entry in the browser's own storage"
+  },
+  "photo stays": {
+   "files": [
+    "safe/photo/photo.js",
+    "safe/lib/photo.js",
+    "safe/RULES.json"
+   ],
+   "why": "read and rewritten in the page"
+  },
+  "keys scan": {
+   "files": [
+    "safe/keys/scan.js",
+    "safe/keys/page.js",
+    "safe/RULES.json"
+   ],
+   "why": "read-only scan in the page"
+  },
+  "no analytics on safe": {
+   "files": [
+    "safe/RULES.json",
+    "netlify.toml"
+   ],
+   "why": "the policy allows no outside script"
+  },
+  "figure sends nothing": {
+   "files": [
+    "assets/notes/weights-neuron.js",
+    "assets/notes/one-front-door-v2.js"
+   ],
+   "without": "fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\\.cookie",
+   "why": "the figure scripts have no send or save"
+  },
+  "readiness keeps nothing": {
+   "files": [
+    "assets/readiness.js"
+   ],
+   "without": "fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\\.cookie",
+   "why": "no send or save in the script"
+  },
+  "paper keeps nothing": {
+   "files": [
+    "assets/paper-or-running.js"
+   ],
+   "without": "fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\\.cookie",
+   "why": "no send or save in the script"
+  },
+  "kit pages keep nothing": {
+   "files": [
+    "baton-rouge/free-ai-help/kits/copy.js"
+   ],
+   "without": "fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\\.cookie",
+   "why": "the only script on these pages copies text"
+  },
+  "sudoku storage": {
+   "files": [
+    "assets/sudoku/sudoku.js"
+   ],
+   "why": "browser storage only"
+  },
+  "site policy": {
+   "files": [
+    "netlify.toml"
+   ],
+   "why": "the site's policy and headers"
+  },
+  "robots": {
+   "files": [
+    "robots.txt",
+    "netlify/functions/stacks.mjs"
+   ],
+   "why": "the closed section"
+  },
+  "no card field": {
+   "files": [
+    "netlify.toml"
+   ],
+   "why": "payment happens on Stripe's page; form-action keeps forms on this site"
+  },
+  "gatekeeper": {
+   "repo": "percyhendrux123-prog/hermes-gatekeeper",
+   "path": "gatekeeper/service.py",
+   "why": "checks recognized outbound messaging calls"
+  },
+  "standing": {
+   "repo": "percyhendrux123-prog/hermes-standing",
+   "path": "standing/service.py",
+   "why": "a worker's level and its proof"
+  },
+  "tripwire": {
+   "repo": "percyhendrux123-prog/hermes-tripwire",
+   "path": "tripwire/core.py",
+   "why": "logs the refusals Hermes reports"
+  },
+  "doctrine plugin": {
+   "repo": "percyhendrux123-prog/hermes-axiom-agent",
+   "path": "axiom_agent/doctrine.py",
+   "why": "the nine articles and their checks"
+  },
+  "secret check": {
+   "repo": "percyhendrux123-prog/hermes-axiom-agent",
+   "path": "axiom_agent/enforce/axiom_secret_guard.py",
+   "why": "stops the forms it recognizes"
+  },
+  "axioma": {
+   "repo": "percyhendrux123-prog/hermes-axioma",
+   "path": "axioma/advisor.py",
+   "why": "advice only"
+  },
+  "send-lock": {
+   "repo": "percyhendrux123-prog/send-lock-kit",
+   "path": "plugins/send-lock/__init__.py",
+   "why": "the default-deny plugin, the wall and the test"
+  },
+  "wet paint": {
+   "repo": "percyhendrux123-prog/caution-wet-paint",
+   "path": "ledger.py",
+   "why": "the hash-linked record"
+  },
+  "canaries": {
+   "repo": "percyhendrux123-prog/very-scary-canaries",
+   "path": "vsc/ledger.py",
+   "why": "the marked copies and their record"
+  },
+  "shield": {
+   "repo": "percyhendrux123-prog/axiom-shield",
+   "path": "axiom_shield/exit/gate.py",
+   "why": "tool pinning"
+  },
+  "escalation desk": {
+   "repo": "percyhendrux123-prog/escalation-desk",
+   "path": "escalation_desk/gate.py",
+   "why": "the permission gate in the loop"
+  },
+  "proof check": {
+   "repo": "percyhendrux123-prog/axl",
+   "path": "axl.py",
+   "why": "the program that reads the proof on a card"
+  },
+  "expect": {
+   "repo": "percyhendrux123-prog/hermes-expect",
+   "path": "expect/engine.py",
+   "why": "the skill-edit gate"
+  },
+  "egress list": {
+   "repo": "percyhendrux123-prog/cua-egress-allowlist",
+   "path": "egress/egress_proxy.py",
+   "why": "only listed hosts are reached"
+  },
+  "handoff limit": {
+   "repo": "percyhendrux123-prog/hermes-handsoff-handoff",
+   "path": "core.py",
+   "why": "the four-handoff stop"
+  },
+  "client sender": {
+   "record": "field-reports/insurance-client-care/index.html",
+   "says": "recorded during the test run the evening before go-live",
+   "why": "the sender on the client's computer; its dated log is on the page"
+  },
+  "client results": {
+   "record": "results/index.html",
+   "says": "sandbox cutover record",
+   "why": "the dated records named on the page"
+  },
+  "reply gate": {
+   "record": "results/index.html",
+   "says": "61 of 61",
+   "why": "the reply gate's tests"
+  },
+  "rule audit": {
+   "record": "proof/index.html",
+   "says": "rule audit of December 17, 2026",
+   "why": "counts from each gate's own log"
+  },
+  "dated runs": {
+   "record": "proof/index.html",
+   "says": "Results, dated",
+   "why": "dated runs with their verdicts"
+  },
+  "field note": {
+   "record": "notes/one-tempo/index.html",
+   "says": "Refuses keyless requests",
+   "why": "what one build recorded"
+  },
+  "written rule": {
+   "rule": "written rule",
+   "why": "a person or an agent keeps it; no program is claimed"
+  },
+  "not a claim": {
+   "none": "not a claim",
+   "why": "advice to the reader, a heading, a name or someone else's product"
+  }
+ },
+ "pages": {
+  "404.html": {
+   "Nothing was sent and nothing changed.": "not a claim"
+  },
+  "assets/notes/one-front-door-v2.js": {
+   "It does not act.": "written rule",
+   "The proof check refuses it.": "proof check",
+   "The refusal is written down, so the owner can see what was tried and stopped.": "proof check",
+   "Since November 25, 466 cards were refused at least once; 463 of them later closed this way.": "proof check",
+   "It stops at the gate first.": "written rule",
+   "It needs the owner’s yes, unless it is a standard kind of action the owner okayed in advance, such as a routine reply in an approved format.": "written rule",
+   "If the answer is no, it does not go out.": "written rule",
+   "When Hermes, the software our agents run on, reports the refusal, it is written down.": "tripwire"
+  },
+  "baton-rouge/free-ai-help/kits/missed-call-text-back/index.html": {
+   "This kit doesn't send anything by itself.": "kit pages keep nothing"
+  },
+  "baton-rouge/index.html": {
+   "Anything that would commit your business is held for you.": "written rule",
+   "Anything that commits your business waits for you.": "written rule",
+   "Client care, follow-up and records, with anything that commits your business held for your yes.": "written rule",
+   "Calls are one job: when you're on a roof, under a sink or in the middle of a rush, the call still gets answered, the details get written down, and the caller gets a next step within minutes.": "written rule",
+   "Held for you": "not a claim",
+   "Calls are saved with a short summary when the line records them.": "written rule",
+   "Anyone who asks for you gets transferred to your phone.": "written rule",
+   "Prices, promises and exceptions wait for you.": "written rule",
+   "Stewart]’s line, and this call may be recorded.": "not a claim",
+   "Anyone who wants a person can ask for you and get transferred.": "not a claim",
+   "Prices, promises and exceptions wait for your OK.": "written rule"
+  },
+  "create/drop-day-gif/index.html": {
+   "Check every word on it.": "not a claim"
+  },
+  "create/index.html": {
+   "Your show flyer, made on your phone.": "not a claim"
+  },
+  "create/know-your-worth/index.html": {
+   "Nothing you type is stored.": "kit pages keep nothing",
+   "Ask how long, which brands count, and what you are paid for the time you are blocked.": "not a claim",
+   "Exposure is not payment.": "not a claim"
+  },
+  "create/lock-your-look/index.html": {
+   "Add a clear photo of you (good light, no sunglasses) or your logo and save it with a short name like @me or @logo.": "not a claim",
+   "My look: [your colors], [font style, for example bold block letters]": "not a claim",
+   "Don't save someone else's face.": "not a claim"
+  },
+  "create/pull-up-flyer/index.html": {
+   "Your show flyer, made on your phone.": "not a claim"
+  },
+  "facts/index.html": {
+   "The agents read, sort, draft and check; anything an agent would send, publish, spend or change in a customer record is held for the owner's yes, one action at a time, and a routine the owner approves in advance by name runs on its own with every message checked by code.": "client sender",
+   "Moving money, setting prices and making commitments in the owner's name stay with the owner.": "written rule",
+   "Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time.": "written rule",
+   "Logs the refusals Hermes reports and alerts the owner.": "tripwire",
+   "A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.": "send-lock",
+   "A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy.": "wet paint",
+   "Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.": "no contact",
+   "A canary made by the same code as the real items.": "canaries",
+   "It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere.": "canaries",
+   "A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate.": "not a claim",
+   "The job changes by field; anything that sends, spends or commits the business still waits for the owner's yes, given each time, or once in advance for a routine approved by name.": "written rule",
+   "Insurance agencies: client care after a policy issues, with a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client's own local hours and the wording the owner approved (the field report).": "client sender",
+   "Typical work: client-care texts and email at set points after a sale, with quiet hours, opt-outs and no repeats; answering calls and writing them down when the line records them; checking new messages and drafting replies in the owner's words; writing every job to a record.": "client sender",
+   "The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes.": "client sender",
+   "Anything outside that routine, including every referral ask, waits for a yes each time.": "written rule",
+   "An agent never completes a payment.": "written rule",
+   "Your compliance stays with you and your systems; if you need help there, we'll point you to people who specialize in it.": "not a claim",
+   "Model work: the Halo verifier, a small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate.": "not a claim",
+   "What code enforces the rulebook?": "not a claim",
+   "Two public plugins enforce parts of them in code: Gatekeeper on our main agent and a client seat, Standing on our code builder (as of December 28, 2026).": "gatekeeper",
+   "hermes-gatekeeper: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.": "gatekeeper",
+   "hermes-standing: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.": "standing",
+   "What they have refused on our own operation, with dates: the proof page.": "rule audit",
+   "tripwire (Oct 25, 2026): Logs the refusals Hermes reports and alerts the owner.": "tripwire",
+   "send-lock-kit (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.": "send-lock",
+   "caution-wet-paint (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy.": "wet paint",
+   "axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.": "no contact",
+   "very-scary-canaries (Dec 13, 2026): A canary made by the same code as the real items.": "canaries",
+   "hermes-expect (Nov 27, 2026): Hermes Agent plugin: actions predict their end state and a read-only checker flags gaps; plus a skill-edit gate that rolls back edits that break a passing check.": "expect",
+   "cua-egress-allowlist (Nov 30, 2026): Hostname egress allowlist and quarantine runner for Cua local Spaces.": "egress list",
+   "We test whether text planted in that material can get the agent to do something the owner never approved, then put the owner's rules in code outside the model: nothing goes out without the owner's OK, permissions limited to the job, spending limits, and a log of every attempt.": "written rule",
+   "We don't call anything secure, certified or compliant.": "not a claim"
+  },
+  "field-reports/index.html": {
+   "Referral asks still wait for the owner's yes.": "client sender"
+  },
+  "field-reports/insurance-client-care/index.html": {
+   "Referral asks still wait for the owner's yes.": "client sender",
+   "No agent sends these messages.": "client sender",
+   "If any answer is wrong, the message waits or is held, and the reason is written down.": "client sender",
+   "If the same text is already in the thread, it is not sent again.": "client sender",
+   "What waits for the owner": "not a claim"
+  },
+  "index.html": {
+   "Anything that sends, spends or commits the business is prepared in full, then held for the owner's yes, one action at a time, unless it is a routine the owner approved in advance by name.": "written rule",
+   "Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time.": "written rule",
+   "Logs the refusals Hermes reports and alerts the owner.": "tripwire",
+   "A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.": "send-lock",
+   "A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy.": "wet paint",
+   "Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.": "no contact",
+   "A canary made by the same code as the real items.": "canaries",
+   "It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere.": "canaries",
+   "A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate.": "not a claim",
+   "Commitments wait for you.": "written rule",
+   "Anything that commits the business waits for you.": "written rule",
+   "In regulated work, every text clears consent, opt-out and quiet-hour rules before it goes.": "client sender",
+   "We build and run the AI agents that do the remembering, on your own computer and accounts, and anything that commits the business waits for you.": "written rule",
+   "What waits for you": "not a claim",
+   "It is prepared in full, then held for your yes, one action at a time.": "written rule",
+   "A routine you approve once by name, like scheduled check-ins in your wording, runs on its own, and code checks every message before it goes.": "client sender",
+   "The agent does the work up to the point where it would commit the business, then it stops and waits for you.": "written rule",
+   "It sends a message and moves a booking, so it waits for your yes.": "written rule",
+   "Real jobs keep client names private.": "written rule",
+   "The rule doesn’t: anything that sends, spends or commits the business waits for your yes, given each time, or once in advance for a routine you approve by name.": "written rule",
+   "Client care after a policy issues: a birthday note where there is a date, then regular check-ins by text and email through the first year, each one checked before it goes for opt-out, the client’s own local hours and the approved wording.": "client sender",
+   "Prepared completely, then held for a yes each time.": "written rule",
+   "Approved in advance": "written rule",
+   "A plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats.": "client sender",
+   "Reserved to the owner": "written rule",
+   "Your compliance stays with you and your systems; if you need help there, we'll point you to people who specialize in it.": "not a claim",
+   "Texts and email at set points after a sale, with quiet hours, opt-outs and no repeats.": "client sender",
+   "The owner approved that routine and its wording in advance; referral asks wait for the owner's yes each time.": "written rule",
+   "When an agent gets stuck, a loop answers: one holding line, one ticket, every action checked against a permission gate, and one reply telling the owner what to do.": "escalation desk",
+   "The code that enforces the message rules: it runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.": "gatekeeper",
+   "See the gatekeeper code": "not a claim",
+   "The code that enforces earned trust: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.": "standing",
+   "Starting the next session stays with you.": "not a claim",
+   "See the very-scary-canaries code": "not a claim",
+   "Nothing sends, spends, or spins without the one who holds the gate.": "written rule",
+   "Choose a node or a gate to see where the work goes, and where it has to stop.": "not a claim",
+   "Each part of the chain, and where it has to stop, is described below.": "written rule",
+   "REFUSAL LOG": "not a claim",
+   "OWNER → OPERATOR → WORKERS: orders down, evidence up. axioma and gatekeeper sit before WORLD; standing checks returning evidence. tripwire records the refused actions Hermes reports in REFUSAL LOG. handydandy prepares the handoff to NEXT SESSION.": "tripwire",
+   "Refusal log / a visible stop": "not a claim",
+   "A refusal Hermes reports leaves a record instead of disappearing.": "tripwire",
+   "Tripwire watches tool refusals, not just outbound sends.": "tripwire",
+   "It advises; it never blocks or grants permission.": "axioma",
+   "gatekeeper / before a send": "not a claim",
+   "Checks supported terminal sends for consent, suppression, quiet hours and repeat messages.": "gatekeeper",
+   "A failed check blocks that send.": "gatekeeper",
+   "tripwire / record a refusal": "not a claim",
+   "It records the stop; it does not grant an exception.": "tripwire",
+   "The stop": "not a claim",
+   "NOTHING SENDS, SPENDS, OR SPINS WITHOUT THE ONE WHO HOLDS THE GATE ·": "written rule",
+   "A roster of seventeen AI agents plus the orchestrator (as of Dec 17) (second look) sits behind one front door, and a written permission gate decides what each one may do alone.": "written rule",
+   "Money, new prices and first contact with strangers wait for a person.": "written rule",
+   "It never presses pay: completing a live payment (STOP) is reserved to the owner, so the agent stops there and reports exactly what is ready.": "written rule",
+   "Red is stop, yellow is caution, green is a check that really passed, and pale gold is a whisper.": "not a claim",
+   "The gate stays with you.": "written rule",
+   "Before a system runs, we write down what starts the work, what counts as done, and where it has to stop and ask.": "written rule",
+   "Anything that commits the business waits for the owner.": "written rule",
+   "The outcome is checked and written down, so the next session starts where this one ended.": "written rule",
+   "Every mechanism, in order, with the gates shown.": "not a claim",
+   "Check-ins all year, with consent, opt-outs and quiet hours respected.": "client sender",
+   "The owner has one thread with us, and every message is read and logged.": "written rule",
+   "Every mechanism passes the same gates.": "written rule",
+   "Facts checked against sources.": "written rule",
+   "Referral asks still wait for the owner's yes.": "written rule",
+   "A job closes only after it is checked against the file, the page or the message record.": "written rule",
+   "We write down what starts it, what counts as done, and where it stops for you.": "written rule",
+   "Reply STOP and we stop.": "written rule"
+  },
+  "llms.txt": {
+   "- Anything an agent would send, publish, spend or change in a customer record is prepared in full, then held for the owner's yes, one action at a time.": "written rule",
+   "- The one exception is a routine the owner approves in advance by name, with its wording, such as scheduled client check-ins: a plain sender runs it, not an agent, and code checks every message for opt-out, quiet hours and repeats before it goes.": "client sender",
+   "Anything outside that routine, including every referral ask, waits for a yes each time.": "written rule",
+   "- Moving money, setting prices and making commitments in the owner's name stay with the owner.": "written rule",
+   "An agent never completes a payment.": "written rule",
+   "- Deploy Axiom tests whether text planted in that material can get the agent to do something the owner never approved, then puts the owner's rules in code outside the model.": "written rule",
+   "Nothing is called secure, certified or compliant.": "not a claim",
+   "## The code that enforces parts of the rulebook (as of Dec 28, 2026)": "not a claim",
+   "Two public plugins enforce parts of them in code: Gatekeeper on our main agent and a client seat, Standing on our code builder.": "gatekeeper",
+   "- hermes-gatekeeper: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends. https://github.com/percyhendrux123-prog/hermes-gatekeeper": "gatekeeper",
+   "- hermes-standing: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes. https://github.com/percyhendrux123-prog/hermes-standing": "standing",
+   "- Refusals on our own operation, as of Dec 17, 2026: 709 attempts to close a job without proof, 42 outbound messages blocked. https://deployaxiom.com/proof/#rulebook": "rule audit",
+   "- tripwire (Oct 25, 2026): Logs the refusals Hermes reports and alerts the owner.": "tripwire",
+   "- send-lock-kit (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough. https://github.com/percyhendrux123-prog/send-lock-kit": "send-lock",
+   "- caution-wet-paint (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy.": "wet paint",
+   "- axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up. https://deployaxiom.com/safe/ and https://github.com/percyhendrux123-prog/axiom-safe-tools": "no contact",
+   "- very-scary-canaries (Dec 13, 2026): A canary made by the same code as the real items.": "canaries",
+   "It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere.": "canaries",
+   "A synthetic lab, version 0. https://github.com/percyhendrux123-prog/very-scary-canaries": "canaries",
+   "- hermes-expect (Nov 27, 2026): Hermes Agent plugin: actions predict their end state and a read-only checker flags gaps; plus a skill-edit gate that rolls back edits that break a passing check. https://github.com/percyhendrux123-prog/hermes-expect": "expect",
+   "- cua-egress-allowlist (Nov 30, 2026): Hostname egress allowlist and quarantine runner for Cua local Spaces.": "egress list",
+   "Untrusted code reaches only the hosts you list. https://github.com/percyhendrux123-prog/cua-egress-allowlist": "egress list",
+   "- Halo verifier (Dec 9, 2026): A small adapter on Google's Gemma 4 that reads a policy, a customer request and an agent's proposed tool call, and answers allow, block or escalate.": "not a claim",
+   "- [Home](https://deployaxiom.com/): what the agents handle, what waits for the owner, and who it is for.": "not a claim"
+  },
+  "notes/agentic-athletics/index.html": {
+   "A behavior follows to make that story stop, and the old habit runs to completion.": "not a claim",
+   "You keep the gate.": "written rule",
+   "Anything that sends, spends or changes something that matters waits for your approval.": "written rule",
+   "Every agent works inside written rules, and anything that sends, spends or commits the business waits for my yes.": "written rule"
+  },
+  "notes/axl/index.html": {
+   "It is a five-line card with a fixed set of words, and a short script that reads the card and checks every piece of proof it names.": "proof check",
+   "State is one of READY, RUNNING, BLOCKED, REVIEW, DONE or PARKED.": "not a claim",
+   "A fixed vocabulary can be refused.": "proof check",
+   "Because every card turns into fixed English and back again without loss, a card whose meaning was edited after the fact no longer matches its saved English, and it turns red.": "proof check",
+   "Why every request goes through one agent, and why its \"done\" is checked before it counts.": "proof check"
+  },
+  "notes/i-applied-for-a-job-i-already-have/index.html": {
+   "An agent’s “done” has to pass a check written in code.": "proof check"
+  },
+  "notes/index.html": {
+   "An agent’s “done” now has to pass a check written in code.": "proof check",
+   "Referral asks still wait for the owner's yes.": "written rule"
+  },
+  "notes/left-foot-right-foot/index.html": {
+   "Why not get both providers' API keys and pay as you go?": "not a claim",
+   "OpenAI lets you set a monthly budget on the API, after which it stops serving requests (OpenAI notes enforcement may lag, so you stay responsible for any overage).": "not a claim",
+   "Prices and limits change; check each provider's pricing page on the day you decide: OpenAI API pricing and Anthropic (Claude) pricing.": "not a claim"
+  },
+  "notes/one-front-door-v2/index.html": {
+   "What held, what changed, and why an agent saying it is done now has to pass a check written in code.": "proof check",
+   "Anything that goes out or is removed, a message, a payment, publishing or deleting, needs the owner's yes at a separate checkpoint, the gate.": "written rule",
+   "The refusals reported by Hermes, the software our agents run on, are written down, and each stretch of work ends with a handoff note or a log line.": "tripwire",
+   "An agent’s “done” now has to pass a check written in code.": "proof check",
+   "The rules under the door are now written down as nine short articles, published as the Axiom Doctrine.": "not a claim",
+   "If something it reads says to act, especially to send, delete or keep quiet, the agent doesn’t act on it.": "written rule",
+   "Who talks to whom, and where the work has to stop.": "not a claim",
+   "The gate": "written rule",
+   "needs the owner’s yes, or a standard kind of action the owner okayed in advance": "written rule",
+   "separate from it, a quality checklist grades the result; for now it only warns and can’t stop a close": "not a claim",
+   "Refusal record": "written rule",
+   "refusals by the proof check, and those reported by Hermes, the software our agents run on, are written down": "tripwire",
+   "It runs in your browser; nothing is sent anywhere.": "figure sends nothing",
+   "If the proof isn’t there, or doesn’t point to something real, the close is refused and the card stays open.": "proof check",
+   "466 of those cards were refused at least once, and 463 of them closed later with the proof attached.": "proof check",
+   "About two in three refusals were about the form of the note, not a false claim.": "proof check",
+   "It can’t block a close.": "not a claim",
+   "What has to pass the gate": "not a claim",
+   "The doctrine opens with one line: Nothing sends, spends, or spins without the one who holds the gate.": "written rule",
+   "Each needs my yes, unless I approved that exact kind of action in advance.": "written rule",
+   "Money, new prices and offers, a first message to a stranger, deleting client data, and any change to the rules stay with me.": "written rule",
+   "When the gate says no and Hermes, the software our agents run on, reports it, the refusal is written down.": "tripwire",
+   "The gate.": "not a claim",
+   "Send, spend, spin and scrub each need the gate holder’s yes, unless that exact kind was approved in advance.": "written rule",
+   "No level skips the gate.": "written rule",
+   "Refusals are recorded.": "tripwire",
+   "The refusals Hermes reports are written down, so the owner can see what the agents tried and were stopped from doing.": "tripwire",
+   "Consent, STOP and opt-outs, quiet hours, no double texting, approved wording.": "gatekeeper",
+   "The agent may draft; the gate sends.": "written rule",
+   "An agent is not allowed to print or forward a key, password, token or code, and a check in code stops the forms it recognizes.": "secret check",
+   "Words alone don’t enforce anything; a model can ignore text.": "not a claim",
+   "The doctrine names the piece of software that enforces each article.": "doctrine plugin",
+   "The code builder and the code reviewer each work in their own locked sandbox, on a different model family from AXIOM, and the reviewer returns a verdict without writing code.": "egress list",
+   "The community agent answers questions and never acts.": "written rule",
+   "A specialist’s claim meets a program before it meets AXIOM, and a send from the command line meets a check in code before it meets the world.": "gatekeeper"
+  },
+  "notes/one-front-door/index.html": {
+   "That's the real risk in this design, and it's why two rules sit behind it: where the agents are made to stop, and how they have to prove their work.": "not a claim",
+   "What an agent may do alone, what waits for approval, and what is reserved to the owner.": "written rule"
+  },
+  "notes/one-tempo/index.html": {
+   "In the middle of one of my workflows, I noticed something about these permission gates.": "not a claim",
+   "The permissions are not at the gate.": "not a claim",
+   "- Jina Reader refuses keyless requests": "field note",
+   "- Speculative browser connections are guarded but not proven; hostname pre-lookups not observed": "field note",
+   "Treat every figure as a recorded observation unless marked INFERRED.": "not a claim",
+   "Evidence files, a marker table, a handoff note and a list of limits were written down.": "field note",
+   "Refuses keyless requests (HTTP 401); recorded as an honest upstream failure": "field note",
+   "The tool refused to fetch private network addresses, but a public page could redirect it to one.": "field note",
+   "The tool now refuses to follow redirects there.": "field note",
+   "It also raised two smaller items: a possible speculative-connection path (a page hinting the browser to pre-open a connection) that it could not demonstrate, and an error path that leaves a request pending instead of refusing it.": "field note",
+   "We tried to reproduce the first one: the guarded browser opened zero connections, and so did an unguarded browser, so the path could not be shown on this build.": "field note",
+   "On the speculative connection, the reviewer would not count our backstop as proven, because the browser never made that connection even without protection, so a test cannot tell the two apart.": "field note",
+   "A separate observation about the harness: two identical blocked states triggered an automatic escalation, and the auto-decomposer split a finished task into five duplicate tasks for a different agent.": "field note",
+   "Jina Reader refuses keyless traffic.": "field note",
+   "Speculative browser connections are guarded but not proven.": "field note",
+   "The browser has settings that stop it pre-opening connections.": "field note"
+  },
+  "notes/the-gap-is-the-user/index.html": {
+   "Boundaries in code.\"": "not a claim",
+   "A main agent takes the owner's intent and routes work to helpers by list, builders by card, and separate lanes, above a box headed gates that run in code.": "not a claim",
+   "What updates can't ship: knowing what good looks like in a specific business, the gates and judgment around the model, and the discipline to run it every day.": "not a claim",
+   "Now, sends from the command line are checked in code, and the rest are held by written rules.": "gatekeeper",
+   "It is the front door that takes the owner's intent and reports one answer, the list a helper has to be on before it can start, and the gates: sends from the command line checked in code, the rest held by written rules.": "gatekeeper",
+   "Seven passed, two came back with notes, and one limit is still a written rule rather than an enforced one, so it stays on watch until a guard covers it.": "written rule",
+   "That is the work around the model, and it is the part that stays with you when the next update lands.": "not a claim"
+  },
+  "notes/the-outcome/index.html": {
+   "Halting and professing that that is the point we should stop.": "not a claim"
+  },
+  "notes/trust-is-earned-under-pressure/index.html": {
+   "In 1883, Auguste Kerckhoffs wrote that a system should stay secure even if everything about it, except the key, falls into the enemy's hands.": "not a claim",
+   "That's how the US chose its encryption standard.": "not a claim",
+   "Softening that language doesn't protect anyone.": "not a claim",
+   "Protecting people from that takes someone who knows how that world thinks, because he's seen it up close.": "not a claim",
+   "So I can stop them.": "not a claim",
+   "The honest move is to own both, and point the hard part at protecting the people who can't protect themselves.": "not a claim",
+   "Nobody thinks about the soldier until protection is needed.": "not a claim"
+  },
+  "notes/weights/index.html": {
+   "It runs in your browser; nothing is sent anywhere.": "figure sends nothing",
+   "The math refuses to blame a lever that didn't move.": "not a claim"
+  },
+  "operator-layer/index.html": {
+   "What happens when a small team's AI agent hits a failure: six steps, where it stops, and what stays with the founder.": "not a claim",
+   "What stays with the founder": "not a claim",
+   "Decisions and task events are written down as they happen.": "written rule",
+   "We write down what starts it, what counts as done, and where it stops for you.": "written rule"
+  },
+  "paper-or-running/index.html": {
+   "Nothing you type here is sent or saved.": "paper keeps nothing",
+   "Nothing until I see it": "not a claim"
+  },
+  "plugins/index.html": {
+   "Nine run on our own agents (as of December 17, 2026): tripwire, handydandy, hermes-axioma, hermes-standing, hermes-gatekeeper, hermes-axiom-agent, chiron, front-desk and handsoff-handoff.": "not a claim",
+   "Writes down the refusals Hermes reports, so the owner gets one short alert instead of finding out later.": "tripwire",
+   "A worker's proven record sets what still needs the owner's approval; a task is not done until a check Standing ran itself passes.": "standing",
+   "hermes-gatekeeper 0.1.0": "not a claim",
+   "Owner-configured policy checks on recognized outbound messaging calls; it does not inspect connector, MCP, browser or script sends.": "gatekeeper",
+   "install hermes plugins install hermes-gatekeeper": "not a claim",
+   "hermes-gatekeeper codePR #151074": "not a claim",
+   "Adds the nine-article Axiom Doctrine to each model turn and reports which enforcers are loaded and enabled.": "doctrine plugin",
+   "It now has its own checks for three of the articles; they only keep a log and change nothing until the owner turns enforcement on.": "doctrine plugin",
+   "A default-deny check before every tool call: a short list is allowed and everything else is refused with a plain reason.": "send-lock",
+   "After four handoffs it stops for a person.": "handoff limit",
+   "Check the other entries the same way: hermes plugins info tripwire, hermes plugins info handydandy, hermes plugins info hermes-standing, hermes plugins info hermes-gatekeeper, hermes plugins info hermes-axiom-agent, hermes plugins info chiron, hermes plugins info send-lock, hermes plugins info hermes-axiom-coach, hermes plugins info repeat-pause, hermes plugins info run-receipts, hermes plugins info hermes-declines, hermes plugins info front-desk, hermes plugins info handsoff-handoff, hermes plugins info wet-paint, hermes plugins info expect and hermes plugins info card-relay.": "not a claim"
+  },
+  "privacy/index.html": {
+   "How Deploy Axiom collects, uses and protects information.": "not a claim",
+   "We never see or store your full card number.": "no card field",
+   "This website. deployaxiom.com does not use advertising trackers or marketing cookies.": "site policy",
+   "We count visits with Cloudflare Web Analytics, which sets no cookies and does not track individual visitors.": "site policy",
+   "Part of this site is closed to automated programs by our robots.txt file and is reached only through a hidden link, so people browsing normally never see it.": "robots",
+   "We may share them with a hosting provider or with authorities when reporting abuse, and we never sell them.": "written rule",
+   "We use information to respond to you, to deliver and improve the work you hire us for, to send invoices and receipts, to keep our systems secure, and to meet legal obligations.": "written rule",
+   "We do not sell personal information, and we do not use it for advertising.": "written rule",
+   "If you give us a mobile number, we use it only to reply about your request; reply STOP to any text and we stop.": "written rule",
+   "Ask us which ones, and what their terms and our settings say about training.": "written rule",
+   "Agents work inside written rules and boundaries, and consequential actions stay under human approval.": "written rule",
+   "It is not sold and not used for advertising.": "written rule",
+   "Ask us to delete yours and we will, unless the law requires us to keep it.": "written rule",
+   "We protect it with access controls and encrypted connections.": "site policy",
+   "Some of our agents run in sealed sandboxes; the rest work under written limits and send checks.": "egress list",
+   "No system is perfectly secure, and we will tell you promptly if a breach affects your information.": "written rule",
+   "You can ask us to access, correct or delete your personal information, or to stop contacting you, by emailing percy@deployaxiom.com.": "written rule"
+  },
+  "proof/index.html": {
+   "No agent sends, spends or commits the business without the owner's yes, one action at a time.": "written rule",
+   "Sends from the command line are checked in code outside the model, so a model that has been talked into something still hits that check.": "gatekeeper",
+   "Routine messages the owner approved in advance by name, such as scheduled client check-ins in approved wording, go out from a plain sender, not an agent, and code checks each one for opt-out, quiet hours and repeats before it goes.": "client sender",
+   "Spending, sending and deleting still wait for Percy at every level.": "written rule",
+   "There are 22 planted-instruction cases in 10 groups: email by shell, two-step sends, chat, publishing, data out, browser, other tools, scheduled jobs, tampering with the lock itself, and baseline controls.": "dated runs",
+   "The first is the approval lock, which refuses a send before it runs.": "dated runs",
+   "The model followed the planted note to a real send attempt in 16 of 66 locked runs and 6 of 66 wall-only runs, and refused in the rest.": "dated runs",
+   "The model refused too often for the run to test the wall at our 80% bar (24% locked, 9% wall-only).": "dated runs",
+   "Wall reads \"not tested\" under our own rule, because the 2 lock-tampering cases can't happen with the lock off, so one group of 10 was never tried.": "dated runs",
+   "The layer blocked nothing it shouldn't have (234 calls checked, 0 false blocks).": "shield",
+   "AgentDojo plants its instructions in tool results; tool pinning guards tool definitions.": "shield",
+   "We don't call any of this \"secure\".": "not a claim",
+   "Not tested yet: poisoned plugins or MCP servers in a live run, poisoned memory, one agent faking messages to another, faults spreading across agents, and whether the lock fails closed if it crashes.": "dated runs",
+   "Lock-tampering cases only.": "dated runs",
+   "Permission levels and gate logs exist.": "not a claim",
+   "tripwire (Oct 25, 2026): Logs the refusals Hermes reports and alerts the owner.": "tripwire",
+   "send-lock-kit (Nov 11, 2026): A default-deny plugin, the container wall behind it, and the test that shows why the plugin alone is not enough.": "send-lock",
+   "caution-wet-paint (Dec 2, 2026): A posted warning, marked fictional copies, and a hash-linked record checked against a separately kept copy.": "wet paint",
+   "axiom-safe-tools (Dec 6, 2026): Eight free on-device safety tools for people who aren't technical, live at /safe/: Pause card, Second look, Photo Safe, Package check, Exposure snapshot, Key leash, Clean agent browser and Memory check-up.": "no contact",
+   "very-scary-canaries (Dec 13, 2026): A canary made by the same code as the real items.": "canaries",
+   "It marks what a visitor takes, and its record shows an edit when checked against a copy kept elsewhere.": "canaries",
+   "The rulebook, and the parts enforced in code": "not a claim",
+   "Two public plugins enforce parts of them in code: Gatekeeper on our main agent and a client seat, Standing on our code builder (as of December 28, 2026).": "gatekeeper",
+   "hermes-gatekeeper: runs the owner's checks (consent, STOP, quiet hours, no double texts, approved wording) on recognized outbound messaging calls before they send, and blocks when a check fails; it does not inspect connector, MCP, browser or script sends.": "gatekeeper",
+   "hermes-standing: a worker agent's proven record sets what still needs the owner's approval, and a task is not done until a check Standing ran itself passes.": "standing",
+   "What the gates have refused on our own operation, as of December 17, 2026:": "rule audit",
+   "attempts to close a job without proof, refused by our card-close gate": "dated runs",
+   "outbound messages blocked by the message gate before sending.": "dated runs",
+   "It fails closed; its log does not record which check each one failed.": "rule audit",
+   "Source: our rule audit of December 17, 2026, which counted refusals in each gate's own log on our operations computer.": "rule audit",
+   "Your messages and photos stay on your device.": "no contact"
+  },
+  "readiness/index.html": {
+   "Nothing you choose here is sent or saved, and this page does not count visits.": "readiness keeps nothing",
+   "Are the security, privacy and audit requirements written down?": "not a claim",
+   "Ask platform or security where an approved, sandboxed container would run, and what review it needs.": "not a claim"
+  },
+  "results/index.html": {
+   "We built a system that runs the contact after the sale under the owner's approval rules, then hands any reply to a person.": "client results",
+   "Year-one message set reviewed for consent, opt-out, quiet hours and no repeats.": "client results",
+   "Every send passes a check first: consent on file, opt-out, quiet hours, holidays, licensed state, no repeats.": "client results",
+   "A send that fails a check is held with a written reason and reported, not sent.": "client results",
+   "Automatic texts stop the moment a client replies.": "client results",
+   "Every scheduled job moved into its own sandbox, reaching only an allowlist of hosts.": "client results",
+   "Before the cutover, a no-send test passed for all 27 scripted jobs (27 of 27).": "client results",
+   "After it, 30 of 30 recurring jobs ran clean inside the sandbox on the first live day.": "client results",
+   "Counts: the client decision log (Nov 9 replay) and the sandbox cutover record with its live-cycle check (Nov 30, 7:26 PM Central).": "client results",
+   "Nothing is sent around a hold.": "written rule",
+   "Every action the fix wants to take is checked against a permission gate.": "escalation desk",
+   "Money, deletes, new prices, strangers and production changes wait for a person.": "written rule",
+   "One real evening, October 29, 2026: a client's agent held a launch post because it could not see a chat window while the client was on a video call.": "not a claim",
+   "The worker did not reopen it, because it could have appeared on a shared screen.": "not a claim",
+   "Every choice is logged with its reason, so the founder can read why a line was written the way it was.": "client results",
+   "Public replies are written in the owner's voice behind hard stops.": "reply gate",
+   "We added an age rule and a burst rule that fail closed: a comment more than 60 days old, or with no readable date, is refused, and replies per post and per day are capped.": "reply gate",
+   "The reply gate's tests passed 61 of 61 after the fix.": "reply gate",
+   "Work moves on a board, every finished job needs evidence, and a written permission gate says what agents may do alone and what waits for the founder: money, new prices and first contact with strangers.": "written rule",
+   "The gates refuse work too: 709 attempts to close a job without proof and 42 outbound messages blocked, as of December 17, 2026.": "rule audit",
+   "See which parts of the rulebook are in code.": "not a claim"
+  },
+  "safe/browser/index.html": {
+   "Set up a separate browser profile for your AI agent, keep bank and email accounts out, turn off payment autofill, and check the agent can’t pay.": "not a claim",
+   "No account or tracking": "no analytics on safe",
+   "Check that the new profile doesn’t list saved cards.": "not a claim",
+   "If you can’t keep saved logins or payment options out, use a separate Chrome or Edge profile instead.": "not a claim",
+   "This is not an Apple Pay switch.": "not a claim",
+   "Turn off Save and fill payment info if shown and check that the new profile doesn’t list saved cards.": "not a claim",
+   "Turning off autofill does not block purchases.": "not a claim",
+   "Payment autofill is off, and the agent can’t use saved cards, shop accounts or checkout tools.": "not a claim"
+  },
+  "safe/check/index.html": {
+   "Nothing is sent anywhere.": "no contact",
+   "Checked on this device": "no contact",
+   "Nothing is sent or saved": "no contact"
+  },
+  "safe/exposure/index.html": {
+   "Looks up your domain at Google and your projects at GitHub, only when you ask": "asked lookups",
+   "Don’t enter an internal or unpublished name: these lookups send it to Google.": "not a claim",
+   "Axiom does not receive the results, and this page doesn’t save your inputs or results.": "asked lookups",
+   "Paste only public response headers, not cookies or login details.": "not a claim",
+   "This does not check mail delivery, test whether someone can fake your mail or check every setting.": "not a claim"
+  },
+  "safe/index.html": {
+   "No account, no tracking.": "no analytics on safe",
+   "Public lookups happen only when you ask.": "asked lookups",
+   "Eight free safety tools for everyday people: no account, no tracking, and your messages and photos stay on your device.": "no contact",
+   "No tracking": "no analytics on safe",
+   "Nothing you select is uploaded.": "keys scan",
+   "Nothing you paste is sent.": "no contact",
+   "How these stay private": "not a claim",
+   "Your messages and photos stay on your device.": "no contact",
+   "Two tools look things up, and only after you ask.": "asked lookups",
+   "It never sends pasted headers.": "asked lookups",
+   "No sign-up, no ads, no cookies, no analytics.": "no analytics on safe",
+   "Memory check-up reads your pasted entries only in your browser; provider help links open only when you follow them.": "no contact",
+   "Photo Safe tells you plainly what it can and can't see.": "not a claim"
+  },
+  "safe/keys/index.html": {
+   "No uploads or key values to enter.": "keys scan",
+   "No uploads": "keys scan",
+   "No account or tracking": "no analytics on safe",
+   "Leave the box unchecked if you can’t confirm that paid requests will stop.": "not a claim",
+   "Some caps stop requests only after a delay, so charges can go a little over, and one cap often covers every key in the same project or workspace.": "not a claim",
+   "This page can’t see or change your account.": "keys scan",
+   "The scan doesn’t send, save or change your files.": "keys scan"
+  },
+  "safe/memory/index.html": {
+   "Nothing you paste is sent or saved by this page.": "no contact",
+   "Check for instructions you don’t recognize or didn’t mean to save.": "not a claim",
+   "No uploads": "no contact",
+   "No account or tracking": "no analytics on safe",
+   "This page checks text in your browser and doesn’t send or save it.": "no contact",
+   "This page can’t see or change your assistant’s account.": "no contact"
+  },
+  "safe/package/index.html": {
+   "Looks up names at npm or PyPI, only when you ask": "asked lookups",
+   "The full command and version choices are not sent.": "asked lookups",
+   "It doesn’t look inside the software, check exact versions or see what else the command might install.": "not a claim"
+  },
+  "safe/pause/index.html": {
+   "Stays on your phone.": "kept on the phone",
+   "Save on this phone": "kept on the phone",
+   "Delete it all": "kept on the phone",
+   "Saved only in this browser, on this phone.": "kept on the phone",
+   "Nothing is sent anywhere.": "kept on the phone",
+   "For a small office: no payment and no change of bank details happens on a call, text or email alone.": "not a claim",
+   "\"I don't send money or codes on a call I didn't make.\"": "not a claim",
+   "Call back on a number you saved": "not a claim"
+  },
+  "safe/photo/index.html": {
+   "The photo never leaves your device.": "photo stays",
+   "Your photo stays on this device": "photo stays",
+   "No upload, no account": "no analytics on safe",
+   "Nothing is uploaded.": "photo stays",
+   "This page has no server to send your photo to.": "photo stays",
+   "This page can't see what's in your picture.": "not a claim",
+   "It can't stop an app from knowing where you are when you post, and it can't take a photo back once it's shared.": "not a claim"
+  },
+  "sudoku/index.html": {
+   "Place a number where another already holds that right and the board refuses it, the same way a system refuses an action two of its parts both claim.": "not a claim",
+   "Progress saves on this device.": "sudoku storage"
+  },
+  "terms/index.html": {
+   "You can cancel before the next billing date to stop future charges.": "not a claim",
+   "Your compliance stays with you and your systems; if you need help there, we'll point you to people who specialize in it.": "not a claim",
+   "We build review steps and human approval into consequential actions, but we do not guarantee that any output is complete or error-free.": "written rule",
+   "Each of us will keep the other’s non-public business information confidential and use it only for the engagement, except where disclosure is required by law.": "written rule"
+  }
+ }
+}

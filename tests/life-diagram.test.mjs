@@ -60,5 +60,8 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1253 (site drift 12-20, card-relay accepted 12-19) deliberately updates: 17 catalog plugins from 21 merged PRs plus three direct commits (as of Dec 20, 2026) in Work and the Organization description, and JSON-LD dateModified to 2026-12-20; nothing else changes.
   // A1350 (site drift 12-28) deliberately updates: 23 merged PRs (as of Dec 28, 2026) in Work and the Organization description, and JSON-LD dateModified to 2026-12-28; nothing else changes.
   // A1392 (Percy 12-28: tan is never a ground) deliberately adds ?v=2 to the Axiom Explained poster, redrawn stone on ink; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), '8774ac00b54a89d3f3fb8163b3a8705d0c713d221f5bf813da90ce2790439aa3');
+  // A1395 (Percy 12-28: our protection claims must be true) deliberately changes, and nothing else: tripwire "Logs every action an agent was refused" to
+  // "Logs the refusals Hermes reports" (also in the refusal-log, tripwire and text versions of the chain); very-scary-canaries to "made by the same code as the real items ... shows an edit when checked against a copy kept elsewhere";
+  // the escalation desk's "a gate that fails closed" to "a permission gate"; "it a worker agent's" to "a worker agent's"; and home.css for the footer tap target.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'bdc84f17bb6e5bc6f9be8ca5eabccea2b706353bdd2f55249300e678bc4203a2');
 });
