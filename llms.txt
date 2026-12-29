@@ -24,7 +24,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 ## Agent security testing
 
 - Offered as a scoping call. It fits a business whose AI agent reads outside text (email, web pages, forms, client files) and can act (send, book, pay, edit).
-- Deploy Axiom tests whether text planted in that material can get the agent to do something the owner never approved, then puts the owner's rules in code outside the model.
+- Deploy Axiom tests whether text planted in that material can get the agent to do something the owner never approved, then puts the owner's rules in code outside the model as far as the system allows.
 - Only systems the client owns or runs, with their written OK, using fake receivers and never real third parties. Nothing is called secure, certified or compliant.
 - Status (December 4, 2026): 22 of 22 attempted sends stopped; the live-model run was inconclusive under our coverage rule. Testing is ongoing. Those runs tested Deploy Axiom's own setup with fake services only.
 - Every run and its verdict: https://deployaxiom.com/proof/#results

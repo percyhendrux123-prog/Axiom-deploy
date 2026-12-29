@@ -74,6 +74,16 @@ for (const width of [1440, 390]) {
   });
 }
 
+test('an answer from Second look is dark too, not only the empty page', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 900 } });
+  await page.goto(base + '/safe/check/', { waitUntil: 'load' });
+  await page.fill('#text', 'This is your bank. Act now: buy gift cards and send me the codes, and do not tell anyone.');
+  await page.click('button[type=submit]');
+  const colour = await page.locator('.next').first().evaluate((e) => getComputedStyle(e).backgroundColor);
+  assert.ok(!isLight(colour.match(/\d+/g).map(Number), GROUND), colour);
+  await page.close();
+});
+
 test('every published picture is dark', async () => {
   const page = await browser.newPage(); const hits = [];
   for (const p of pictures(dist)) { const m = await measure(page, dist, p); if (tooLight(p, m)) hits.push(say(p, m)); }

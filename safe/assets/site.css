@@ -106,8 +106,8 @@ ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1
 .flag h3 { margin: 0 0 4px; }
 .flag p { margin: 4px 0; }
 .flag q { display: inline-block; max-width: 100%; margin: 4px 4px 0 0; padding: 2px 8px; border: 1px solid var(--rule); background: var(--night); color: var(--strong); quotes: "\201C" "\201D"; overflow-wrap: anywhere; }
-.next { margin: 18px 0 20px; padding: 22px; background: var(--strong); color: var(--night); }
-.next .eyebrow { margin: 0 0 8px; color: #55524b; }
+.next { margin: 18px 0 20px; padding: 22px; border: 1px solid var(--rule); border-left: 3px solid var(--strong); background: var(--night); color: var(--strong); }
+.next .eyebrow { margin: 0 0 8px; color: var(--dim); }
 .next p { margin: 0; font-size: 1.15em; line-height: 1.45; font-weight: 500; }
 .next p.eyebrow { font-size: 14px; }
 .package-name, .exposure-value, .key-wrap { overflow-wrap: anywhere; text-transform: none; }

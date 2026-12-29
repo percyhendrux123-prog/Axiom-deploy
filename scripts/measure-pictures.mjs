@@ -4,7 +4,7 @@ import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { hash, isLight, pictures, say, tooLight } from './no-tan.mjs';
+import { hash, isPaper, pictures, say, tooLight } from './no-tan.mjs';
 import { isMoving } from '../safe/lib/photo.js';
 
 // light: share of the picture that is light. solid: share of its 32 x 32 squares that are light nearly all over.
@@ -18,7 +18,7 @@ export async function measure(page, root, path) {
     return [...g.getImageData(0, 0, 256, 256).data];
   }, `data:image/${type};base64,${data.toString('base64')}`);
   const squares = new Uint8Array(1024); let light = 0;
-  for (let i = 0; i < 65536; i++) if (isLight(px.slice(i * 4, i * 4 + 3))) { light++; squares[(i >> 11) * 32 + ((i & 255) >> 3)]++; }
+  for (let i = 0; i < 65536; i++) if (isPaper(px.slice(i * 4, i * 4 + 3))) { light++; squares[(i >> 11) * 32 + ((i & 255) >> 3)]++; }
   return { light: +(light / 65536).toFixed(3), solid: +(squares.filter((n) => n >= 56).length / 1024).toFixed(3), ...(isMoving(new Uint8Array(data)) ? { moving: true } : {}) };
 }
 

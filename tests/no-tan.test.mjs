@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { colour, files, GROUND, hash, isLight, lightGrounds, pictures, previews, say, tooLight } from '../scripts/no-tan.mjs';
+import { colour, files, GROUND, hash, isLight, isPaper, lightGrounds, pictures, previews, say, tooLight } from '../scripts/no-tan.mjs';
 
 const root = process.env.SITE_ROOT ?? new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
@@ -46,12 +46,14 @@ test('every link-preview picture is a file on this site, so the picture check co
 
 test('the check itself knows a ground from a button, a line of text and a printed page', () => {
   const bad = ['body{background:#F1EDE4}', 'body{background:tan center / cover}', '.x{background:#8C7350}', '.card{background-color:rgb(242, 238, 230)}', ':root{--paper:#ebe7dc}.x{background:var(--paper)}', '.a,.button{background:#fbf9f5}',
-    '.x{background:linear-gradient(#fffaf0,#121316)}', 'main{background:ivory}', '.masthead{background:#fff}', '.button-row{background:#f1ede4}', '.button .panel{background:#f1ede4}', '.card:hover{background:#f1ede4}', '@media (max-width:640px){.x{background:#f2eee6}}',
+    '.x{background:linear-gradient(#fffaf0,#121316)}', 'main{background:ivory}', '.masthead{background:#fff}', '.button-row{background:#f1ede4}', '.button .panel{background:#f1ede4}', '.card:hover{background:#f1ede4}', '.next{background:#f1ede4}', '@media (max-width:640px){.x{background:#f2eee6}}',
     '@media (min-width:1440px){.essay{background:#f1ede4;& a{color:inherit}}}', '.essay{@media (min-width:1px){background:#f1ede4}}', '.x{background:rgb(98% 96% 91%)}', '.x{background:hsl(40 50% 94%)}', '.x{background:oklch(.96 .02 85)}', '.x{background:color(display-p3 .95 .92 .86)}', '.x{background:color-mix(in srgb,white,tan)}'];
   const good = ['body{background:#121316;color:#F1EDE4}', '.button{background:#F1EDE4}', '.x .button:hover{background:#fff}', 'button[aria-pressed="true"]{background:#fff}', '@media print{body{background:#fff}}', '@media print{@supports(display:grid){.sheet{background:white}}}', '.x{background:#fff;-webkit-background-clip:text;background-clip:text}',
     '.x{background:rgba(255,255,255,.08)}', '/* body{background:#fff} */.x{background:none}', '.card{background:url("/assets/white-noise.png") center/cover #121316}', ':root{--ink:#fff}.x{--ink:#121316;background:var(--ink)}', '.x{background:oklch(.2 .01 85)}', '.x{background:#FF453A}'];
   for (const css of bad) assert.equal(lightGrounds(css).length > 0, true, css);
   for (const css of good) assert.deepEqual(lightGrounds(css), [], css);
   assert.deepEqual(previews(`<meta content="/a.png" property="og:image"><meta property='og:image:secure_url' content='b.png'><meta property="og:image:alt" content="words">`), ['/a.png', 'b.png']);
+  for (const c of [[140, 115, 80], [210, 180, 140], [241, 237, 228], [255, 255, 255]]) assert.ok(isPaper(c), `${c}`);
+  for (const c of [[18, 19, 22], [120, 118, 112], [255, 69, 58]]) assert.ok(!isPaper(c), `${c}`);
   assert.ok(tooLight('a.png', { light: 0.1, solid: 0.09 }), 'a strip of paper'); assert.ok(!tooLight('a.png', { light: 0.15, solid: 0 }), 'thin rules'); assert.ok(tooLight('a.gif', { light: 0, solid: 0, moving: true }));
 });

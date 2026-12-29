@@ -11,6 +11,9 @@ export const isLight = ([r, g, b], from = 0.55) => {
 };
 export const GROUND = 0.4; // a ground must be darker than this; a pixel in a picture counts as light from 0.55
 
+// In a picture, brass and dark tan count too; a plain grey of the same depth is the soft edge of a line or letter.
+export const isPaper = (c) => isLight(c) || (isLight(c, GROUND) && (c[0] - c[2]) / c[0] >= 0.25);
+
 // Pictures: how much is light at all, and how much is solid light area (paper, a panel, a strip).
 // Text, lines and engraving pass. The mark is three solid stone discs on ink, so its files have their own limit.
 export const LIMIT = { light: 0.3, solid: 0.04 };
@@ -71,7 +74,7 @@ export function colour(text) {
 
 // Small things that may be filled with stone on ink, by exact name: buttons, the play marks, answer bars,
 // the cursor, two hairlines.
-const CONTROL = /(^|[\s>+~])(button|summary)(?![\w-])|\.(button|btn|ol-button|nav-cta|contact-call|skip|player-btn|explained-mark|por-go|por-again|por-fill|rdy-fill|cursor|next|call|closing-number|player-fill|skip-inline|life-divider|life-rule)(?![\w-])|\[aria-(pressed|selected)=|:checked|::(selection|before|after|-webkit-slider|-moz-range)/;
+const CONTROL = /(^|[\s>+~])(button|summary)(?![\w-])|\.(button|btn|ol-button|nav-cta|contact-call|skip|player-btn|explained-mark|por-go|por-again|por-fill|rdy-fill|cursor|call|closing-number|player-fill|skip-inline|life-divider|life-rule)(?![\w-])|\[aria-(pressed|selected)=|:checked|::(selection|before|after|-webkit-slider|-moz-range)/;
 const control = (selector) => CONTROL.test(selector.trim().split(/\s+(?![^(]*\))/).at(-1).replace(/^/, ' '));
 
 // Rules with their own declarations, through any nesting. Print rules are left out: paper is white.

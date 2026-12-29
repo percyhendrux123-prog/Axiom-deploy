@@ -24,7 +24,7 @@ test('every protection line on the site names what is behind it', () => {
 });
 
 test('each backing is a real file, a public repository, a dated record, or is marked as a written rule', () => {
-  const used = new Set(Object.values(register.pages).flatMap((lines) => Object.values(lines)));
+  const used = new Set(Object.values(register.pages).flatMap((lines) => Object.values(lines).flat()));
   assert.deepEqual([...used].sort(), Object.keys(register.backings).sort());
   for (const [name, backing] of Object.entries(register.backings)) {
     const kinds = ['files', 'repo', 'record', 'rule', 'none'].filter((kind) => backing[kind]);
@@ -45,7 +45,14 @@ test('each backing is a real file, a public repository, a dated record, or is ma
 });
 
 test('a made-up claim is noticed', () => {
-  for (const line of ['We block every bad message.', 'Your data never leaves your phone.', 'All calls are recorded.', 'We never sell your number.', 'Nothing you type is saved.', 'Your files are encrypted.', 'Our providers may not use it to train their models.', 'Nobody can tamper with the log.', 'The gate holds it for your yes.']) assert.match(line, CLAIM, line);
+  for (const line of ['We block every bad message.', 'Your data never leaves your phone.', 'All calls are recorded.', 'We never sell your number.', 'Nothing you type is saved.', 'Your files are encrypted.', 'Our providers may not use it to train their models.', 'Nobody can tamper with the log.', 'The gate holds it for your yes.', 'We log all approvals.', 'We record every approval.', 'Your message history is private.', 'A retry cannot text the client twice.']) assert.match(line, CLAIM, line);
+});
+
+test('a claim is found wherever a page can carry it', () => {
+  const line = 'Your files are encrypted.';
+  for (const html of [`<p>${line}</p>`, '<p>Your files are <em>encrypted</em>.</p>', '<li><b>Files</b><span>Your files are encrypted.</span></li>', `<meta name="description" content="${line}">`, `<meta name='description' content='${line}'>`, `<img alt="${line}">`, `<script type="application/ld+json">{"a":[{"text":"${line}"}]}</script>`, `<script type='application/ld+json'>{"text":"${line}"}</script>`]) assert.deepEqual(claims('x.html', html), [line], html);
+  assert.deepEqual(claims('x.txt', `# Site\n- One.\n${line}`), [line]);
+  for (const q of ["'", '"', '`']) assert.deepEqual(claims('x.js', `const say=${q}${line}${q};`), [line], q);
 });
 
 test('wording we took back stays off the site, on every page that carried it', () => {
