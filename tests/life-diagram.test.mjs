@@ -59,5 +59,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1235 (Percy 12-18: "ship if it pass", A1234 F2) deliberately removes the internal A1048 HTML comment in #contact and moves JSON-LD dateModified to 2026-12-18; nothing else changes.
   // A1253 (site drift 12-20, card-relay accepted 12-19) deliberately updates: 17 catalog plugins from 21 merged PRs plus three direct commits (as of Dec 20, 2026) in Work and the Organization description, and JSON-LD dateModified to 2026-12-20; nothing else changes.
   // A1350 (site drift 12-28) deliberately updates: 23 merged PRs (as of Dec 28, 2026) in Work and the Organization description, and JSON-LD dateModified to 2026-12-28; nothing else changes.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'a8bc9ebb6af4cb20280acd7dbf492829fbd1bf745ea47c6e043a7a00512c0a01');
+  // A1392 (Percy 12-28: tan is never a ground) deliberately adds ?v=2 to the Axiom Explained poster, redrawn stone on ink; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), '8774ac00b54a89d3f3fb8163b3a8705d0c713d221f5bf813da90ce2790439aa3');
 });

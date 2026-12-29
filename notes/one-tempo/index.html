@@ -9,19 +9,19 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="One Tempo · Notes · Deploy Axiom">
   <meta property="og:description" content="Field Report 01 from Deploy Axiom: a zero-cost data layer for agents, an independent review that found four safety defects, and why one orchestrator holds the tempo.">
-  <meta property="og:image" content="https://deployaxiom.com/assets/notes/fig1-one-tempo.png">
+  <meta property="og:image" content="https://deployaxiom.com/assets/notes/fig1-one-tempo.png?v=2">
   <meta property="og:url" content="https://deployaxiom.com/notes/one-tempo/">
   <meta property="og:image:alt" content="Figure 1. One tempo: the owner talks to the orchestrator; specialists report to it; the reviewer can read, not change.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="One Tempo · Notes · Deploy Axiom">
   <meta name="twitter:description" content="Field Report 01 from Deploy Axiom: a zero-cost data layer for agents, an independent review that found four safety defects, and why one orchestrator holds the tempo.">
-  <meta name="twitter:image" content="https://deployaxiom.com/assets/notes/fig1-one-tempo.png">
+  <meta name="twitter:image" content="https://deployaxiom.com/assets/notes/fig1-one-tempo.png?v=2">
   <meta name="twitter:image:alt" content="Figure 1. One tempo: the owner talks to the orchestrator; specialists report to it; the reviewer can read, not change.">
   <link rel="icon" href="/assets/avatar.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <title>One Tempo · Notes · Deploy Axiom</title>
   <link rel="stylesheet" href="/assets/firm.css?v=8">
-<link rel="stylesheet" href="/assets/axioma/pages.css?v=5">
+<link rel="stylesheet" href="/assets/axioma/pages.css?v=6">
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "83920bc1720741bcb45a74ce350f7b43"}'></script>
 </head>
 <body>
@@ -53,7 +53,7 @@
 </details>
 <h2 id="where-the-field-note-met-the-session">Where the field note met the session</h2>
 <p>The field note is the thesis. The session supplied an example of it. Midway through, the harness's auto-decomposer took a task that was already finished, split it into five copies, and handed them to a different agent. Nobody asked it to. The harness itself had started talking to more than one agent, off tempo, and the result was five pieces of duplicated work that had to be found and archived. The correction was the one the field note describes: one orchestrator holding the tempo, the helper automation brought under the same written rules as the agents, and one human instructing one point of contact.</p>
-<figure><a href="/assets/notes/fig1-one-tempo.png"><img src="/assets/notes/fig1-one-tempo.png" alt="Figure 1. One tempo: the owner talks to the orchestrator; specialists report to it; the reviewer can read, not change." width="1600" height="900"></a><figcaption>Figure 1. One tempo: the owner talks to the orchestrator; specialists report to it; the reviewer can read, not change. <a class="figure-open" href="/assets/notes/fig1-one-tempo.png">Open the figure full size</a></figcaption></figure>
+<figure><a href="/assets/notes/fig1-one-tempo.png?v=2"><img src="/assets/notes/fig1-one-tempo.png?v=2" alt="Figure 1. One tempo: the owner talks to the orchestrator; specialists report to it; the reviewer can read, not change." width="1600" height="900"></a><figcaption>Figure 1. One tempo: the owner talks to the orchestrator; specialists report to it; the reviewer can read, not change. <a class="figure-open" href="/assets/notes/fig1-one-tempo.png?v=2">Open the figure full size</a></figcaption></figure>
 
 <h2 id="what-this-means-for-an-operator">What this means for an operator</h2>
 <p>A free data layer is real and useful for public-source research, but only if its limits are written next to its results. Three practices carried this build: an acceptance list written before the work, a separate reviewer agent with no ability to change anything, and a rule that nothing counts as done until a different agent, on a different model family, reproduces it. The same session showed that the tools around your agents (routers, helpers, auto-splitters) need the same discipline as the agents themselves. If a helper function can quietly change which model sees your data, it belongs in your written rules.</p>

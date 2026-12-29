@@ -256,6 +256,6 @@ test('inner pages wear the night shell after the letterhead stylesheet, without 
     const shell = page.indexOf('/assets/axioma/pages.css?v=');
     assert.ok(firm > 0 && shell > firm, `${path}: pages.css must follow firm.css`);
   }
-  assert.ok(!read(archivePath).includes('axioma/pages.css'), 'closed archive keeps its historical look');
+  assert.ok(!read(archivePath).includes('axioma/pages.css'), 'closed archive stays on its own small stylesheet (ink ground since A1392)');
   assert.ok(existsSync(join(root, 'assets/axioma/pages.css')));
 });

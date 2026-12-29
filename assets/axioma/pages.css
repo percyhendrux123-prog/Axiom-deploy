@@ -1,8 +1,8 @@
 /* Deploy Axiom: night shell for the inner pages (A230).
    Loaded after firm.css on every inner page, so notes, the field report,
    Baton Rouge, privacy and terms share the homepage's Axiōma terminal look
-   without touching a word of their copy. Figures that carry diagrams keep a
-   light plate so their dark linework stays legible. */
+   without touching a word of their copy. Figures sit on the same
+   ink ground with stone lines (A1392): tan, cream or stone is never a ground. */
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url('/assets/axioma/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url('/assets/axioma/fonts/ibm-plex-mono-latin-ext-400-normal.woff2') format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:500;src:url('/assets/axioma/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -67,10 +67,10 @@ h1{font-weight:640;text-transform:none}
 input,textarea{background:var(--panel);color:var(--strong);border-color:var(--dim)}
 input::placeholder,textarea::placeholder{color:var(--dim)}
 
-/* figures keep a light plate so diagrams and records stay legible */
-.article figure,.document-plate{background:#f1ede4;color:#121316;border-color:var(--rule)}
-.article figure figcaption,.document-plate figcaption{color:#3d4047}
-.document-plate a{color:#121316}
+/* figures: ink ground, stone lines and text, one hairline (A1392) */
+.article figure,.document-plate{background:var(--night);color:var(--text);border-color:var(--rule)}
+.article figure figcaption,.document-plate figcaption{color:var(--mid)}
+.document-plate a{color:var(--strong)}
 
 /* text that firm.css set in Stone on Ink bands reads as light text on panel */
 .footer-links a,.closing-number,.closing-alt a,.remake .proof-cell p,.remake .engagement-band .heading p:not(.numeral),.remake .contact-call,.br-steps li.hold strong,.closing .kicker{color:var(--strong)}
@@ -183,14 +183,14 @@ body>main{flex:1 0 auto}
 .plate{outline:0;box-shadow:none;border:1px solid var(--rule)}
 .plate::before,.plate::after{content:none;display:none}
 .br-steps .step-n,.steps .step-n{font-family:var(--serif)}
-/* A413 r5: one container for the field report like every other page; exits clear the lede; no-JS note readable on the light plate */
+/* A413 r5: one container for the field report like every other page; exits clear the lede; no-JS note readable on the figure */
 .remake{--w:1180px}
 .remake .frame{padding-inline:var(--gutter)}
 .section .heading p.exits,.heading p.exits{margin-top:28px}
 .report .next .actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 12px}
 .report .next .actions .button{margin:0}
 @media (max-width:640px){.report .next .actions{gap:10px}.report .next .actions .button{flex:1 1 100%}}
-.article figure.neuron noscript p{color:#121316}
+.article figure.neuron noscript p{color:var(--text)}
 .raw-note>summary{display:flex;align-items:center;min-height:44px;cursor:pointer;color:var(--strong);text-decoration:underline;text-decoration-color:var(--dim);text-underline-offset:.22em}
 .nowrap{white-space:nowrap}
 .article figcaption a{padding-block:14px}

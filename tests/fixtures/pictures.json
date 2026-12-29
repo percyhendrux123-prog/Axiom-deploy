@@ -1,0 +1,98 @@
+{
+  "assets/apple-touch-icon.png": {
+    "sha256": "39685af6c68975e267c96a173ebdd76ef9bcbaec79c095d1db5822455160dda0",
+    "light": 0.126
+  },
+  "assets/axiom-explained-poster.jpg": {
+    "sha256": "8f284d61299b72a53cdcbf9983ebd0d4ad9fe08de1809b6f3a1dcb002bf3322b",
+    "light": 0.002
+  },
+  "assets/axiom-og-plain.png": {
+    "sha256": "11d128112edd2c269f88c79bfc12751cc10a45933cc8fb27e66bdca2bc75cfef",
+    "light": 0.023
+  },
+  "assets/axiom-og.png": {
+    "sha256": "4704f8f3c5ffd90725c4c920c90593c3208ea7042e7ab3b7333049a821c8a17a",
+    "light": 0.025
+  },
+  "assets/axioma/medallion.webp": {
+    "sha256": "15ec1d13166ab037de10a27403438d3e109dcbc9f78c6006962c9b682d368846",
+    "light": 0.059
+  },
+  "assets/field-reports/check-log.png": {
+    "sha256": "9d91d4410849bb4e79d52a36ed8c4a01c839a5774b2c12c22cba0b6dbca14383",
+    "light": 0.002
+  },
+  "assets/founder.jpg": {
+    "sha256": "da7663f8718dc7283d893a13b617a9a3da1ef2ca94df66a57d933e7da1a3c793",
+    "light": 0.066
+  },
+  "assets/notes/fig1-one-tempo.png": {
+    "sha256": "3f3c19d415a7ae6d7bae419d2a178b53d22557d08565585e29ee29bd44f0aa19",
+    "light": 0
+  },
+  "assets/notes/left-foot-right-foot-og.png": {
+    "sha256": "aa631c9a3845fdd331bd86c8498f861aa56b764ffdbc2ad647ed79dd80f35a3b",
+    "light": 0.012
+  },
+  "assets/notes/left-foot-right-foot.jpg": {
+    "sha256": "b81967a9e341e68ddb9eb1c090b59c9b34e1bfa7e0fa86b4d9075bcb3f95e6e7",
+    "light": 0.007
+  },
+  "assets/notes/the-gap-is-the-user-fig1.jpg": {
+    "sha256": "89095fc7abdc13e93642ab851d1c408659196dd4bc8fe5c346ee7fb2c77b2453",
+    "light": 0.002
+  },
+  "assets/notes/the-gap-is-the-user-fig2.jpg": {
+    "sha256": "e5932357792d3fc05ab172a99de5ead9dc504174fb456a1436d36769957989e6",
+    "light": 0.006
+  },
+  "assets/notes/the-gap-is-the-user-og.png": {
+    "sha256": "a4e81c799f782100318a61893fbd04238e6b8652e6eaf65bf6422c791869c12d",
+    "light": 0.019
+  },
+  "assets/notes/the-gathering-og.png": {
+    "sha256": "947c196c7b2739f16bd3e6e99e303c73d8cca77e0d959a6e5d5917045c6235c7",
+    "light": 0.032
+  },
+  "assets/notes/the-gathering.jpg": {
+    "sha256": "4a52c1869290339a64cc2419d8a42d0ae26987b7812af768422e245eeddc4764",
+    "light": 0.043
+  },
+  "assets/notes/the-outcome-og.png": {
+    "sha256": "e3bb01efe272aacdaea6aceb734ce6259ac2347175bc2742c7b2c3d70a86bd9d",
+    "light": 0.022
+  },
+  "assets/notes/the-outcome.jpg": {
+    "sha256": "42329192dbb583c20a69780c2d144e851c060b74208f99c4b03d185140417bf0",
+    "light": 0.038
+  },
+  "assets/notes/weights-og.png": {
+    "sha256": "6ae09ea6652648961c052ecd024e1200a847a2be7ef5c2667d4484dd2d8a3707",
+    "light": 0.01
+  },
+  "assets/og-field-report.png": {
+    "sha256": "80f72159dae43604e0ee465863dd9d4cf74dfc4f527529c03d8ed8df89b0cafb",
+    "light": 0.027
+  },
+  "assets/og.png": {
+    "sha256": "0ba122b5f26f763597a6a788cbc3b467461a812fc5ca40b60e3266217e765471",
+    "light": 0.028
+  },
+  "assets/two-lanes-poster.jpg": {
+    "sha256": "793239b40854574d450e8f056d93db43fd657bc6ff0b6c774239bdafe7fa516c",
+    "light": 0
+  },
+  "safe/assets/icon-180.png": {
+    "sha256": "d7337f1600e9f2cf03cec77fd331e8c1734a45ceee9fabbc3112802a52ffe836",
+    "light": 0.137
+  },
+  "safe/assets/icon-192.png": {
+    "sha256": "e3ca260ca0b08d5918b8cd810539ee5133dba22cfbd4aa85c66139560d033908",
+    "light": 0.138
+  },
+  "safe/assets/icon-512.png": {
+    "sha256": "2fa8fcd8b309bf97a790ff5bcf8e18f285daa72aef21b4674550a5039a905464",
+    "light": 0.135
+  }
+}

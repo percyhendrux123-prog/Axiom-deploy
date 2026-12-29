@@ -8,7 +8,7 @@ const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 test('one front door v2 page exists, is canonical, and loads only its own figure assets', () => {
   const page = read('notes/one-front-door-v2/index.html');
   assert.ok(page.includes('<link rel="canonical" href="https://deployaxiom.com/notes/one-front-door-v2/">'));
-  assert.ok(page.includes('/assets/notes/one-front-door-v2.css?v=1'));
+  assert.ok(page.includes('/assets/notes/one-front-door-v2.css?v=2'));
   assert.ok(page.includes('<script src="/assets/notes/one-front-door-v2.js?v=1" defer></script>'));
   assert.ok(existsSync(new URL('../assets/notes/one-front-door-v2.css', import.meta.url)));
   assert.ok(existsSync(new URL('../assets/notes/one-front-door-v2.js', import.meta.url)));

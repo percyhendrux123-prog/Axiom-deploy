@@ -90,6 +90,33 @@ export function parseTiff(t) {
   return info;
 }
 
+// Is this a moving picture? Counts real frames, so a one-frame file or a broken animation note does not count.
+export function isMoving(b) {
+  if (detectFormat(b) === 'png') {
+    const chunks = pngChunks(b);
+    const note = chunks.find((c) => c.type === 'acTL' && c.len === 8 && c.end <= b.length);
+    return !!note && u32(b, note.dataStart, false) > 1 && chunks.filter((c) => c.type === 'fcTL' && c.end <= b.length).length > 1;
+  }
+  if (detectFormat(b) === 'webp') {
+    let frames = 0;
+    for (let o = 12; o + 8 <= b.length;) {
+      const len = u32(b, o + 4, true);
+      if (startsWith(b, o, 'ANMF')) frames++;
+      o += 8 + len + (len % 2);
+    }
+    return frames > 1;
+  }
+  if (!startsWith(b, 0, 'GIF8') || b.length < 13) return false;
+  const table = (flags) => (flags & 0x80 ? 3 * 2 ** ((flags & 7) + 1) : 0);
+  const skipParts = (o) => { while (o < b.length && b[o]) o += b[o] + 1; return o + 1; };
+  let frames = 0;
+  for (let o = 13 + table(b[10]); o < b.length && b[o] !== 0x3b;) {
+    if (b[o] === 0x21) o = skipParts(o + 2);
+    else if (b[o] === 0x2c) { if (++frames > 1) return true; o = skipParts(o + 11 + table(b[o + 9])); } else return false;
+  }
+  return false;
+}
+
 export function detectFormat(b) {
   if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpeg';
   if (b.length > 8 && b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47) return 'png';
@@ -165,6 +192,7 @@ export function readMeta(bytes) {
   const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   const format = detectFormat(b);
   const meta = { format, blocks: [], extraAfterEnd: 0 };
+  if (isMoving(b)) meta.moving = true;
   if (format === 'jpeg') {
     const { segs, end, ok } = jpegSegments(b);
     meta.damaged = !ok;
@@ -178,7 +206,6 @@ export function readMeta(bytes) {
   } else if (format === 'png') {
     let end = 0;
     for (const c of pngChunks(b)) {
-      if (c.type === 'acTL') meta.moving = true;
       if (!PNG_KEEP.has(c.type)) meta.blocks.push(c.type);
       else if (c.type === 'IEND') end = c.end;
       if (c.type === 'eXIf') Object.assign(meta, parseTiff(b.subarray(c.dataStart, c.dataStart + c.len)));
