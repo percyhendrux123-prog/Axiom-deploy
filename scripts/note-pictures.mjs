@@ -49,7 +49,7 @@ const shots = [
   ['assets/notes/the-gap-is-the-user-og.png', 1, wide('04', 'The Gap Is the User', 'The potential is there. The user is the gap.', "What an update can't ship: knowing what good looks like,<br>the gates around the model, and the discipline to run it.")],
   ['assets/notes/left-foot-right-foot-og.png', 1, tall('left-foot-right-foot', 84, 'ChatGPT or Claude', 'Left foot : right foot', 'The job site. Every tool already on hand.', 'Charpente, Pl. I · 1763', 'A note on choosing tools')],
   ['assets/notes/the-gathering-og.png', 1, tall('the-gathering', 84, 'A2A: The Gathering', 'Two people wake up in an empty room and all they hear is a voice.', 'Two figures, one hall, one voice between them.', 'Kircher, Phonurgia Nova · 1673', 'A note on agents talking to agents')],
-  ['assets/notes/the-outcome-og.png', 1, tall('the-outcome', 96, 'The Outcome', "“It's never the moment that we're aiming for. It's the outcome.”", 'A clock and its works, drawn to be read.', 'Horlogerie · Encyclopédie · 1765', 'A note on planning')],
+  ['assets/notes/the-outcome-og.png', 1, tall('the-outcome', 96, 'The Outcome', 'It’s never the moment that we’re aiming for. It’s the outcome.', 'A clock and its works, drawn to be read.', 'Horlogerie · Encyclopédie · 1765', 'A note on planning')],
   ['assets/notes/the-gap-is-the-user-fig1.jpg', 1, diagram],
   ['assets/field-reports/check-log.png', 2, log],
 ];

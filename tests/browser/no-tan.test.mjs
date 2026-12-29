@@ -6,11 +6,11 @@ import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';
 import { chromium } from 'playwright';
-import { files, isLight, limitFor, pictures } from '../../scripts/no-tan.mjs';
+import { files, GROUND, isLight, pictures, say, tooLight } from '../../scripts/no-tan.mjs';
 import { measure } from '../../scripts/measure-pictures.mjs';
 
 const dist = resolve(process.env.SITE_DIST ?? new URL('../../dist', import.meta.url).pathname);
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.woff2': 'font/woff2' };
+const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp', '.woff2': 'font/woff2' };
 let server, base, browser;
 before(async () => {
   server = createServer(async (request, response) => {
@@ -27,7 +27,7 @@ before(async () => {
 });
 after(async () => { await browser?.close(); await new Promise((done) => server.close(done)); });
 
-for (const width of [1280, 390]) {
+for (const width of [1440, 390]) {
   test(`every page is dark at ${width}`, async () => {
     const pages = files(dist, /\.html$/).filter((f) => !/^google/.test(f));
     assert.ok(pages.length > 40, 'pages found');
@@ -42,12 +42,15 @@ for (const width of [1280, 390]) {
         for (const d of document.querySelectorAll('details')) d.open = true;
         for (const i of document.images) i.loading = 'eager';
         await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
-        return [document.documentElement, ...document.querySelectorAll('body, body *')].filter((e) => !e.closest('button, .button, .skip, summary, select')).map((e) => {
-          const b = e.getBoundingClientRect(), s = getComputedStyle(e);
-          return { name: e.tagName.toLowerCase() + (e.getAttribute('class') ? '.' + e.getAttribute('class').split(' ')[0] : ''), c: (s.backgroundColor.match(/[\d.]+/g) || []).map(Number), area: b.width * b.height, link: !!e.closest('a') };
-        }).filter((x) => x.area > innerWidth * 30 && !(x.link && x.area < innerWidth * 80));
+        // One dot painted in the browser turns any way of writing a colour into red, green, blue and see-through.
+        const dot = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true }), seen = {};
+        const rgba = (c) => seen[c] ??= (dot.clearRect(0, 0, 1, 1), dot.fillStyle = c, dot.fillRect(0, 0, 1, 1), [...dot.getImageData(0, 0, 1, 1).data]);
+        return [document.documentElement, ...document.querySelectorAll('body, body *')].map((e) => {
+          const b = e.getBoundingClientRect(), control = e.closest('button, .button, .btn, .skip, summary, select') || (e.closest('a') && b.height <= 80);
+          return { name: e.tagName.toLowerCase() + (e.getAttribute('class') ? '.' + e.getAttribute('class').split(' ')[0] : ''), c: rgba(getComputedStyle(e).backgroundColor), area: control ? 0 : b.width * b.height };
+        }).filter((x) => x.area > 3000);
       });
-      for (const { name, c } of boxes) if (c.length && (c[3] === undefined || c[3] >= 0.5) && isLight(c)) hits.push(`${path} ${name} rgb(${c.slice(0, 3)})`);
+      for (const { name, c } of boxes) if (c[3] >= 128 && isLight(c.slice(0, 3), GROUND)) hits.push(`${path} ${name} rgb(${c.slice(0, 3)})`);
       // Then the picture of the page itself, so drawings, canvases and gradients are seen too.
       const shot = (await page.screenshot({ fullPage: true })).toString('base64');
       const bands = await reader.evaluate(async (src) => {
@@ -73,6 +76,6 @@ for (const width of [1280, 390]) {
 
 test('every published picture is dark', async () => {
   const page = await browser.newPage(); const hits = [];
-  for (const p of pictures(dist)) { const light = await measure(page, dist, p); if (light > limitFor(p)) hits.push(`${p} ${Math.round(light * 100)}% light`); }
+  for (const p of pictures(dist)) { const m = await measure(page, dist, p); if (tooLight(p, m)) hits.push(say(p, m)); }
   assert.deepEqual(hits, [], '\n  ' + hits.join('\n  '));
 });

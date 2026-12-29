@@ -176,9 +176,16 @@ for (const width of [1440, 390]) test(`caduceus is double-size desktop and scale
     });
     const column = await page.locator('.gate__inner').evaluate(e => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return { left: r.left + parseFloat(s.paddingLeft), right: r.right - parseFloat(s.paddingRight) }; });
     assert.ok(Math.abs(slot.x - column.left) < .02 && Math.abs(slot.x + slot.width - column.right) < .02, 'layout slot reserves the full column');
-    if (width === 1440) { assert.ok(Math.abs(box.width / 547.859375 - 2) < .02); assert.equal(box.height, 612); }
+    // The row's width comes from the computer's own braille font, and macOS 27.3 made it 7% narrower. So the
+    // reference is measured here: the same row at the original 17px. The art must be exactly twice that on desktop.
+    const single = await page.locator('.caduceus').evaluate(e => {
+      const row = e.firstElementChild.cloneNode(true), probe = e.cloneNode(false);
+      probe.append(row); Object.assign(probe.style, { position: 'absolute', visibility: 'hidden', fontSize: '17px' });
+      e.after(probe); const w = row.getBoundingClientRect().width; probe.remove(); return w;
+    });
+    if (width === 1440) { assert.ok(Math.abs(box.width / single - 2) < .02); assert.equal(box.height, 612); }
     assert.ok(box.x >= column.left && box.x + box.width <= column.right, 'whole art fits its column');
-    assert.ok(Math.abs(box.width / box.height - 547.859375 / 306) < .01, 'unchanged aspect ratio');
+    assert.ok(Math.abs(box.width / box.height - single / 306) < .01, 'unchanged aspect ratio');
     assert.ok(Math.abs(box.x + box.width / 2 - width / 2) < 1, 'centered');
     await writeFile(join(evidence, `caduceus-size-${width}.json`), JSON.stringify({ box, slot, column }, null, 2));
     assert.deepEqual(errors, []);

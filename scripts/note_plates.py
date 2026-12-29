@@ -64,11 +64,11 @@ def save(im, path):
     print(path, im.size, os.path.getsize(p) // 1024, "KB")
 
 
-for name, solid in (("left-foot-right-foot", .5), ("the-gathering", 1), ("the-outcome", 1)):
+for name, solid in (("left-foot-right-foot", .5), ("the-gathering", .5), ("the-outcome", .7)):
     save(engraving(old(f"assets/notes/{name}.jpg"), solid), f"assets/notes/{name}.jpg")
 # the plates on the three share cards, same crops as the original carousel scripts
 engraving(scan("02-left-foot-right-foot/carousel/plates/v2-274.png", (.156, .044, .812, .390), 888), .5).save(f"{OUT}/left-foot-right-foot.png")
-engraving(scan("04-the-gathering/carousel/plates/pn-21576694.jpg", (.050, .162, .700, .452), 888, 25, 160)).save(f"{OUT}/the-gathering.png")
+engraving(scan("04-the-gathering/carousel/plates/pn-21576694.jpg", (.050, .162, .700, .452), 888, 25, 160), .5).save(f"{OUT}/the-gathering.png")
 engraving(scan("05-the-outcome/carousel/plates/v3-346.png", (.20, .035, .76, .50), 600)).save(f"{OUT}/the-outcome.png")
 save(flip(old("assets/axiom-explained-poster.jpg"), 238), "assets/axiom-explained-poster.jpg")
 save(neutral(old("assets/notes/fig1-one-tempo.png"), 17), "assets/notes/fig1-one-tempo.png")

@@ -90,29 +90,41 @@ export function parseTiff(t) {
   return info;
 }
 
-// Is this a moving picture? Counts real frames, so a one-frame file or a broken animation note does not count.
-export function isMoving(b) {
-  if (detectFormat(b) === 'png') {
-    const chunks = pngChunks(b);
-    const note = chunks.find((c) => c.type === 'acTL' && c.len === 8 && c.end <= b.length);
-    return !!note && u32(b, note.dataStart, false) > 1 && chunks.filter((c) => c.type === 'fcTL' && c.end <= b.length).length > 1;
-  }
-  if (detectFormat(b) === 'webp') {
-    let frames = 0;
-    for (let o = 12; o + 8 <= b.length;) {
-      const len = u32(b, o + 4, true);
-      if (startsWith(b, o, 'ANMF')) frames++;
-      o += 8 + len + (len % 2);
+// Is this a moving picture? Counts whole frames only, so a one-frame file, an empty frame or a cut-off one does not count.
+export function isMoving(b, chunks) {
+  const format = detectFormat(b);
+  if (format === 'png') {
+    let note = false, open = false, frames = 0;
+    for (const c of chunks ?? pngChunks(b)) {
+      if (c.end > b.length) break;
+      if (c.type === 'acTL') note = c.len === 8 && u32(b, c.dataStart, false) > 1;
+      else if (c.type === 'fcTL') open = c.len === 26;
+      else if (open && ((c.type === 'IDAT' && c.len) || (c.type === 'fdAT' && c.len > 4))) { frames++; open = false; }
     }
-    return frames > 1;
+    return note && frames > 1;
+  }
+  if (format === 'webp') {
+    const stop = Math.min(b.length, 8 + u32(b, 4, true));
+    let frames = 0;
+    for (let o = 12; o + 8 <= stop;) {
+      const len = u32(b, o + 4, true), end = o + 8 + len;
+      // A frame is 16 bytes of size and timing, then a picture block of its own.
+      if (startsWith(b, o, 'ANMF') && len > 24 && end <= stop && ++frames > 1) return true;
+      o = end + (len % 2);
+    }
+    return false;
   }
   if (!startsWith(b, 0, 'GIF8') || b.length < 13) return false;
   const table = (flags) => (flags & 0x80 ? 3 * 2 ** ((flags & 7) + 1) : 0);
-  const skipParts = (o) => { while (o < b.length && b[o]) o += b[o] + 1; return o + 1; };
+  // Where a run of data parts ends, or 0 when it is empty or cut off.
+  const partsEnd = (o) => { const from = o; while (o < b.length && b[o]) o += b[o] + 1; return o < b.length && o > from ? o + 1 : 0; };
   let frames = 0;
-  for (let o = 13 + table(b[10]); o < b.length && b[o] !== 0x3b;) {
-    if (b[o] === 0x21) o = skipParts(o + 2);
-    else if (b[o] === 0x2c) { if (++frames > 1) return true; o = skipParts(o + 11 + table(b[o + 9])); } else return false;
+  for (let o = 13 + table(b[10]); o + 1 < b.length;) {
+    if (b[o] === 0x21) { o = partsEnd(o + 2) || (b[o + 2] === 0 ? o + 3 : 0); if (!o) return false; } else if (b[o] === 0x2c && o + 10 < b.length) {
+      o = partsEnd(o + 11 + table(b[o + 9]));
+      if (!o) return false;
+      if (++frames > 1) return true;
+    } else return false;
   }
   return false;
 }
@@ -192,7 +204,8 @@ export function readMeta(bytes) {
   const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
   const format = detectFormat(b);
   const meta = { format, blocks: [], extraAfterEnd: 0 };
-  if (isMoving(b)) meta.moving = true;
+  const chunks = format === 'png' ? pngChunks(b) : undefined;
+  if (isMoving(b, chunks)) meta.moving = true;
   if (format === 'jpeg') {
     const { segs, end, ok } = jpegSegments(b);
     meta.damaged = !ok;
@@ -205,7 +218,7 @@ export function readMeta(bytes) {
     meta.extraAfterEnd = Math.max(0, b.length - end);
   } else if (format === 'png') {
     let end = 0;
-    for (const c of pngChunks(b)) {
+    for (const c of chunks) {
       if (!PNG_KEEP.has(c.type)) meta.blocks.push(c.type);
       else if (c.type === 'IEND') end = c.end;
       if (c.type === 'eXIf') Object.assign(meta, parseTiff(b.subarray(c.dataStart, c.dataStart + c.len)));
