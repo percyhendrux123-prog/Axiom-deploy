@@ -34,7 +34,7 @@
   <p>About five minutes. Do it on a calm day.</p>
 
   <label class="f" for="word">Your code word</label>
-  <input type="text" id="word" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: blue kettle">
+  <input type="text" id="word" maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="For example: blue kettle">
   <p class="hint">Pick something you'd never post online: not a pet's name, your street or your team. Two plain words work well.</p>
 
   <p class="f" id="nums-title">Numbers you trust</p>
@@ -46,7 +46,7 @@
     <button class="btn" type="button" id="save">Save on this phone</button>
     <button class="btn ghost" type="button" id="wipe">Delete it all</button>
   </div>
-  <p class="hint" id="save-note">Saved only in this browser, on this phone. Nothing is sent anywhere.</p>
+  <p class="hint" id="save-note" role="status">Saved only in this browser, on this phone. Nothing is sent anywhere.</p>
 
   <h2>2. Tell your people</h2>
   <ol class="steps">

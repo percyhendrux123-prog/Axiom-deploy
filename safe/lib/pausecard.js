@@ -1,5 +1,6 @@
 // Pause card data: plain helpers, testable in Node.
 export const KEY = 'axiom.pausecard';
+export const LIMITS = { word: 80, name: 40, number: 30, rows: 12 };
 
 export function emptyCard() {
   return { word: '', numbers: [{ name: '', number: '' }, { name: '', number: '' }, { name: '', number: '' }] };
@@ -8,19 +9,27 @@ export function emptyCard() {
 // Trim, drop empty rows, cap sizes. Returns a new object.
 export function cleanCard(card) {
   const c = card || {};
-  const word = String(c.word || '').trim().slice(0, 80);
+  const word = String(c.word || '').trim().slice(0, LIMITS.word);
   const numbers = (Array.isArray(c.numbers) ? c.numbers : [])
-    .map((n) => ({ name: String((n && n.name) || '').trim().slice(0, 40), number: String((n && n.number) || '').trim().slice(0, 30) }))
+    .map((n) => ({ name: String((n && n.name) || '').trim().slice(0, LIMITS.name), number: String((n && n.number) || '').trim().slice(0, LIMITS.number) }))
     .filter((n) => n.number)
-    .slice(0, 12);
+    .slice(0, LIMITS.rows);
   return { word, numbers };
 }
 
-// Keep digits and a leading +, so a tap dials exactly what was saved.
+// The number to dial, or '' when it isn't clearly one. An extension is shown but not dialed: run together
+// with the number it would call somebody else.
 export function telHref(number) {
-  const s = String(number || '').trim();
-  const plus = s.startsWith('+') ? '+' : '';
-  return 'tel:' + plus + s.replace(/[^0-9]/g, '');
+  const main = String(number || '').trim().replace(/\s*(?:,|;|#|ext\.?|extension|x)\s*[\d\s#*]*$/i, '');
+  if (!/^\(?\+?[\d\s()./\u2010-\u2015\u2212-]+$/.test(main)) return '';
+  const digits = main.replace(/\D/g, '');
+  return digits.length >= 3 ? `tel:${main.includes('+') ? '+' : ''}${digits}` : '';
+}
+
+// The first filled row whose number can't be called, so "Saved" never hides a number that was dropped.
+export function unusableRow(card) {
+  const rows = card.numbers.map((n, i) => ({ row: i + 1, name: String(n.name || '').trim(), number: String(n.number || '').trim() }));
+  return rows.find(({ name, number }) => (name || number) && !telHref(number)) ?? null;
 }
 
 export function saveCard(store, card) {

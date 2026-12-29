@@ -45,7 +45,8 @@ export const RESULTS = {
     },
     "copyClean": {
       "tone": "none",
-      "says": "Checked: the copy has no hidden location, date or camera details{covered}."
+      "says": "Checked: the copy has no hidden location, date or camera details{covered}.",
+      "note": "That does not mean the photo is safe to post. Check what's in view too."
     },
     "copyDirty": {
       "tone": "stop",
@@ -70,6 +71,10 @@ export const RESULTS = {
       "tone": "none",
       "says": "Deleted from this phone."
     },
+    "badNumber": {
+      "tone": "caution",
+      "says": "Not saved yet. Row {row} needs a phone number, like 225 555 0100."
+    },
     "unknown": {
       "tone": "caution",
       "says": "Couldn't check this.",
@@ -80,6 +85,10 @@ export const RESULTS = {
     "flagged": {
       "tone": "caution",
       "says": "{n} to review."
+    },
+    "flaggedPartly": {
+      "tone": "caution",
+      "says": "{n} to review. Couldn't check some of the other lines."
     },
     "none": {
       "tone": "none",
@@ -97,9 +106,18 @@ export const RESULTS = {
     }
   },
   "keys": {
+    "foundOne": {
+      "tone": "caution",
+      "says": "Showing 1 possible matching line."
+    },
     "found": {
       "tone": "caution",
       "says": "Showing {n} possible matching lines."
+    },
+    "nonePartly": {
+      "tone": "caution",
+      "says": "Couldn't check {n} of these files. No matches in the rest.",
+      "note": "That doesn’t mean the files are safe."
     },
     "none": {
       "tone": "none",
@@ -128,6 +146,10 @@ export const RESULTS = {
     "none": {
       "tone": "none",
       "says": "Found — not verified safe"
+    },
+    "partly": {
+      "tone": "caution",
+      "says": "Found — couldn't check the rest"
     },
     "unknown": {
       "tone": "caution",
@@ -192,6 +214,19 @@ export const RESULTS = {
       "tone": "none",
       "says": "No fixes flagged in the usable results.",
       "note": "This is not a safety verdict."
+    },
+    "noEmailPartly": {
+      "tone": "caution",
+      "says": "None flagged in the part checked"
+    },
+    "nonePartly": {
+      "tone": "caution",
+      "says": "No fixes flagged in what was checked. Couldn't check the rest.",
+      "note": "This is not a safety verdict."
+    },
+    "partly": {
+      "tone": "caution",
+      "says": "Couldn't check everything."
     },
     "unknown": {
       "tone": "caution",

@@ -46,6 +46,9 @@ function detail(title, rows, extra = '') {
   return section;
 }
 
+// Did any part of the lookup go unanswered?
+const partly = () => !!result && (result.dns.some(({ state }) => listed(state) === UNKNOWN) || [UNKNOWN, 'Partial sample'].includes(result.github?.state && listed(result.github.state)));
+
 function render() {
   const steps = fixOrder(result, headerResult);
   const views = [];
@@ -61,7 +64,7 @@ function render() {
         label: display, state: device ? 'Possible device or network name' : 'Visible email domain',
         detail: `${repo}${ref ? `, commit ${ref}` : ''}. ${note}`,
       }));
-      if (gh.commitsSampled && !rows.length) rows.push({ label: 'Email exposure', state: 'None flagged in this sample', detail: 'Older commits and other branches were not checked.' });
+      if (gh.commitsSampled && !rows.length) rows.push({ label: 'Email exposure', state: gh.state === 'Checked sample' ? 'None flagged in this sample' : 'None flagged in the part checked', detail: 'Older commits and other branches were not checked.' });
       coverage.push(`GitHub: ${inLine(gh.state)}.`);
       views.push(detail('Public commit sample', rows, evidence));
     } else coverage.push('GitHub not requested.');
@@ -72,7 +75,7 @@ function render() {
   } else coverage.push('Website headers not checked.');
   if (!steps.length) {
     const usable = result?.dns.some(({ state }) => listed(state) !== UNKNOWN) || result?.github?.commitsSampled > 0 || headerResult?.rows.length;
-    const { text, note } = say('exposure', usable ? 'none' : 'unknown');
+    const { text, note } = say('exposure', !usable ? 'unknown' : partly() ? 'nonePartly' : 'none');
     coverage.push(text, note);
   }
   $('steps').replaceChildren(...steps.map(({ title, text }) => {
@@ -118,7 +121,7 @@ $('lookup').addEventListener('click', async () => {
     result = next;
     render();
     if (document.activeElement === $('status') || document.activeElement === $('cancel')) $('fix-title').focus();
-    status('Public lookup finished.');
+    status(partly() ? `Public lookup finished. ${say('exposure', 'partly').text}` : 'Public lookup finished.');
   } catch {
     if (waiting === controller) status(`${UNKNOWN} The public lookup didn’t finish. Try again later.`);
   } finally {

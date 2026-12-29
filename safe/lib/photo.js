@@ -138,6 +138,8 @@ function adobeColor(b, s) {
   return color <= 2 ? color : null;
 }
 
+const DRAWS = new Set([0xc0, 0xc1, 0xc2, 0xc3, 0xc4, 0xc5, 0xc6, 0xc7, 0xc9, 0xca, 0xcb, 0xcc, 0xcd, 0xce, 0xcf, 0xd9, 0xda, 0xdb, 0xdd]);
+
 function jpegSegName(b, s) {
   const m = s.marker;
   if (m === 0xe1 && startsWith(b, s.dataStart, 'Exif\0')) return 'exif';
@@ -154,8 +156,8 @@ function jpegSegName(b, s) {
     return bare ? 'jfif' : 'app0';
   }
   if (m >= 0xe2 && m <= 0xef) return 'app' + (m - 0xe0);
-  if (m >= 0xf0) return 'reserved';
-  return null;
+  // Only the parts that draw the picture have no name here. Everything else could carry text.
+  return DRAWS.has(m) ? null : 'reserved';
 }
 
 // What hidden details does this file carry?
@@ -199,10 +201,14 @@ export function pngChunks(b) {
   return out;
 }
 
-const JPEG_KEEP = new Set(['jfif', 'icc', null]);
+const JPEG_KEEP = new Set(['jfif', null]);
 // The PNG blocks that draw the picture. Anything else is left out of the copy.
-const PNG_KEEP = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'cHRM', 'gAMA', 'iCCP', 'sBIT', 'sRGB',
+const PNG_KEEP = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'cHRM', 'gAMA', 'sBIT', 'sRGB',
   'cICP', 'mDCV', 'cLLI', 'bKGD', 'hIST', 'pHYs', 'acTL', 'fcTL', 'fdAT']);
+
+// A color profile is a small file of its own and can hold any text. The page redraws a photo that has one,
+// which sets the colors without it.
+export const hasProfile = (meta) => meta.blocks.some((name) => name === 'icc' || name === 'iCCP');
 
 // Remove hidden details without re-compressing the picture.
 // Returns {bytes, removed:[names]} or null if this file type can't be cleaned losslessly.
@@ -276,7 +282,7 @@ export function describe(meta) {
   }
   if (meta.software) lines.push({ key: 'software', text: `The app that last edited it (${meta.software}).` });
   if (meta.extraAfterEnd > 0) lines.push({ key: 'extra', text: 'A second hidden image or extra data tucked after the picture.' });
-  const other = meta.blocks.filter((x) => !['exif', 'icc'].includes(x));
+  const other = meta.blocks.filter((x) => !['exif', 'icc', 'iCCP'].includes(x));
   const unnamed = meta.blocks.includes('exif') && !lines.length; // a details block with nothing we can name
   if ((other.length || unnamed) && !lines.length) lines.push({ key: 'other', text: 'Other hidden notes saved inside the file.' });
   return lines;

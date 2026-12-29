@@ -16,10 +16,10 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { background: var(--night); overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--night); color: var(--text); font: 400 18px/1.6 var(--body); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; overflow-wrap: break-word; background: var(--night); color: var(--text); font: 400 18px/1.6 var(--body); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
 a { color: var(--strong); text-decoration: underline; text-decoration-color: var(--dim); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a:hover { text-decoration-color: var(--strong); }
-b { color: var(--strong); font-weight: 600; }
+b { color: var(--strong); font-weight: 600; overflow-wrap: anywhere; }
 :focus-visible { outline: 3px solid var(--strong); outline-offset: 3px; }
 main:focus, h1:focus, h2:focus, h3:focus, [role=status]:focus { outline: none; }
 code { font: 400 1em/1.5 var(--mono); color: var(--strong); overflow-wrap: anywhere; }
@@ -36,7 +36,7 @@ main { padding-block: clamp(32px, 6vw, 64px) clamp(56px, 8vw, 96px); }
 main > * { max-width: var(--read); }
 main.wide > .tools { max-width: none; }
 .eyebrow { margin: 0 0 14px; font: 500 14px/1.5 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); }
-h1, h2, h3 { color: var(--strong); text-wrap: balance; overflow-wrap: break-word; }
+h1, h2, h3 { color: var(--strong); text-wrap: balance; }
 h1 { margin: 0 0 20px; font-weight: 640; font-size: clamp(2.35rem, 4.4vw, 3.25rem); line-height: 1.04; letter-spacing: -.035em; }
 .wide h1 { max-width: none; font-size: clamp(2.6rem, 5.6vw, 4.6rem); line-height: 1; letter-spacing: -.045em; }
 h2 { margin: 56px 0 14px; padding-top: 28px; border-top: 1px solid var(--rule); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 1.9rem); line-height: 1.15; letter-spacing: -.025em; }
@@ -116,8 +116,8 @@ ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 1
 
 .numbers { margin: 12px 0 0; padding: 0; list-style: none; }
 .numbers li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin: 0 0 10px; }
-.numbers a.call { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 16px; min-height: 64px; padding: 12px 18px; background: var(--strong); color: var(--night); font-weight: 600; font-size: 20px; text-decoration: none; overflow-wrap: anywhere; }
-.numbers a.call span { font: 500 17px/1.4 var(--mono); }
+.numbers .call { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 16px; min-height: 64px; padding: 12px 18px; background: var(--strong); color: var(--night); font-weight: 600; font-size: 20px; text-decoration: none; overflow-wrap: anywhere; }
+.numbers .call span { font: 500 17px/1.4 var(--mono); }
 
 .photo-wrap { position: relative; margin: 14px 0; border: 1px solid var(--rule); background: var(--panel); overflow: hidden; touch-action: none; }
 .photo-wrap canvas { display: block; width: 100%; height: auto; }

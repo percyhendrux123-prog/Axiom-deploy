@@ -32,6 +32,6 @@ export function checkMemory(text) {
     }
     if (reasons.size) flags.push({ line: index + 1, reasons: [...reasons] });
   }
-  if (checked && !flags.length && !readable(text)) return { status: 'unreadable', checked, flags };
+  if (checked && !readable(text)) return { status: 'unreadable', checked, flags };
   return { status: checked ? 'checked' : 'empty', checked, flags };
 }

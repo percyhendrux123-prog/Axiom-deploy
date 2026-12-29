@@ -36,6 +36,11 @@ test('each /safe/ page, its header and RULES.json allow the same contacts', () =
   }
 });
 
+test('no other block sets a policy anywhere under /safe/', () => {
+  const setting = blocks.filter(({ path, values }) => path.startsWith('/safe') && values['Content-Security-Policy']).map(({ path }) => path);
+  assert.deepEqual(setting, Object.values(rules.tools).map((tool) => `/safe/${tool.path}*`));
+});
+
 test('shared /safe/ files get the policy that allows no contact', () => {
   const shared = blocks.find(({ path }) => path === '/safe/*');
   assert.equal(split(shared.values['Content-Security-Policy'])['connect-src'], "'none'");

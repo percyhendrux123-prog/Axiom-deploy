@@ -367,7 +367,7 @@ function look({ from = '', text = '' }) {
   let level = 'none';
   if (flags.length) level = [...ids].some((i) => STOP_IDS.has(i)) || flags.length >= 3 ? 'stop' : 'caution';
   // Too long to read in full, or not in letters these rules know, and nothing found in what was read.
-  if ((ids.size === 1 && ids.has('long')) || (!flags.length && !readable(`${from} ${text}`))) level = 'unknown';
+  if ((ids.size === 1 && ids.has('long')) || (!flags.length && !readable(text))) level = 'unknown';
   const step = NEXT_STEPS.find(([id]) => ids.has(id));
   return { level, flags, nextStep: step ? step[1] : level === 'unknown' ? UNKNOWN_STEP : NO_FLAG_STEP };
 }

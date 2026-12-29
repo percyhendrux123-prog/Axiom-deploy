@@ -10,9 +10,15 @@ export function say(tool, id, values = {}) {
   return { id: known ? id : 'unknown', tone, text, note };
 }
 
-// Enough letters these English rules can read. Without them, "nothing found" would mean nothing.
+// Can these English rules read this at all? Every line with letters must be mostly Latin letters, and at
+// least one line must have some. Without that, "nothing found" would mean nothing.
 export function readable(text) {
-  const letters = String(text ?? '').normalize('NFKC').match(/\p{L}/gu) ?? [];
-  const latin = letters.filter((letter) => /\p{Script=Latin}/u.test(letter)).length;
-  return latin > 0 && latin * 2 >= letters.length;
+  let any = false;
+  for (const line of String(text ?? '').normalize('NFKC').split(/[\n\r\u2028\u2029]+/)) {
+    const letters = line.match(/\p{L}/gu) ?? [];
+    if (!letters.length) continue;
+    any = true;
+    if (letters.filter((letter) => /\p{Script=Latin}/u.test(letter)).length * 2 < letters.length) return false;
+  }
+  return any;
 }

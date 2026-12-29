@@ -52,7 +52,8 @@ document.querySelector('#scan').addEventListener('click', () => {
     show('empty');
     return;
   }
-  if (result.status !== 'checked') {
+  const partly = result.status === 'unreadable' && result.flags.length > 0;
+  if (result.status !== 'checked' && !partly) {
     show('unknown');
     return;
   }
@@ -68,7 +69,7 @@ document.querySelector('#scan').addEventListener('click', () => {
     flags.append(li);
   }
   report.hidden = false;
-  show('flagged', checked, `${count} ${count === 1 ? 'line' : 'lines'}`);
+  show(partly ? 'flaggedPartly' : 'flagged', checked, `${count} ${count === 1 ? 'line' : 'lines'}`);
 });
 clear();
 document.querySelector('#memory-check').hidden = false;

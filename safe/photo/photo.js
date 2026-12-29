@@ -1,5 +1,5 @@
 // Photo Safe page. Reads and cleans the photo in this browser only. No network.
-import { readMeta, stripLossless, describe, detectFormat, foundResult } from '../lib/photo.js';
+import { readMeta, stripLossless, describe, detectFormat, foundResult, hasProfile } from '../lib/photo.js';
 import { say } from '../lib/say.js';
 
 const $ = (id) => document.getElementById(id);
@@ -81,12 +81,14 @@ async function onFile(f) {
   showFound(); renderChecklist(); draw();
 }
 
-async function cleanCopy() {
+async function cleanCopy({ bytes, meta, bitmap, boxes }) {
   const fmt = detectFormat(bytes);
+  const type = fmt === 'png' ? 'image/png' : 'image/jpeg';
+  const ext = fmt === 'png' ? 'png' : 'jpg';
   const rotated = meta.orientation && meta.orientation !== 1;
-  if (!boxes.length && !rotated && (fmt === 'jpeg' || fmt === 'png')) {
+  if (!boxes.length && !rotated && !hasProfile(meta) && (fmt === 'jpeg' || fmt === 'png')) {
     const out = stripLossless(bytes);
-    if (out) return { blob: new Blob([out.bytes], { type: fmt === 'png' ? 'image/png' : 'image/jpeg' }), ext: fmt === 'png' ? 'png' : 'jpg', lossless: true };
+    if (out) return { blob: new Blob([out.bytes], { type }), ext };
   }
   // Redraw the picture: covers the boxes and leaves every hidden detail behind.
   const s = Math.min(1, Math.sqrt(MAX_PIXELS / (bitmap.width * bitmap.height)));
@@ -96,52 +98,57 @@ async function cleanCopy() {
   g.drawImage(bitmap, 0, 0, cv.width, cv.height);
   g.fillStyle = '#121316';
   for (const b of boxes) { const r = norm(b); g.fillRect(r.x * cv.width, r.y * cv.height, r.w * cv.width, r.h * cv.height); }
-  const blob = await new Promise((res) => cv.toBlob(res, 'image/jpeg', 0.92));
+  const blob = await new Promise((res) => cv.toBlob(res, type, 0.92));
   if (!blob) throw new Error('no copy was made');
   // Some browsers write their own details block into the new file. Take that out too.
   const plain = stripLossless(new Uint8Array(await blob.arrayBuffer()));
   if (!plain) throw new Error('the copy could not be read');
-  return { blob: new Blob([plain.bytes], { type: 'image/jpeg' }), ext: 'jpg', lossless: false, resized: s < 1 };
+  return { blob: new Blob([plain.bytes], { type }), ext, resized: s < 1 };
 }
 
 async function save() {
+  // Work on what is on screen now. If another photo is chosen before this finishes, drop it.
+  const mine = turn;
+  const photo = { file, bytes, meta, bitmap, boxes: [...boxes] };
+  const stale = () => mine !== turn;
+  const show = ({ tone, text, note }) => $('saved').replaceChildren(el('span', `line ${tone}`, text), note ? ` ${note}` : '');
   $('save').disabled = true;
   try {
-    const { blob, ext, lossless, resized } = await cleanCopy();
+    const { blob, ext, resized } = await cleanCopy(photo);
     const check = readMeta(new Uint8Array(await blob.arrayBuffer()));
+    if (stale()) return;
     const left = describe(check);
-    if (left.length) { // never hand over a copy that still carries something
-      const dirty = say('photo', left.some((l) => l.key === 'unread') ? 'unknown' : 'copyDirty');
-      $('saved').replaceChildren(el('span', `line ${dirty.tone}`, [dirty.text, dirty.note].filter(Boolean).join(' ')));
+    if (left.length || check.blocks.length) { // never hand over a copy that still carries something
+      show(say('photo', left.some((l) => l.key === 'unread') ? 'unknown' : 'copyDirty'));
       return;
     }
-    const name = (file.name.replace(/\.[^.]+$/, '') || 'photo') + '-clean.' + ext;
+    const name = (photo.file.name.replace(/\.[^.]+$/, '') || 'photo') + '-clean.' + ext;
     const out = new File([blob], name, { type: blob.type });
     const touch = window.matchMedia('(pointer: coarse)').matches;
     let shared = false;
     if (touch && navigator.canShare && navigator.canShare({ files: [out] })) {
       try { await navigator.share({ files: [out] }); shared = true; } catch { /* closed the sheet: fall back to download */ }
     }
+    if (stale()) return;
     if (!shared) {
       const a = el('a'); a.href = URL.createObjectURL(out); a.download = name;
       document.body.append(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
     }
-    const covered = boxes.length ? `, and ${boxes.length} spot${boxes.length > 1 ? 's are' : ' is'} covered` : '';
-    $('saved').replaceChildren(el('span', 'line none', say('photo', 'copyClean', { covered }).text));
-    if (!lossless) $('saved').append(el('span', 'small', resized ? ' The copy is slightly smaller so your phone can handle it.' : ''));
+    const n = photo.boxes.length;
+    show(say('photo', 'copyClean', { covered: n ? `, and ${n} spot${n > 1 ? 's are' : ' is'} covered` : '' }));
+    if (resized) $('saved').append(el('span', 'small', ' The copy is slightly smaller so your phone can handle it.'));
   } catch {
-    const unknown = say('photo', 'unknown');
-    $('saved').replaceChildren(el('span', `line ${unknown.tone}`, `${unknown.text} ${unknown.note}`));
+    if (!stale()) show(say('photo', 'unknown'));
   } finally { $('save').disabled = false; }
 }
 
 const cv = $('canvas');
 cv.addEventListener('pointerdown', (e) => { if (!bitmap) return; cv.setPointerCapture(e.pointerId); const p = point(e); drag = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; });
 cv.addEventListener('pointermove', (e) => { if (!drag) return; const p = point(e); drag.x1 = p.x; drag.y1 = p.y; draw(); });
-cv.addEventListener('pointerup', () => { if (!drag) return; const r = norm(drag); if (r.w > 0.01 && r.h > 0.01) boxes.push(drag); drag = null; draw(); });
+cv.addEventListener('pointerup', () => { if (!drag) return; const r = norm(drag); if (r.w > 0.01 && r.h > 0.01) { boxes.push(drag); $('saved').textContent = ''; } drag = null; draw(); });
 cv.addEventListener('pointercancel', () => { drag = null; draw(); });
-$('undo').addEventListener('click', () => { boxes.pop(); draw(); });
-$('clear-boxes').addEventListener('click', () => { boxes = []; draw(); });
+$('undo').addEventListener('click', () => { boxes.pop(); $('saved').textContent = ''; draw(); });
+$('clear-boxes').addEventListener('click', () => { boxes = []; $('saved').textContent = ''; draw(); });
 $('file').addEventListener('change', (e) => onFile(e.target.files[0]));
 $('save').addEventListener('click', save);

@@ -159,7 +159,9 @@ function renderScan(report, count) {
   if (skipped) summary.push(`Skipped ${skipped} (folder exclusions, too large, unreadable or not plain text).`);
   if (unchecked) summary.push(`${unchecked} not reached.`);
   if (limited) summary.push('A scan or results limit was reached. Try a smaller selection.');
-  const result = say('keys', rows.length ? 'found' : checked > 0 ? 'none' : 'unknown', { n: rows.length });
+  const missed = skipped + unchecked;
+  const clear = checked < 1 ? 'unknown' : missed || limited ? 'nonePartly' : 'none';
+  const result = say('keys', rows.length === 1 ? 'foundOne' : rows.length ? 'found' : clear, { n: rows.length || missed || 'some' });
   if (!rows.length && !checked) summary.push('No text was checked.');
   status.className = `line ${result.tone}`;
   status.textContent = [...summary, result.text, result.note].filter(Boolean).join(' ');

@@ -44,4 +44,6 @@ $('form').addEventListener('submit', (e) => {
   if (!text.trim() && !$('from').value.trim()) { $('text').focus(); return; }
   try { render(check({ from: $('from').value, text })); } catch { render(UNKNOWN); }
 });
+// An answer belongs to the text it was made from. Editing takes it away.
+for (const id of ['from', 'text']) $(id).addEventListener('input', () => $('out').replaceChildren());
 $('clear').addEventListener('click', () => { $('from').value = ''; $('text').value = ''; $('out').replaceChildren(); $('text').focus(); });

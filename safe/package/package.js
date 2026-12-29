@@ -107,6 +107,8 @@ export function scorePackage({ registry, name, status, firstSeen, downloads }, n
   if (downloads !== null && downloads < 100) reasons.push('npm reports fewer than 100 downloads in the last 7 days.');
   if (copy) return answer('lookalike', stop);
   if (reasons.length) return answer('careful', verify);
+  // PyPI never gives a download count, so only npm's can be missing.
+  if (!(age >= 0) || (registry === 'npm' && downloads === null)) return answer('partly', verify);
   return answer('none', verify);
 }
 

@@ -115,7 +115,9 @@
     try { url = new URL(address, location.href); } catch { return false; }
     if (url.protocol === 'tel:') return tool.calls && /^tel:\+?\d+$/.test(url.href);
     if (tool.opens.includes(url.href)) return true;
-    return HASHES.includes(url.hash) && pages.includes(url.href.slice(0, url.href.length - url.hash.length));
+    const page = url.href.slice(0, url.href.length - url.hash.length);
+    // A jump inside this page, however it was reached, or one of our own pages with nothing added to its address.
+    return HASHES.includes(url.hash) && (pages.includes(page) || (url.hash !== '' && page === location.href.split('#')[0]));
   };
   const lock = (target, name, value) => {
     try { Object.defineProperty(target, name, { value, writable: false, configurable: false }); } catch { /* this browser keeps its own */ }
@@ -130,12 +132,14 @@
     } else if (allowed(url)) return;
     event.preventDefault();
   });
-  window.addEventListener('click', (event) => {
+  const onClick = (event) => {
     const link = event.composedPath().find((node) => node.nodeName?.toLowerCase() === 'a');
     if (!link || !link.href) return;
     if (tool.downloads && link.hasAttribute('download') && link.href.startsWith(`blob:${location.origin}/`)) return;
     if (!allowed(link.href)) event.preventDefault();
-  }, true);
+  };
+  window.addEventListener('click', onClick, true);
+  window.addEventListener('auxclick', onClick, true); // the middle button
   lock(window, 'open', () => null);
 
   // Nothing is kept unless RULES.json says so.
