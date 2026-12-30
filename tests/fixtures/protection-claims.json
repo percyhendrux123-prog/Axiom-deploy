@@ -473,6 +473,13 @@
    "OpenAI lets you set a monthly budget on the API, after which it stops serving requests (OpenAI notes enforcement may lag, so you stay responsible for any overage).": "not a claim",
    "Prices and limits change; check each provider's pricing page on the day you decide: OpenAI API pricing and Anthropic (Claude) pricing.": "not a claim"
   },
+  "notes/look-at-whats-in-front-of-you/index.html": {
+   "On December 18, his company said it would block outside research on pretraining, the first stage of building a large language model.": "not a claim",
+   "Three days later the block went live in Claude Opus 5.6.": "not a claim",
+   "Anthropic said that was confidential information that could speed up other AI developers.": "not a claim",
+   "I'm not trying to train the next Claude or discover the cure for cancer, so why should I abandon something I pay for?": "not a claim",
+   "That's the model with the block, and Anthropic made it.": "not a claim"
+  },
   "notes/one-front-door-v2/index.html": {
    "What held, what changed, and why an agent saying it is done now has to pass a check written in code.": "proof check",
    "Anything that goes out or is removed, a message, a payment, publishing or deleting, needs the owner's yes at a separate checkpoint, the gate.": "written rule",
