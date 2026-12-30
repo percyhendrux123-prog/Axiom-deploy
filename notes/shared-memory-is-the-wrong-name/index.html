@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121316">
+  <meta name="description" content="Our agents work from one record. What matters is which part each one is handed, and why.">
+  <link rel="canonical" href="https://deployaxiom.com/notes/shared-memory-is-the-wrong-name/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Shared Memory Is the Wrong Name · Notes · Deploy Axiom">
+  <meta property="og:description" content="Our agents work from one record. What matters is which part each one is handed, and why.">
+  <meta property="og:image" content="https://deployaxiom.com/assets/notes/shared-memory-is-the-wrong-name-og.png">
+  <meta property="og:url" content="https://deployaxiom.com/notes/shared-memory-is-the-wrong-name/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shared Memory Is the Wrong Name · Notes · Deploy Axiom">
+  <meta name="twitter:description" content="Our agents work from one record. What matters is which part each one is handed, and why.">
+  <meta name="twitter:image" content="https://deployaxiom.com/assets/notes/shared-memory-is-the-wrong-name-og.png">
+  <link rel="icon" href="/assets/avatar.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <title>Shared Memory Is the Wrong Name · Notes · Deploy Axiom</title>
+  <link rel="stylesheet" href="/assets/firm.css?v=8">
+<link rel="stylesheet" href="/assets/axioma/pages.css?v=6">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "83920bc1720741bcb45a74ce350f7b43"}'></script>
+<link rel="stylesheet" href="/assets/notes/shared-memory-is-the-wrong-name.css?v=1">
+<script defer src="/assets/notes/shared-memory-is-the-wrong-name.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="frame masthead-row">
+      <a class="brand" href="/" aria-label="Deploy Axiom, home"><svg viewBox="130 136 740 681" width="22" height="20" aria-hidden="true" focusable="false"><path d="M500 285L427.5 410.6A145 145 0 1 1 572.5 410.6Z"/><path d="M720.8 667.5L648.3 541.9A145 145 0 1 1 575.8 667.5Z"/><path d="M279.2 667.5L424.2 667.5A145 145 0 1 1 351.7 541.9Z"/></svg><span>Deploy Axiom</span><sup class="tm">™</sup></a>
+      <nav aria-label="Main"><a href="/#work">Work</a><a href="/#limits">Limits</a><a href="/#method">Method</a><a href="/notes/">Notes</a><a class="nav-cta" href="https://calendar.app.google/rD42RF3YVLaRV52J6">Book a 15-minute call</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <article class="article">
+      <p class="kicker">Essay</p>
+      <h1>Shared Memory Is the Wrong Name</h1>
+      <p class="dek">Our agents work from one record. What matters is which part each one is handed, and why.</p>
+      <p class="byline">P. K. Stewart · Deploy Axiom · Published Dec 30, 2026</p>
+      <div class="entablature" aria-hidden="true"></div>
+      <p>People building with AI agents keep talking about shared memory. The pitch goes like this: "<a href="https://x.com/IBuzovskyi/status/2089981933027541020">One agent remembers, every other agent knows</a>."</p>
+      <p>I understand why it's popular. Explaining the same project to three different tools gets old. But I run two businesses through nineteen agents, and that sentence describes something I would never set up. Every other agent knows? Knows what? The one that answers questions in our community group would know what a client told me in private.</p>
+      <p>We do have one source. Nobody but the lead agent is handed all of it.</p>
+      <h2>The name hides the important part</h2>
+      <p>Careful builders already know this. <a href="https://superkind.ai/ai-lexicon/shared-memory-multi-agent">One definition</a> of shared memory includes access "scoped by each agent's role." <a href="https://mnemoverse.com/docs/library/shared-memory-for-multi-agent-systems">Another product's documentation</a> says plainly that its memory domains organize memory but don't restrict it, so any agent with the account's key can read every one.</p>
+      <p>Those are two very different systems with the same name. If you're buying one, the name won't tell you which you got.</p>
+      <p>There's an older term that does the job: <strong>need to know</strong>. A U.S. government glossary <a href="https://csrc.nist.gov/glossary/term/need_to_know">defines it</a> as a decision that a person requires specific information to carry out their duties. Somebody decides, about something specific, for a reason tied to the work.</p>
+      <p>So here's what I call ours: <strong>one record, need to know.</strong></p>
+      <h2>One record</h2>
+      <p>Each rule is meant to have one home. If the rule about who approves a payment changes, it changes in one file, and the other files point to it. Every job is a card on one board. Decisions, handoffs and how-to notes are written down where the next agent can find them.</p>
+      <p>On top of that sits a search index. On December 30 it held 75,350 entries drawn from 1,670 sources, and it checks for changes every half hour.</p>
+      <p>Then it gets cut. Each agent that searches it gets its own copy, holding only the entries that agent is cleared for. An entry nobody has sorted goes to the lead agent alone. An entry that names a client is left out of every copy that isn't cleared for that client.</p>
+      <h2>Which parts, and why</h2>
+      <figure class="ntk" id="ntk">
+        <div class="ntk-pick" id="ntk-pick" hidden></div>
+        <div class="ntk-bar" id="ntk-bar" hidden aria-hidden="true"><svg viewBox="0 0 100 4" preserveAspectRatio="none"><rect class="ntk-all" width="100" height="4"/><rect class="ntk-part" id="ntk-part" width="0" height="4"/></svg></div>
+        <p class="ntk-say" id="ntk-say" hidden aria-live="polite"></p>
+        <table class="stack"><thead><tr><th scope="col">Agent</th><th scope="col">What it's handed</th><th scope="col">What's left out, and why</th><th scope="col">What holds the line</th></tr></thead><tbody>
+          <tr data-n="75350"><td data-label="Agent"><strong>Lead agent</strong></td><td data-label="What it&#x27;s handed">The whole index: 75,350 entries</td><td data-label="What&#x27;s left out, and why">Nothing. It assigns the work and checks it, so it has to see across all of it.</td><td data-label="What holds the line">Rules, and checks in code on certain actions</td></tr>
+          <tr data-n="67608"><td data-label="Agent"><strong>Operations</strong></td><td data-label="What it&#x27;s handed">67,608 entries</td><td data-label="What&#x27;s left out, and why">Clients it doesn't work for, and my personal life.</td><td data-label="What holds the line">Its own index, rules, a nightly check</td></tr>
+          <tr data-n="53589"><td data-label="Agent"><strong>Research helper</strong></td><td data-label="What it&#x27;s handed">53,589 entries</td><td data-label="What&#x27;s left out, and why">Anything that names a client. If a job needs that, the job card says so.</td><td data-label="What holds the line">Its own index, rules, a nightly check</td></tr>
+          <tr data-n="44298"><td data-label="Agent"><strong>Coaching</strong></td><td data-label="What it&#x27;s handed">44,298 entries</td><td data-label="What&#x27;s left out, and why">The other business's clients.</td><td data-label="What holds the line">Its own index, rules, a nightly check</td></tr>
+          <tr data-n="17412"><td data-label="Agent"><strong>Code builder and code reviewer</strong></td><td data-label="What it&#x27;s handed">17,412 entries each, how-to only</td><td data-label="What&#x27;s left out, and why">Every client name. If a job is a client's code, they see that code. They write and check code, and they run on another company's model.</td><td data-label="What holds the line">A sandbox, plus their own index</td></tr>
+          <tr data-n="15955"><td data-label="Agent"><strong>Client replies</strong></td><td data-label="What it&#x27;s handed">15,955 entries</td><td data-label="What&#x27;s left out, and why">Clients it doesn't answer.</td><td data-label="What holds the line">Its own index, rules, a nightly check</td></tr>
+          <tr data-n="0"><td data-label="Agent"><strong>Copywriter</strong></td><td data-label="What it&#x27;s handed">No index. One brief at a time.</td><td data-label="What&#x27;s left out, and why">Everything outside the brief. A script scans the brief for private material first.</td><td data-label="What holds the line">The script</td></tr>
+          <tr data-n="0"><td data-label="Agent"><strong>Community helper</strong></td><td data-label="What it&#x27;s handed">No index. Only the conversation in the room.</td><td data-label="What&#x27;s left out, and why">All of it. It talks to people we don't know.</td><td data-label="What holds the line">It was never given a tool that opens files</td></tr>
+        </tbody></table>
+        <figcaption>Counts are from December 30, 2026. Ten of the nineteen agents get nothing from the index. Two other builders get the same how-to copy as the code agents, without the sandbox. Runs in your browser; nothing is sent anywhere.</figcaption>
+      </figure>
+      <p>The reasons come down to three questions. Who could this agent repeat it to? Which company's model reads it? Does the job need it?</p>
+      <p>If the third answer is no, the first two don't matter. Leave it out.</p>
+      <h2>Most of it travels on the job card</h2>
+      <p>You'd expect the index to do most of the work. It doesn't. From late November to December 30, all 116 searches in our main log came from the lead agent. The specialists mostly get what they need written on the card: the goal, the files, the limits, what done looks like.</p>
+      <p>That's need to know in its simplest form. Somebody who can see the whole job decides what goes on the card.</p>
+      <h2>Where it's a rule and where it's a wall</h2>
+      <p>I won't tell you all nineteen are locked in separate rooms. They aren't.</p>
+      <p>Two of them, the code builder and the code reviewer, do their file work inside sandboxes. We looked from inside the reviewer's on December 30. My files weren't there. Neither was the full index or anyone's memory.</p>
+      <p>The rest run on the same computer. Their limits are instructions, tool settings and checks in code. The search tool opens the right copy, but an agent with full access to that computer could go around the search tool. Moving more of them into sandboxes is planned, not finished.</p>
+      <p>So we check. Every night a script looks for agents reading outside their part. By December 30 it had raised a flag on 13 nights, 417 flagged actions in all. The lead agent reviewed each batch and found no real breach; the work had been assigned, or the script had misread a mention. It did note two reads that went wider than the job needed. The script only catches what it knows to look for, and the one reviewing the flags is our own lead agent.</p>
+      <h2>What it costs</h2>
+      <p>Cutting the record into parts means the parts can go stale.</p>
+      <p>We found that out checking the numbers for this piece. The agents' copies only rebuild when the index passes a 20-question test. Two answers had gone out of date. One still expected the name of a model we had already replaced. So the index kept updating, the test kept failing, and the copies sat frozen from December 17 to December 30. Nobody noticed for thirteen days.</p>
+      <p>It failed in the safe direction. The agents had old information, not somebody else's. We corrected the two answers and the copies rebuilt the same afternoon.</p>
+      <h2>Before you connect everything</h2>
+      <p>If someone offers you shared memory for your agents, ask them three things:</p>
+      <ol><li>Which agent can see which part?</li><li>Who decided that, and where is it written down?</li><li>What stops an agent from reading the rest: a rule, a setting or a wall?</li></ol>
+      <p>If the answer to the first one is "all of them, all of it," you don't have a team with a good memory. You have one secret told to everybody.</p>
+      <p>P. K. Stewart, written with Claude Opus 5.6 in Hermes Agent.</p>
+      <div class="next">Related: <a href="/notes/one-front-door-v2/"><strong>One Front Door, v2.</strong></a> Why every request goes through one agent, and why "done" has to pass a check.</div>
+    </article>
+  </main>
+  <footer class="footer">
+    <div class="frame footer-row">
+      <p class="footer-line">Nothing in your business waits on you to remember it.</p>
+      <p>Deploy Axiom · Baton Rouge, Louisiana</p>
+      <ul class="footer-links"><li><a href="mailto:percy@deployaxiom.com">Email</a></li><li><a href="https://www.instagram.com/deployaxiom/">Instagram</a></li><li><a href="https://github.com/percyhendrux123-prog">GitHub</a></li><li><a href="/notes/">Notes</a></li><li><a href="/plugins/">Plugins</a></li><li><a href="/operator-layer/">Operator layer</a></li><li><a href="/baton-rouge/">Baton Rouge</a></li><li><a href="/create/">Create</a></li><li><a href="/facts/">Facts</a></li><li><a href="/paper-or-running/">Paper or running?</a></li><li><a href="/readiness/">Readiness scorecard</a></li><li><a href="/safe/">Axiom Safe Tools</a></li><li><a href="/proof/">How we test</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li></ul>
+      <p class="footer-tm">© 2026 Deploy Axiom LLC. Deploy Axiom™, Axiom™ and the triangle mark are trademarks of Deploy Axiom LLC.</p>
+    </div>
+  </footer>
+</body>
+</html>

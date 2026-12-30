@@ -74,6 +74,11 @@
     "light": 0.02,
     "solid": 0
   },
+  "assets/notes/shared-memory-is-the-wrong-name-og.png": {
+    "sha256": "4178e5cb725eea693a2d21524f7d3391be3bf8934fdb342da0191d1b3126cd1b",
+    "light": 0.059,
+    "solid": 0
+  },
   "assets/notes/the-gap-is-the-user-fig1.jpg": {
     "sha256": "89095fc7abdc13e93642ab851d1c408659196dd4bc8fe5c346ee7fb2c77b2453",
     "light": 0.017,

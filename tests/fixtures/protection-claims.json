@@ -51,7 +51,8 @@
   "figure sends nothing": {
    "files": [
     "assets/notes/weights-neuron.js",
-    "assets/notes/one-front-door-v2.js"
+    "assets/notes/one-front-door-v2.js",
+    "assets/notes/shared-memory-is-the-wrong-name.js"
    ],
    "without": "fetch\\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|localStorage|sessionStorage|indexedDB|document\\.cookie",
    "why": "the figure scripts have no send or save"
@@ -547,6 +548,23 @@
    "Jina Reader refuses keyless traffic.": "field note",
    "Speculative browser connections are guarded but not proven.": "field note",
    "The browser has settings that stop it pre-opening connections.": "field note"
+  },
+  "notes/shared-memory-is-the-wrong-name/index.html": {
+   "Decisions, handoffs and how-to notes are written down where the next agent can find them.": "written rule",
+   "Rules, and checks in code on certain actions": [
+    "written rule",
+    "gatekeeper"
+   ],
+   "A sandbox, plus their own index": "egress list",
+   "Two other builders get the same how-to copy as the code agents, without the sandbox.": "not a claim",
+   "Runs in your browser; nothing is sent anywhere.": "figure sends nothing",
+   "Two of them, the code builder and the code reviewer, do their file work inside sandboxes.": "egress list",
+   "Their limits are instructions, tool settings and checks in code.": [
+    "written rule",
+    "gatekeeper"
+   ],
+   "Moving more of them into sandboxes is planned, not finished.": "not a claim",
+   "Who decided that, and where is it written down?": "not a claim"
   },
   "notes/the-gap-is-the-user/index.html": {
    "Boundaries in code.\"": "october layout",
