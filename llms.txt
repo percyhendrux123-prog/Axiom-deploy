@@ -19,7 +19,7 @@ Owner-led firms where everything waits on the owner: insurance agencies, law off
 - Moving money, setting prices and making commitments in the owner's name stay with the owner. An agent never completes a payment.
 - The agents run on the owner's own computer and accounts, not Deploy Axiom's.
 - Public code for technical reviewers: 17 plugins in the official Hermes Agent catalog, from 23 merged pull requests plus three direct commits (as of Dec 28, 2026).
-- Deploy Axiom runs its own two companies the same way: a roster of seventeen AI agents plus the orchestrator behind one front door (as of Dec 17, 2026; personal and trial seats are not counted).
+- Deploy Axiom runs its own two companies the same way: a roster of fifteen AI agents plus the orchestrator behind one front door (as of Jan 1, 2027; personal and trial seats are not counted).
 
 ## Agent security testing
 

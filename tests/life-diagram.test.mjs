@@ -63,5 +63,6 @@ test('A298 updates reference art deliberately while preserving the remaining hom
   // A1395 (Percy 12-28: our protection claims must be true) deliberately changes, and nothing else: tripwire "Logs every action an agent was refused" to
   // "Logs the refusals Hermes reports" (also in the refusal-log, tripwire and text versions of the chain); very-scary-canaries to "made by the same code as the real items ... shows an edit when checked against a copy kept elsewhere";
   // the escalation desk's "a gate that fails closed" to "a permission gate"; "it a worker agent's" to "a worker agent's"; and home.css for the footer tap target.
-  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'bdc84f17bb6e5bc6f9be8ca5eabccea2b706353bdd2f55249300e678bc4203a2');
+  // A1427 (site drift 2027-01-01) deliberately updates: fifteen AI agents plus the orchestrator (as of Jan 1, 2027; two seats retired) in Work, the founder line and the Organization description, and JSON-LD dateModified to 2027-01-01; nothing else changes.
+  assert.equal(createHash('sha256').update(normalized).digest('hex'), 'd4962e4f8f8cdebc9fe45de2efd2a86ab4a4c0760855e1c93cec5d8bf1f2fefc');
 });
